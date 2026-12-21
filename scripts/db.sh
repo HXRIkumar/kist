@@ -25,7 +25,9 @@ start() {
   if ! "$bin/pg_ctl" -D "$data" status > /dev/null 2>&1; then
     "$bin/pg_ctl" -D "$data" -w -l .data/pg.log -o "-p $port -c listen_addresses=127.0.0.1 -k /tmp" start > /dev/null
   fi
-  "$bin/createdb" -h 127.0.0.1 -p $port -U kist kist 2> /dev/null || true
+  for name in kist kist_test; do
+    "$bin/createdb" -h 127.0.0.1 -p $port -U kist $name 2> /dev/null || true
+  done
   echo "Postgres is on 127.0.0.1:$port"
 }
 

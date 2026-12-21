@@ -20,13 +20,15 @@ ask() { # name, what it is for, hidden|shown
   if [ "$3" = hidden ]; then read -rs value; echo; else read -r value; fi
   value=$(printf %s "$value" | tr -d '[:space:]')
   if [ -z "$value" ]; then echo "  skipped"; return; fi
-  if [ "$3" = hidden ] && [[ "$value" == http* ]]; then
-    echo "  That is a web address, not a key. Copy the key itself and try again."
-    ask "$@"
-    return
-  fi
-  if [ "$name" = LIVEKIT_API_KEY ] && [[ "$value" != API* ]]; then
-    echo "  LiveKit keys start with the letters API. Try again."
+  local starts=""
+  case "$name" in
+    OPENAI_API_KEY) starts="sk-" ;;
+    SARVAM_API_KEY) starts="sk_" ;;
+    LIVEKIT_URL) starts="wss://" ;;
+    LIVEKIT_API_KEY) starts="API" ;;
+  esac
+  if [[ "$value" != "$starts"* ]]; then
+    echo "  That is not it: this one starts with $starts. Use the Copy button on the website, then Cmd+V here."
     ask "$@"
     return
   fi

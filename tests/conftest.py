@@ -13,8 +13,9 @@ NOON = datetime(2026, 12, 22, 12, 0, tzinfo=IST)
 
 @pytest.fixture
 async def store():
+    url = os.environ.get("KIST_TEST_DATABASE_URL", "postgresql://kist@127.0.0.1:5544/kist_test")
     try:
-        store = await Store.open(size=2)
+        store = await Store.open(url, size=2)
     except Exception:
         if os.environ.get("CI"):
             raise
