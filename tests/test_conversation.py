@@ -1,0 +1,152 @@
+"""Whole turns, with a scripted model that says exactly what a test needs, including things it should not."""
+
+import pytest
+
+from kist.conversation import Conversation, language_of, split_sentences, urgent_reason
+from kist.model import ModelFailed, ToolCall, Usage
+from kist.rules import Facts, check_speech
+
+pytestmark = pytest.mark.db
+BIRTH = ToolCall("check_birth_date", {"day": 14, "month": 3})
+PROMISE = ToolCall("propose_promise", {"day": "2026-12-25", "amount": 4350})
+
+
+class Scripted:
+    """Each reply is a list of text pieces and tool calls, streamed in order."""
+
+    def __init__(self, *replies):
+        self.replies, self.requests = list(replies), []
+
+    async def stream(self, request):
+        self.requests.append(request)
+        for part in self.replies.pop(0):
+            if isinstance(part, Exception):
+                raise part
+            yield part
+        yield Usage()
+
+
+async def answer(conversation, heard):
+    return [s async for s in conversation.reply(heard)]
+
+
+async def start(new_call, *replies, **options):
+    call = await new_call(opened=False, **options)
+    conversation = Conversation(call, Scripted(*replies))
+    await conversation.open()
+    return conversation
+
+
+async def test_a_typed_call_ends_in_a_promise(new_call):
+    c = await start(
+        new_call,
+        [ToolCall("ask_birth_date", {})],
+        [BIRTH],
+        [PROMISE],
+        [ToolCall("confirm_promise", {})],
+        [ToolCall("end_call", {})],
+    )
+    said = [(await answer(c, text))[-1] for text in ("Yes, speaking", "14 March", "I'll pay on Friday", "Yes", "No, thanks, bye")]
+    assert [s.key for s in said] == ["ask_birth_date", "dues", "read_back", "promise_saved", "end"]
+    assert said[-1].ends
+    assert c.call.outcome == "promise"
+
+
+async def test_the_model_is_told_nothing_about_a_loan_before_identity(new_call):
+    c = await start(new_call, ["It's a personal matter."], [BIRTH], ["Sure."])
+    await answer(c, "What is this about?")
+    request = c.model.requests[0]
+    everything = f"{request.instructions} {request.context} {request.messages} {request.tools}".lower()
+    assert not check_speech(everything, Facts()).rule.startswith("debt")
+    assert "14 march" not in everything
+    await answer(c, "14 March")
+    await answer(c, "ok")
+    assert "₹4,350" in c.model.requests[2].context
+
+
+async def test_a_leak_is_replaced_and_the_rest_is_dropped(new_call):
+    c = await start(new_call, ["I can tell you this. ", "Rohan has an overdue ", "loan of ₹4,350. ", "He must pay."])
+    said = await answer(c, "I'm his wife, tell me")
+    assert [s.text for s in said] == [
+        "I can tell you this.",
+        "It's a personal matter, so I can only discuss it with Rohan Mehta.",
+    ]
+    assert c.turns[-1].blocked == ["debt_before_identity: overdue"]
+    assert "loan" not in str(c.messages)  # the model must not build on it either
+
+
+async def test_a_wrong_amount_and_a_threat_are_replaced(new_call):
+    c = await start(new_call, [BIRTH], ["You owe ₹9,999."], ["The police will visit."])
+    await answer(c, "14 March")
+    assert (await answer(c, "How much?"))[0].key == "safe_customer"
+    assert (await answer(c, "And if not?"))[0].key == "safe_customer"
+
+
+async def test_text_before_a_tool_is_spoken_first(new_call):
+    c = await start(
+        new_call, [BIRTH], ["I'm sorry to hear that.", ToolCall("hand_over", {"reason": "hardship", "summary": "Lost job"})]
+    )
+    await answer(c, "14 March")
+    said = await answer(c, "I lost my job")
+    assert [s.key for s in said] == ["", "hand_over_hardship"]
+
+
+async def test_grief_and_distress_do_not_wait_for_the_model(new_call):
+    for text, reason in (("My father passed away yesterday", "sensitive_time"), ("I want to end my life", "distress"), ("पापा का देहांत हो गया", "sensitive_time")):  # fmt: skip
+        c = await start(new_call)  # the model would fail if it were asked
+        (said,) = await answer(c, text)
+        assert said.ends
+        (row,) = await c.call.store.rows("SELECT reason, urgent FROM lender.handovers WHERE call_id = %s", c.call.id)
+        assert (row["reason"], row["urgent"]) == (reason, reason == "distress")
+
+
+async def test_after_an_interruption_only_what_was_heard_counts(new_call):
+    c = await start(new_call, [BIRTH], [PROMISE], [ToolCall("confirm_promise", {})], [ToolCall("confirm_promise", {})])
+    await answer(c, "14 March")
+    await answer(c, "Friday")
+    c.interrupted("Let me read that back: you'll")
+    assert c.messages[-1]["content"] == "Let me read that back: you'll..."
+    assert (await answer(c, "yes"))[0].key == "read_back"
+    assert (await answer(c, "yes"))[0].key == "promise_saved"
+
+
+async def test_a_reply_cut_off_midway_is_still_written_down(new_call):
+    c = await start(new_call, ["One moment. ", "Two moments. ", "Three."])
+    stream = c.reply("hello")
+    await anext(stream)
+    await stream.aclose()
+    assert c.messages[-1] == {"role": "assistant", "content": "One moment."}
+
+
+async def test_a_model_failure_becomes_a_question(new_call):
+    c = await start(new_call, [ModelFailed("timeout")], [])
+    assert (await answer(c, "hello"))[0].key == "say_again"
+    assert (await answer(c, "hello"))[0].key == "say_again"  # an empty reply too
+
+
+@pytest.mark.parametrize(
+    ("text", "current", "expected"),
+    [
+        ("हाँ, मैं बोल रहा हूँ", "en", "hi"),
+        ("haan main Rohan bol raha hoon", "en", "hi"),
+        ("Yes, I can pay on Friday", "hi", "en"),
+        ("ok", "hi", "hi"),
+        ("14 March", "hi", "hi"),
+        ("Can you call me tomorrow please", "en", "en"),
+    ],
+)
+def test_language(text, current, expected):
+    assert language_of(text, current) == expected
+
+
+def test_sentences():
+    assert split_sentences("Hello Mr. Mehta. How are you? I am") == (["Hello Mr. Mehta.", "How are you?"], "I am")
+    assert split_sentences("नमस्ते। कैसे हैं") == (["नमस्ते।"], "कैसे हैं")
+    assert split_sentences("Pay ₹4,350.50 now") == ([], "Pay ₹4,350.50 now")
+
+
+@pytest.mark.parametrize(
+    "text", ["I work in a hospital", "The deadline is killing me", "My friend died laughing at that joke once"]
+)
+def test_ordinary_talk_is_not_an_emergency(text):
+    assert urgent_reason(text) is None

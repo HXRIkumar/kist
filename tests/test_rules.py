@@ -2,7 +2,18 @@ from datetime import date, datetime, timedelta
 
 import pytest
 
-from kist.rules import IST, Facts, allowed_dates, amounts_in, callback_problem, check_speech, days_in, may_call, promise_problem
+from kist.rules import (
+    IST,
+    Facts,
+    allowed_dates,
+    amounts_in,
+    callback_problem,
+    check_speech,
+    days_in,
+    may_call,
+    names_a_time,
+    promise_problem,
+)
 
 TODAY = date(2026, 12, 22)
 STRANGER = Facts(today=TODAY)
@@ -159,3 +170,13 @@ def test_the_callers_own_number_can_be_repeated_but_never_becomes_the_debt():
 def test_reading_dates_and_amounts():
     assert days_in("26 दिसंबर, January 3rd and 5th of March") == {(12, 26), (1, 3), (3, 5)}
     assert amounts_in("₹1,200 on 26 December 2026 at 10:30, ref 99") == {1200}
+
+
+@pytest.mark.parametrize("text", ["at 5", "5:30 pm", "half past six", "कल शाम पाँच बजे", "kal gyarah baje", "around noon"])
+def test_a_time_was_named(text):
+    assert names_a_time(text)
+
+
+@pytest.mark.parametrize("text", ["I'm busy", "call later", "बाद में कीजिए", "kal kar lena", "tomorrow evening"])
+def test_no_time_was_named(text):
+    assert not names_a_time(text)
