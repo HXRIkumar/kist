@@ -20,6 +20,7 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
+        env: {KIST_TEST_DATABASE_URL: "postgresql://kist@127.0.0.1:5544/kist"}
   shell:
     runs-on: ubuntu-latest
     steps:
