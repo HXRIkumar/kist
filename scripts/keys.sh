@@ -1,13 +1,18 @@
 #!/usr/bin/env bash
 # Ask for each key with hidden input and store it in .env, which git ignores. Enter skips a key.
+#   scripts/keys.sh                      asks for all of them
+#   scripts/keys.sh SARVAM_API_KEY ...   asks only for these
 set -euo pipefail
 cd "$(dirname "$0")/.."
 umask 077
 touch .env
 chmod 600 .env
 
+only=" $* "
+
 ask() { # name, what it is for, hidden|shown
   local name=$1 why=$2 value
+  if [ "$only" != "  " ] && [[ "$only" != *" $name "* ]]; then return; fi
   if grep -q "^${name}=." .env; then
     printf '\n%s is already set. Enter keeps it.' "$name"
   fi
@@ -15,6 +20,16 @@ ask() { # name, what it is for, hidden|shown
   if [ "$3" = hidden ]; then read -rs value; echo; else read -r value; fi
   value=$(printf %s "$value" | tr -d '[:space:]')
   if [ -z "$value" ]; then echo "  skipped"; return; fi
+  if [ "$3" = hidden ] && [[ "$value" == http* ]]; then
+    echo "  That is a web address, not a key. Copy the key itself and try again."
+    ask "$@"
+    return
+  fi
+  if [ "$name" = LIVEKIT_API_KEY ] && [[ "$value" != API* ]]; then
+    echo "  LiveKit keys start with the letters API. Try again."
+    ask "$@"
+    return
+  fi
   { grep -v "^${name}=" .env || true; } > .env.tmp
   printf '%s=%s\n' "$name" "$value" >> .env.tmp
   mv .env.tmp .env
