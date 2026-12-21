@@ -1,7 +1,7 @@
 from types import SimpleNamespace as N
 
 import pytest
-from openai import APIError
+from openai import OpenAIError
 
 from kist.model import Luna, ModelFailed, Request, ToolCall, Usage
 from kist.spend import Ledger, LimitReached
@@ -42,7 +42,7 @@ async def collect(model):
 
 
 def failure():
-    return APIError("busy", request=None, body=None)
+    return OpenAIError("busy")
 
 
 async def test_words_tools_and_price(luna):
