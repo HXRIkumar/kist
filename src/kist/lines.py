@@ -104,6 +104,10 @@ _LINES: dict[str, dict[Language, str]] = {
         "en": "All right, we'll call again on {day} at {time}. Thank you, goodbye.",
         "hi": "ठीक है, हम {day} को {time} बजे फिर call करेंगे। धन्यवाद, नमस्ते।",
     },
+    "ask_callback_time": {
+        "en": "No problem. Which day and what time should I call?",
+        "hi": "कोई बात नहीं। मैं किस दिन और कितने बजे call करूँ?",
+    },
     "callback_bad_time": {
         "en": "We can only call between 8 AM and 7 PM, within the next week. Which time would suit?",
         "hi": "हम सिर्फ़ सुबह 8 से शाम 7 बजे के बीच, अगले एक हफ़्ते में call कर सकते हैं। कौन सा समय ठीक रहेगा?",

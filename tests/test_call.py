@@ -96,9 +96,18 @@ async def test_a_relative_can_pass_the_phone_but_the_question_stays(new_call):
 async def test_a_relative_can_leave_a_time(new_call):
     call = await new_call()
     await call.use("someone_else", {})
+    assert "someone_else" not in {t["name"] for t in call.tools()}
+    call.last_words = "tomorrow at half past five"
     line = await call.use("book_callback", {"day": "2026-12-23", "time": "17:30"})
     assert line.text == "All right, we'll call again on Wednesday, 23 December at 5:30 PM. Thank you, goodbye."
     assert call.outcome == "callback"
+
+
+async def test_a_time_nobody_said_is_not_booked(new_call):
+    call = await new_call()
+    call.last_words = "I am busy right now"
+    assert (await call.use("book_callback", {"day": "2026-12-23", "time": "09:00"})).key == "ask_callback_time"
+    assert await saved(call, "callbacks") == []
 
 
 @pytest.mark.parametrize("language", ["en", "hi"])
@@ -115,6 +124,7 @@ async def test_every_line_a_stranger_can_hear_passes_the_speech_check(new_call, 
         [("end_call", {})],
     ):
         call = await new_call(language=language)
+        call.last_words = "at 5"
         for tool, args in steps:
             line = await call.use(tool, args)
             assert check_speech(line.text, call.facts()).ok, line.text
