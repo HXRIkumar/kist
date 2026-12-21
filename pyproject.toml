@@ -7,13 +7,17 @@ requires-python = ">=3.13,<3.14"
 dependencies = [
     "fastapi>=0.168.4",
     "httpx>=0.29.0",
+    "kokoro-onnx>=0.6.1",
     "livekit-agents[openai,sarvam,silero,turn-detector]==1.9.6",
+    "livekit-plugins-deepgram==1.9.6",
+    "num2words>=0.5.14",
     "numpy>=2.5.5",
     "openai==3.74.1",
     "opentelemetry-sdk>=1.45.3",
     "psycopg[binary,pool]==3.3.10",
     "python-dotenv>=1.2.4",
     "pyyaml>=6.0.5",
+    "soundfile>=0.14.0",
     "uvicorn>=0.58.0",
 ]
 

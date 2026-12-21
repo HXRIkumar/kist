@@ -203,7 +203,7 @@ _MONTHS = {
     for name in names.split()
 }  # fmt: skip
 _MONTH = "|".join(sorted(_MONTHS, key=len, reverse=True))
-_DAY_MONTH = re.compile(rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?({_MONTH})(?![\w\u0900-\u097F])", re.I)
+DAY_MONTH = re.compile(rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?({_MONTH})(?![\w\u0900-\u097F])", re.I)
 _MONTH_DAY = re.compile(rf"(?<![\w\u0900-\u097F])({_MONTH})\s+(\d{{1,2}})(?:st|nd|rd|th)?(?!\d)", re.I)
 _NUMBER = re.compile(r"(?<![\d.])\d[\d,]*(?:\.\d+)?")
 _SPELLED_NUMBER = words(
@@ -221,13 +221,13 @@ def normalise(text: str) -> str:
 
 def days_in(text: str) -> set[tuple[int, int]]:
     """Every (month, day) named in the text."""
-    found = {(_MONTHS[m[2].lower()], int(m[1])) for m in _DAY_MONTH.finditer(text)}
+    found = {(_MONTHS[m[2].lower()], int(m[1])) for m in DAY_MONTH.finditer(text)}
     return found | {(_MONTHS[m[1].lower()], int(m[2])) for m in _MONTH_DAY.finditer(text)}
 
 
 def amounts_in(text: str) -> set[int]:
     """Numbers of 100 or more that are not years, dates or clock times. Paise are ignored."""
-    text = _CLOCK.sub(" ", _MONTH_DAY.sub(" ", _DAY_MONTH.sub(" ", text)))
+    text = _CLOCK.sub(" ", _MONTH_DAY.sub(" ", DAY_MONTH.sub(" ", text)))
     values = {int(float(n.replace(",", ""))) for n in _NUMBER.findall(text)}
     years = {v for v in values if 2020 <= v <= 2035 and f"₹{v:,}" not in text and f"₹{v}" not in text}
     return {v for v in values - years if v >= 100}
