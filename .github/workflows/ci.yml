@@ -7,6 +7,12 @@ concurrency: {group: "ci-${{ github.ref }}", cancel-in-progress: true}
 jobs:
   python:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: {POSTGRES_USER: kist, POSTGRES_DB: kist, POSTGRES_HOST_AUTH_METHOD: trust}
+        ports: ["5544:5432"]
+        options: --health-cmd "pg_isready -U kist" --health-interval 2s --health-retries 15
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
