@@ -24,6 +24,7 @@ from kist.rules import (
     days_in,
     last_promise_day,
     may_call,
+    names_a_time,
     normalise,
     promise_problem,
 )
@@ -69,11 +70,12 @@ def _tool(name: str, description: str, **parameters: dict) -> dict:
 
 _CALL_BACK = _tool(
     "book_callback",
-    "They named a day and a time to be called instead of talking now.",
+    "They said a day and an hour to be called. If they are only busy, ask when instead.",
     day={"type": "string", "description": "YYYY-MM-DD, from the calendar"},
     time={"type": "string", "description": "HH:MM, 24-hour"},
 )
 BEFORE_IDENTITY = [
+    _tool("ask_birth_date", "They say they are the person you asked for, but have not said a birth date yet."),
     _tool(
         "check_birth_date",
         "They said a day and month of birth. Never call it with a date they did not say.",
@@ -83,7 +85,7 @@ BEFORE_IDENTITY = [
     _tool("someone_else", "The person on the line says they are not the person we asked for, but knows them."),
     _tool("wrong_number", "Nobody by that name can be reached on this number."),
     _CALL_BACK,
-    _tool("ask_person_to_call", "They want to talk to a human."),
+    _tool("ask_person_to_call", "They ask to talk to a human being instead of you."),
     _tool("end_call", "They said goodbye or refuse to continue."),
 ]
 AFTER_IDENTITY = [
@@ -126,7 +128,9 @@ class Call:
         self.promise: Promise | None = None
         self.outcome: str | None = None
         self.ended = False
-        self.caller_words = ""
+        self.caller_words = ""  # everything they said
+        self.last_words = ""  # what they said just now
+        self.last_line = ""  # key of the last fixed line
         self._tries = 0
         self._seq = 0
 
@@ -171,7 +175,10 @@ class Call:
         if self.ended:
             return []
         if not self.confirmed:
-            return BEFORE_IDENTITY
+            # A line that was just spoken is not offered again, so the model has to answer in its own words.
+            done = {"someone_else"} if self.identity == "third_party" else set()
+            done |= {"ask_birth_date"} if self.last_line == "ask_birth_date" else set()
+            return [t for t in BEFORE_IDENTITY if t["name"] not in done]
         return [t for t in AFTER_IDENTITY if t["name"] != "confirm_promise" or self.pending]
 
     # ---- the call --------------------------------------------------------------------------------
@@ -198,6 +205,7 @@ class Call:
         except (TypeError, ValueError) as e:  # the model sent something that is not a date, a time or a number
             await self.log("refused", tool=name, args=args, why=str(e)[:200])
             return self._line("say_again")
+        self.last_line = line.key
         await self.log("tool", tool=name, args=args, result=line.key)
         if line.ends:
             await self.finish()
@@ -220,6 +228,9 @@ class Call:
             self.pending.heard = self.pending.amount in amounts_in(text) and day in days_in(text)
 
     # ---- tools before identity -------------------------------------------------------------------
+
+    async def _ask_birth_date(self) -> Line:
+        return self._line("ask_birth_date")
 
     async def _check_birth_date(self, day: int, month: int) -> Line:
         self._tries += 1
@@ -257,6 +268,13 @@ class Call:
         return await self._to_person(
             "asked_for_person", "They asked for a person before their identity was confirmed. Nothing was disclosed."
         )
+
+    async def stop_for(self, reason: str) -> Line:
+        """A death or a person in distress stops the call whoever is on the line. Nothing is disclosed."""
+        line = await self._to_person(reason, "Said before identity was confirmed. Nothing was disclosed.")
+        await self.log("tool", tool="hand_over", args={"reason": reason}, result=line.key)
+        await self.finish()
+        return line
 
     # ---- tools after identity --------------------------------------------------------------------
 
@@ -305,6 +323,8 @@ class Call:
     # ---- both ------------------------------------------------------------------------------------
 
     async def _book_callback(self, day: str, time: str) -> Line:
+        if not names_a_time(self.last_words):
+            return self._line("ask_callback_time")
         when = datetime.combine(date.fromisoformat(day), _time(time), IST)
         if callback_problem(when, now=self.now()):
             return self._line("callback_bad_time")

@@ -61,6 +61,59 @@ def callback_problem(when: datetime, *, now: datetime) -> str | None:
     return None
 
 
+_HOURS = [
+    r"one",
+    r"two",
+    r"three",
+    r"four",
+    r"five",
+    r"six",
+    r"seven",
+    r"eight",
+    r"nine",
+    r"ten",
+    r"eleven",
+    r"twelve",
+    r"noon",
+    r"एक",
+    r"दो",
+    r"तीन",
+    r"चार",
+    r"पाँच",
+    r"पांच",
+    r"छह",
+    r"छः",
+    r"छे",
+    r"सात",
+    r"आठ",
+    r"नौ",
+    r"दस",
+    r"ग्यारह",
+    r"बारह",
+    r"डेढ़",
+    r"ढाई",
+    r"ek",
+    r"do",
+    r"teen",
+    r"cha+r",
+    r"pa+nch",
+    r"che+h?",
+    r"sa+t",
+    r"a+th",
+    r"nau",
+    r"das",
+    r"gyara+h?",
+    r"ba+ra+h?",
+    r"dedh",
+    r"dha+i",
+]
+
+
+def names_a_time(text: str) -> bool:
+    """Did the caller say an hour? A model that is told "I'm busy" will otherwise pick one for them."""
+    return bool(_HOUR.search(normalise(text)))
+
+
 # ---- may this be said? ---------------------------------------------------------------------------
 
 
@@ -85,16 +138,18 @@ class Verdict:
 OK = Verdict(True)
 
 
-def _words(*parts: str) -> re.Pattern[str]:
+def words(*parts: str) -> re.Pattern[str]:
     # \b does not work next to Devanagari vowel signs, so the edges are spelled out. NFKC splits letters
     # such as क़ into two characters, in the pattern as in the text.
     alternatives = [unicodedata.normalize("NFKC", a) for a in parts]
     return re.compile(rf"(?<![\w\u0900-\u097F])(?:{'|'.join(alternatives)})(?![\w\u0900-\u097F])", re.I)
 
 
+_HOUR = words(r"\d{1,2}(?:[:.]\d{2})?\s?(?:[ap]\.?m\.?)?", *_HOURS)
+
 # Any word that tells a stranger this call is about money. Generous on purpose: a harmless sentence that
 # is replaced costs a second, a leak cannot be taken back.
-_DEBT = _words(
+_DEBT = words(
     r"loans?", r"lend(?:er|ers|ing)?", r"borrow(?:er|ed|ing)?", r"emis?", r"e\.?m\.?i\.?", r"instal?l?ments?", r"dues?", r"over\s?due",
     r"outstanding", r"owe[sd]?", r"owing", r"debts?", r"debtor", r"(?:re)?pay(?:s|ing|ment|ments|able)?", r"(?:re)?paid", r"balance",
     r"financ(?:e|es|ial|ing)", r"credit", r"bank(?:ing)?", r"nbfc", r"money", r"cash", r"rupees?", r"rs\.?", r"inr", r"amounts?", r"fees?",
@@ -108,7 +163,7 @@ _MONEY_SIGN = re.compile(r"[₹$]")
 
 # Para 100Z: no threats, no intimidation, nothing misleading about consequences. The agent has no reason
 # to raise any of these. A person can explain consequences.
-_THREAT = _words(
+_THREAT = words(
     r"police", r"arrest(?:ed)?", r"jail", r"prison", r"court", r"lawsuit", r"sue[ds]?", r"suing", r"lawyers?", r"advocate", r"fir", r"warrant",
     r"legal\s+(?:action|notice|proceedings?|steps?|case)", r"criminal", r"seiz(?:e|ed|ure)", r"confiscat\w*", r"repossess\w*", r"blacklist\w*",
     r"cibil", r"credit\s+(?:score|report|history|rating|bureau)", r"consequences", r"serious\s+trouble", r"last\s+(?:warning|chance)", r"final\s+warning",
@@ -118,11 +173,11 @@ _THREAT = _words(
     r"kanooni", r"kanuni", r"giraft?a+r", r"adalat", r"mukadma", r"badna+m", r"thana", r"anja+m",
 )  # fmt: skip
 
-_CONCESSION = _words(
+_CONCESSION = words(
     r"waiv(?:e|ed|er|ers|ing)", r"discounts?", r"settle(?:ment)?", r"reduc(?:e|ed|tion)", r"writ(?:e|ten)\s+off", r"cancel(?:led)?\s+(?:the|your)\s+(?:loan|fee|charge)s?",
     r"extension", r"moratorium", r"माफ़?", r"छूट", r"ma+f", r"chhoot", r"kam\s+kar",
 )  # fmt: skip
-_NEGATED = _words(
+_NEGATED = words(
     r"can'?t", r"cannot", r"can\s+not", r"not", r"don'?t", r"won'?t", r"unable", r"isn'?t", r"never", r"only\s+a\s+person",
     r"नहीं", r"नही", r"मत", r"nahi+n?", r"nahin", r"mat",
 )  # fmt: skip
@@ -132,7 +187,7 @@ _HUMAN_CLAIM = re.compile(
     r"मैं\s+(?:एक\s+)?(?:इंसान|असली\s+इंसान)\s+हूँ|main\s+(?:ek\s+)?insa+n\s+hoo?n",
     re.I,
 )
-_ABOUT_THE_DEBT = _words(
+_ABOUT_THE_DEBT = words(
     r"dues?", r"owe[sd]?", r"outstanding", r"total", r"balance", r"overdue", r"instal?l?ment", r"emi", r"late\s+(?:fee|charge)",
     r"बकाया", r"कुल", r"किस्त", r"बाकी", r"बाक़ी", r"बनता", r"बनते", r"baka+ya+", r"kul", r"ba+ki", r"kist",
 )  # fmt: skip
@@ -151,7 +206,7 @@ _MONTH = "|".join(sorted(_MONTHS, key=len, reverse=True))
 _DAY_MONTH = re.compile(rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?({_MONTH})(?![\w\u0900-\u097F])", re.I)
 _MONTH_DAY = re.compile(rf"(?<![\w\u0900-\u097F])({_MONTH})\s+(\d{{1,2}})(?:st|nd|rd|th)?(?!\d)", re.I)
 _NUMBER = re.compile(r"(?<![\d.])\d[\d,]*(?:\.\d+)?")
-_SPELLED_NUMBER = _words(
+_SPELLED_NUMBER = words(
     r"hundreds?", r"thousands?", r"lakhs?", r"lacs?", r"crores?", r"सौ", r"हज़ार", r"हजार", r"लाख", r"करोड़", r"hazaa?r", r"hajaa?r", r"sau",
 )  # fmt: skip
 _CLOCK = re.compile(r"\b\d{1,2}[:.]\d{2}\b")
