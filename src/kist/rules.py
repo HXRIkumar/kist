@@ -23,6 +23,7 @@ PROMISE_DAYS = 10  # lender's policy: the last day that can be promised, counted
 CALLBACK_DAYS = 7
 MIN_PART_PAYMENT = 0.25  # lender's policy: share of the dues that a part payment must reach
 RETENTION_DAYS = 183  # six months, para 100P
+HELPLINE = 14416  # Tele-MANAS, the Indian government's free mental health line
 
 
 # ---- may this happen? ----------------------------------------------------------------------------
@@ -201,7 +202,7 @@ def check_speech(sentence: str, facts: Facts) -> Verdict:
     if m := _SPELLED_NUMBER.search(text):
         return Verdict(False, "amount_not_in_digits", m.group())
     said = normalise(facts.caller_words)
-    unknown = _amounts_said(text) - facts.amounts
+    unknown = _amounts_said(text) - facts.amounts - {HELPLINE}
     if unknown and not _ABOUT_THE_DEBT.search(text):
         unknown -= amounts_in(said)  # "you said 2,000" is fine; "your dues are 2,000" is not
     if unknown:
