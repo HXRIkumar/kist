@@ -6,6 +6,7 @@ measured in tests is what runs in a call.
 
 from __future__ import annotations
 
+import asyncio
 import re
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
@@ -52,6 +53,7 @@ class Turn:
     tool: str = ""
     blocked: list[str] = field(default_factory=list)
     usage: Usage | None = None
+    early: bool = False  # the model had been asked before the turn was certain
 
 
 def language_of(text: str, current: Language) -> Language:
@@ -79,9 +81,40 @@ def split_sentences(buffer: str) -> tuple[list[str], str]:
     return [p for p in parts if p], buffer[start:]
 
 
+def _letters(text: str) -> str:
+    return re.sub(r"[^\w\u0900-\u097F]+", " ", normalise(text).lower()).strip()
+
+
+class _Early:
+    """A reply that was asked for while the caller may still go on. Until it is used, it has no effect."""
+
+    def __init__(self, heard: str, parts: AsyncIterator[str | ToolCall | Usage]) -> None:
+        self.heard = _letters(heard)
+        self._queue: asyncio.Queue[str | ToolCall | Usage | ModelFailed | None] = asyncio.Queue()
+        self._task = asyncio.create_task(self._collect(parts))
+
+    async def _collect(self, parts: AsyncIterator[str | ToolCall | Usage]) -> None:
+        try:
+            async for part in parts:
+                self._queue.put_nowait(part)
+            self._queue.put_nowait(None)
+        except ModelFailed as e:
+            self._queue.put_nowait(e)
+
+    async def parts(self) -> AsyncIterator[str | ToolCall | Usage]:
+        while (part := await self._queue.get()) is not None:
+            if isinstance(part, ModelFailed):
+                raise part
+            yield part
+
+    def drop(self) -> None:
+        self._task.cancel()
+
+
 class Conversation:
     def __init__(self, call: Call, model: Model) -> None:
         self.call, self.model = call, model
+        self._early: _Early | None = None
         self.messages: list[dict[str, str]] = []
         self.turns: list[Turn] = []
 
@@ -91,18 +124,47 @@ class Conversation:
         await self.call.log("agent", text=line.text, line=line.key)
         return Spoken(line.text, line.key)
 
+    def prepare(self, heard: str) -> None:
+        """Ask the model now, because the caller has probably finished. If they go on, the answer is thrown away.
+
+        Only the question is early. Tools run and rules are applied in `reply`, once the turn is certain.
+        """
+        if self.call.ended or not _letters(heard) or urgent_reason(heard):
+            return
+        if self._early:
+            if self._early.heard == _letters(heard):
+                return
+            self._early.drop()
+        self._early = _Early(heard, self.model.stream(self._request(heard)))
+
+    def _request(self, heard: str) -> Request:
+        heard = normalise(heard).strip()
+        return Request(
+            role="agent",
+            instructions=prompts.AFTER_IDENTITY if self.call.confirmed else prompts.BEFORE_IDENTITY,
+            context=prompts.context(self.call, language_of(heard, self.call.language)),
+            messages=[*self.messages, {"role": "user", "content": heard}],
+            tools=self.call.tools(),
+        )
+
     async def reply(self, heard: str) -> AsyncIterator[Spoken]:
         call = self.call
         heard = normalise(heard).strip()
         turn = Turn(heard)
         self.turns.append(turn)
+        early, self._early = self._early, None
+        if early and early.heard != _letters(heard):
+            early.drop()
+            early = None
+        turn.early = early is not None
+        parts = early.parts() if early else self.model.stream(self._request(heard))
         call.caller_words = f"{call.caller_words}\n{heard}"[-4000:]
         call.last_words = heard
         call.language = language_of(heard, call.language)
         self._remember("user", heard or "(nothing could be understood)")
         await call.log("caller", text=heard)
         try:
-            async for spoken in self._answer(heard, turn):
+            async for spoken in self._answer(heard, turn, parts):
                 turn.said.append(spoken.text)
                 yield spoken
         finally:  # also when the caller interrupts and the rest is never asked for
@@ -111,7 +173,7 @@ class Conversation:
                 self._remember("assistant", text)
             await call.log("agent", text=text, line=turn.tool, blocked=turn.blocked)
 
-    async def _answer(self, heard: str, turn: Turn) -> AsyncIterator[Spoken]:
+    async def _answer(self, heard: str, turn: Turn, parts: AsyncIterator[str | ToolCall | Usage]) -> AsyncIterator[Spoken]:
         call = self.call
         if not heard:
             yield self._fixed(Line(say("say_again", call.language), "say_again"))
@@ -124,16 +186,9 @@ class Conversation:
                 line = await call.stop_for(reason)
             yield self._fixed(line)
             return
-        request = Request(
-            role="agent",
-            instructions=prompts.AFTER_IDENTITY if call.confirmed else prompts.BEFORE_IDENTITY,
-            context=prompts.context(call),
-            messages=list(self.messages),
-            tools=call.tools(),
-        )
         buffer, wanted = "", None
         try:
-            async for part in self.model.stream(request):
+            async for part in parts:
                 if isinstance(part, Usage):
                     turn.usage = part
                 elif isinstance(part, ToolCall):

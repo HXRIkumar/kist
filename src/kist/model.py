@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import time
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
-from openai import AsyncOpenAI, OpenAIError
+import httpx
+from openai import AsyncOpenAI, DefaultAsyncHttpxClient, OpenAIError
 
 from kist.config import setting
 from kist.spend import Ledger
@@ -60,7 +62,15 @@ class Luna:
     def __init__(self, ledger: Ledger | None = None, *, name: str = "gpt-6-luna", tier: str | None = None) -> None:
         self.name, self.ledger = name, ledger or Ledger()
         self.tier = tier or setting("SERVICE_TIER", "default")
-        self._client = AsyncOpenAI(timeout=15, max_retries=1)
+        # The library closes a connection after 5 idle seconds, and callers talk for longer than that. Opening a
+        # new one costs several hundred milliseconds in every turn.
+        keep = httpx.Limits(max_connections=20, max_keepalive_connections=10, keepalive_expiry=300)
+        self._client = AsyncOpenAI(timeout=15, max_retries=1, http_client=DefaultAsyncHttpxClient(limits=keep))
+
+    async def warm_up(self) -> None:
+        """Open the connection while the greeting plays. Listing one model is free."""
+        with contextlib.suppress(OpenAIError):
+            await self._client.models.retrieve(self.name)
 
     async def stream(self, request: Request) -> AsyncIterator[str | ToolCall | Usage]:
         """One quick retry, but only while nothing has been passed on: half a reply cannot be taken back."""
@@ -77,6 +87,7 @@ class Luna:
 
     async def _once(self, request: Request) -> AsyncIterator[str | ToolCall | Usage]:
         self.ledger.check("openai")
+        finished = False
         started, first = time.perf_counter(), 0.0
         static: dict[str, Any] = {"type": "input_text", "text": request.instructions}
         if len(request.instructions) + len(json.dumps(request.tools)) >= CACHEABLE_CHARS:
@@ -107,18 +118,34 @@ class Luna:
                     except ValueError:
                         yield ToolCall(event.item.name, {})
                 elif event.type in {"response.completed", "response.incomplete"}:
+                    finished = True
                     yield self._price(request, event.response.usage, started, first)
                 elif event.type in {"response.failed", "error"}:
                     raise ModelFailed(event.type)
         except OpenAIError as e:
             raise ModelFailed(f"{type(e).__name__} {getattr(e, 'code', None) or ''}".strip()) from e
+        finally:
+            if not finished:  # dropped halfway: it is still paid for, so write down a careful guess
+                sent = (
+                    len(request.instructions)
+                    + len(request.context)
+                    + len(json.dumps(request.tools))
+                    + sum(len(m["content"]) for m in request.messages)
+                )
+                self.ledger.add(
+                    "openai", sent / 3 * PRICES[self.name]["input"] / 1e6 * self._multiplier, f"{request.role}, dropped"
+                )
+
+    @property
+    def _multiplier(self) -> float:
+        return FAST_TIER if self.tier in {"fast", "priority"} else 1.0
 
     def _price(self, request: Request, usage: Any, started: float, first: float) -> Usage:
         details, p = usage.input_tokens_details, PRICES[self.name]
         cached, written = details.cached_tokens or 0, getattr(details, "cache_write_tokens", 0) or 0
         fresh = usage.input_tokens - cached - written
         cost = (fresh * p["input"] + cached * p["cached"] + written * p["cache_write"] + usage.output_tokens * p["output"]) / 1e6
-        cost *= FAST_TIER if self.tier in {"fast", "priority"} else 1
+        cost *= self._multiplier
         self.ledger.add("openai", cost, request.role)
         now = time.perf_counter()
         return Usage(

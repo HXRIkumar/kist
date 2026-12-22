@@ -6,7 +6,7 @@ from __future__ import annotations
 from datetime import timedelta
 
 from kist.call import Call
-from kist.lines import day_name, money
+from kist.lines import Language, day_name, money
 from kist.rules import last_promise_day
 
 STYLE = """You are Asha, a warm, calm AI assistant from Marigold, on a recorded phone call in India. You are a woman; use feminine verbs in Hindi.
@@ -57,16 +57,17 @@ Facts:
 - For complaints: Meera Joshi, Grievance Officer. Her contact details are in the message with the payment link."""
 
 
-def context(call: Call) -> str:
+def context(call: Call, language: Language) -> str:
     """Facts for this turn. The calendar means the model never has to work out a weekday."""
-    lines = [f"Language: {'Hindi mixed with everyday English' if call.language == 'hi' else 'English'}"]
+    lines = [f"Language: {'Hindi mixed with everyday English' if language == 'hi' else 'English'}"]
+    name = call.account.name_hi if language == "hi" else call.account.name
     now = call.now()
     lines.append(f"Now: {day_name(now.date(), 'en')} {now.year}, {now:%H:%M}")
     days = [call.today + timedelta(days=n) for n in range(15)]
     lines.append("Calendar: " + ", ".join(f"{d:%a} {d.isoformat()}" for d in days))
     if not call.confirmed:
-        return "\n".join([*lines, f"You asked for: {call.name}"])
-    lines.append(f"Customer: {call.name}")
+        return "\n".join([*lines, f"You asked for: {name}"])
+    lines.append(f"Customer: {name}")
     if call.dues:
         d = call.dues
         fee = f" plus a late fee of {money(d.late_fee)}" if d.late_fee else ""

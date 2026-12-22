@@ -16,10 +16,11 @@ from typing import Any, Protocol
 from num2words import num2words
 
 from kist.config import DATA, setting
-from kist.lines import Language
+from kist.lines import Language, openings
 from kist.rules import DAY_MONTH
 from kist.spend import Ledger
 
+LANGUAGES: tuple[Language, ...] = ("en", "hi")
 RATE = 24_000  # samples per second, 16-bit mono
 BYTES_PER_SECOND = RATE * 2
 SARVAM_VOICE_INR = 3.0 / 1000  # per character, bulbul:v3, from Sarvam's price page on 22 December 2026
@@ -271,3 +272,25 @@ def make_mouth(name: str | None = None) -> Mouth:
 
     name = name or setting("VOICE", "sarvam" if os.environ.get("SARVAM_API_KEY") else "local")
     return Mouth(SarvamVoice() if name == "sarvam" else LocalVoice())
+
+
+async def store_openings(voice: Voice) -> int:
+    """Speak the first sentence of every line once, so no call has to wait for it. Returns the characters spoken."""
+    from livekit.agents.utils import http_context
+
+    async def speak(text: str, language: Language) -> int:
+        mouth = Mouth(voice)
+        if mouth._path(text, language).exists():
+            return 0
+        async with four_at_a_time:
+            async for _ in mouth.speak(text, language):
+                pass
+        return len(text)
+
+    four_at_a_time = asyncio.Semaphore(4)
+    async with http_context.open():
+        return sum(await asyncio.gather(*[speak(text, lang) for lang in LANGUAGES for text in openings(lang)]))
+
+
+if __name__ == "__main__":
+    print("Characters spoken:", asyncio.run(store_openings(make_mouth().voice)))
