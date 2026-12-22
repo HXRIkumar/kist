@@ -76,3 +76,42 @@ CREATE TABLE IF NOT EXISTS lender.handovers (
     urgent     boolean NOT NULL DEFAULT false,
     summary    text NOT NULL
 );
+
+-- Results on their way to the CRM. A row is written in the same transaction that ends the call, so a call
+-- cannot end without its result being queued, and a result cannot be queued twice.
+CREATE TABLE IF NOT EXISTS lender.outbox (
+    id           uuid PRIMARY KEY,                       -- the CRM uses it to ignore repeats
+    kind         text NOT NULL,
+    payload      jsonb NOT NULL,
+    created_at   timestamptz NOT NULL DEFAULT now(),
+    attempts     int NOT NULL DEFAULT 0,
+    next_try_at  timestamptz NOT NULL DEFAULT now(),
+    delivered_at timestamptz,
+    last_error   text
+);
+CREATE INDEX IF NOT EXISTS outbox_waiting ON lender.outbox (next_try_at) WHERE delivered_at IS NULL;
+
+CREATE TABLE IF NOT EXISTS crm.events (
+    id          uuid PRIMARY KEY,
+    kind        text NOT NULL,
+    payload     jsonb NOT NULL,
+    received_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS crm.contacts (
+    account_id     text PRIMARY KEY,
+    name           text NOT NULL,
+    calls          int  NOT NULL DEFAULT 0,
+    last_outcome   text NOT NULL,
+    last_call_at   timestamptz NOT NULL,
+    next_action    text NOT NULL
+);
+CREATE TABLE IF NOT EXISTS crm.cases (
+    call_id    uuid PRIMARY KEY,
+    account_id text NOT NULL,
+    name       text NOT NULL,
+    reason     text NOT NULL,
+    urgent     boolean NOT NULL,
+    summary    text NOT NULL,
+    opened_at  timestamptz NOT NULL DEFAULT now(),
+    closed_at  timestamptz
+);
