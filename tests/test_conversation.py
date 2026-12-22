@@ -138,6 +138,15 @@ async def test_after_an_interruption_only_what_was_heard_counts(new_call):
     assert (await answer(c, "yes"))[0].key == "promise_saved"
 
 
+async def test_a_question_nobody_heard_can_be_asked_again(new_call):
+    """ "Yes, speaking": the agent took "yes" for the whole answer and was cut off before its first word."""
+    c = await start(new_call, [ToolCall("ask_birth_date", {})], [ToolCall("ask_birth_date", {})])
+    await answer(c, "Yes.")
+    assert "ask_birth_date" not in {t["name"] for t in c.call.tools()}
+    c.interrupted("")
+    assert (await answer(c, "Speaking."))[0].key == "ask_birth_date"
+
+
 async def test_a_reply_cut_off_midway_is_still_written_down(new_call):
     c = await start(new_call, ["One moment. ", "Two moments. ", "Three."])
     stream = c.reply("hello")

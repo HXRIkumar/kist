@@ -273,6 +273,8 @@ class Call:
 
     def not_heard(self, heard: str) -> None:
         """The caller cut the agent off. A read-back counts only if its amount and its day were both heard."""
+        if not heard.strip():
+            self.last_line, self._repeats = "", 0  # it was never said, so it may be said again
         if self.pending:
             text = normalise(heard)
             day = (self.pending.day.month, self.pending.day.day)
