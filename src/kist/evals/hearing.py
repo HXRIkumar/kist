@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from kist.config import DATA, ROOT
-from kist.rules import normalise
+from kist.sounds import same_word, words_of
 from kist.speech import DEEPGRAM_EARS_USD, SARVAM_EARS_INR
 from kist.spend import Ledger
 
@@ -35,45 +35,6 @@ SOURCE = DATA / "hiacc" / "adult_test.parquet"
 TRANSCRIPTS = ROOT / "data" / "hearing"
 RESULT = ROOT / "results" / "hearing.json"
 RATE = 16_000
-
-# ---- the same word in either script --------------------------------------------------------------------
-
-_DEVANAGARI = dict(
-    zip(
-        "कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहंँ",
-        "k k g g n c c j j n t t d d n t t d d n p f b b m y r l v s s s h n n".split(),
-        strict=True,
-    )
-)
-_LATIN = [("sch", "sk"), ("ght", "t"), ("qu", "kv"), ("tion", "sn"), ("sh", "s"), ("ch", "c"), ("ph", "f"), ("th", "t"), ("gh", "g"), ("ck", "k"), ("q", "k"), ("x", "ks"), ("z", "j"), ("w", "v"), ("dge", "j")]  # fmt: skip
-
-
-def words_of(text: str) -> list[str]:
-    text = normalise(text).lower().replace("'", "")
-    text = re.sub(r"(?<=\d),(?=\d)", "", text)
-    text = text.replace("\u093c", "").replace("\u0901", "\u0902")  # ज़्यादा and ज्यादा, हाँ and हां: both spellings are common
-    return re.sub(r"[^\w\u0900-\u0963\u0966-\u097F]+", " ", text).split()
-
-
-def consonants(word: str) -> str:
-    """How a word sounds without its vowels, in either script: payment and पेमेंट are both pmnt."""
-    if re.search(r"[\u0900-\u097F]", word):
-        sounds = "".join(_DEVANAGARI.get(c, "") for c in word)
-    else:
-        sounds = re.sub(r"(?<!g)g(?=[ei])", "j", re.sub(r"c(?=[eiy])", "s", word))
-        for a, b in _LATIN:
-            sounds = sounds.replace(a, b)
-        sounds = re.sub(r"c(?!h)", "k", sounds) if "ch" not in word else sounds
-        sounds = re.sub(r"[aeiou0-9_]", "", sounds)
-    sounds = sounds.replace("y", "").replace("h", "") or sounds
-    return re.sub(r"(.)\1+", r"\1", sounds)
-
-
-def same_word(a: str, b: str) -> bool:
-    if a == b:
-        return True
-    crossing = bool(re.search(r"[\u0900-\u097F]", a)) != bool(re.search(r"[\u0900-\u097F]", b))
-    return crossing and len(consonants(a)) >= 2 and consonants(a) == consonants(b)
 
 
 def errors(reference: list[str], heard: list[str], either_script: bool) -> int:
