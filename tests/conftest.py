@@ -29,10 +29,13 @@ async def store():
 def new_call(store):
     """A call to Rohan Mehta, born on 14 March, who owes ₹4,100 and a late fee of ₹250."""
 
-    async def make(*, language: str = "en", dues: bool = True, at: datetime = NOON, opened: bool = True) -> Call:
+    async def make(
+        *, language: str = "en", dues: bool = True, at: datetime = NOON, opened: bool = True, says: str = "14 March, Friday"
+    ) -> Call:
         account = Account(f"test-{uuid4()}", "Rohan Mehta", "रोहन मेहता", language, 14, 3, "+919000004321")
         await store.add_account(account, Dues(date(2026, 12, 5), 4100, 250) if dues else None)
         call = Call(store, account, clock_now=lambda: at)
+        call.hear(says)  # tests that send tool requests directly still need the caller to have said something
         if opened:
             await call.open()
         return call

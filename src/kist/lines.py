@@ -45,8 +45,8 @@ _LINES: dict[str, dict[Language, str]] = {
         "hi": "नमस्ते, मैं {agent} बोल रही हूँ, {lender} की AI assistant। यह call record हो रही है। क्या मेरी बात {name} जी से हो रही है?",
     },
     "ask_birth_date": {
-        "en": "Thank you. This is a personal matter, so first please tell me your date of birth, the day and the month.",
-        "hi": "धन्यवाद। यह एक निजी मामला है, इसलिए पहले अपनी जन्म की तारीख बताइए, दिन और महीना।",
+        "en": "Thank you. To be sure I have the right person, please tell me your date of birth, the day and the month.",
+        "hi": "धन्यवाद। मैं सही व्यक्ति से बात कर रही हूँ, यह पक्का करने के लिए अपनी जन्म की तारीख बताइए, दिन और महीना।",
     },
     "birth_date_retry": {
         "en": "That doesn't match what I have. Could you say the day and the month of your birth once more?",
@@ -77,8 +77,8 @@ _LINES: dict[str, dict[Language, str]] = {
         "hi": "धन्यवाद। {first} जी, अच्छी बात यह है कि अभी आपके loan पर कुछ भी बकाया नहीं है। क्या आप कुछ और पूछना चाहेंगे?",
     },
     "read_back": {
-        "en": "Let me read that back. You'll pay {amount} on {day}. Is that right?",
-        "hi": "मैं दोहरा देती हूँ। आप {day} को {amount} pay करेंगे। क्या यह सही है?",
+        "en": "Let me read that back. You'll pay {amount} {on_day}. Is that right?",
+        "hi": "मैं दोहरा देती हूँ। आप {on_day} {amount} pay करेंगे। क्या यह सही है?",
     },
     "promise_saved": {
         "en": "All done. I've noted {amount} for {day}. Shall I send the payment link to your registered number?",
@@ -104,9 +104,13 @@ _LINES: dict[str, dict[Language, str]] = {
         "en": "I've sent the payment link. It went to your registered number ending in {last_digits}. Is there anything else?",
         "hi": "मैंने payment link भेज दिया है। वह आपके registered number पर गया है, जिसके आख़िरी अंक {last_digits} हैं। और कुछ?",
     },
+    "link_registered_only": {
+        "en": "For your safety, the link can only go to your registered number. Shall I send it there, or would you rather tell me a day to pay?",
+        "hi": "आपकी सुरक्षा के लिए link सिर्फ़ आपके registered number पर जा सकता है। क्या मैं वहीं भेज दूँ, या आप payment का कोई दिन बताना चाहेंगे?",
+    },
     "callback_saved": {
-        "en": "All right. We'll call again on {day} at {time}. Thank you, goodbye.",
-        "hi": "ठीक है। हम {day} को {time} बजे फिर call करेंगे। धन्यवाद, नमस्ते।",
+        "en": "All right. We'll call again {on_day}, at {time}. Thank you, goodbye.",
+        "hi": "ठीक है। हम {on_day} {time} बजे फिर call करेंगे। धन्यवाद, नमस्ते।",
     },
     "ask_callback_time": {
         "en": "No problem. Which day and what time should I call?",
@@ -135,6 +139,22 @@ _LINES: dict[str, dict[Language, str]] = {
     "hand_over_other": {
         "en": "Of course. I'm passing this to a person on our team, with notes so you won't have to repeat yourself. They will call {when}. Goodbye.",
         "hi": "ज़रूर। मैं यह बात अपनी team के एक व्यक्ति को दे रही हूँ, पूरी जानकारी के साथ, ताकि आपको दोहराना न पड़े। वे {when} call करेंगे। नमस्ते।",
+    },
+    "reassure": {
+        "en": "Please don't worry, nobody sends the police for a late instalment. I can't explain more than that, but a person from our team can.",
+        "hi": "चिंता मत कीजिए, देर से किस्त देने पर कोई पुलिस नहीं भेजता। मैं इससे ज़्यादा नहीं बता सकती, लेकिन हमारी team से कोई बता सकता है।",
+    },
+    "already_noted": {
+        "en": "Yes, that is noted. {amount} {on_day}. Is there anything else?",
+        "hi": "जी हाँ, यह note है। {on_day} {amount}। और कुछ?",
+    },
+    "before_you_go": {
+        "en": "Before I go. Is there a day that would work for you, or shall I ask a person to call you?",
+        "hi": "फ़ोन रखने से पहले। क्या कोई दिन आपके लिए ठीक रहेगा, या मैं किसी व्यक्ति से call करवा दूँ?",
+    },
+    "ask_which_day": {
+        "en": "I understand. Which day would that be?",
+        "hi": "मैं समझती हूँ। वह कौन सा दिन होगा?",
     },
     "end": {"en": "Thank you for your time. Goodbye.", "hi": "आपके समय के लिए धन्यवाद। नमस्ते।"},
     # Spoken instead of a sentence that a rule stopped.
@@ -179,6 +199,15 @@ def day_name(day: date, language: Language, *, weekday: bool = True) -> str:
     if language == "hi":
         return f"{_DAYS_HI[day.weekday()] + ', ' if weekday else ''}{day.day} {_MONTHS_HI[day.month - 1]}"
     return f"{_DAYS_EN[day.weekday()] + ', ' if weekday else ''}{day.day} {_MONTHS_EN[day.month - 1]}"
+
+
+def on_day(day: date, today: date, language: Language) -> str:
+    """The day as the caller thinks of it. Somebody who said "tomorrow" does not recognise "Wednesday, 23 December"."""
+    near = {0: ("today", "आज"), 1: ("tomorrow", "कल"), 2: ("the day after tomorrow", "परसों")}.get((day - today).days)
+    full = day_name(day, language)
+    if language == "en":
+        return f"{near[0]}, {full}" if near else f"on {full}"
+    return f"{near[1]}, {full} को" if near else f"{full} को"
 
 
 def clock(at: time, language: Language) -> str:
