@@ -29,7 +29,7 @@ async def test_the_smallest_whole_call(new_call):
     assert "₹4,350" in dues.text
     assert "5 December" in dues.text
     read_back = await call.use("propose_promise", FRIDAY)
-    assert read_back.text == "Let me read that back: you'll pay ₹4,350 on Friday, 25 December. Is that right?"
+    assert read_back.text == "Let me read that back. You'll pay ₹4,350 on Friday, 25 December. Is that right?"
     assert await saved(call, "promises") == []  # nothing is recorded until they agree
     await call.use("confirm_promise", {})
     await call.use("send_payment_link", {})
@@ -99,7 +99,7 @@ async def test_a_relative_can_leave_a_time(new_call):
     assert "someone_else" not in {t["name"] for t in call.tools()}
     call.last_words = "tomorrow at half past five"
     line = await call.use("book_callback", {"day": "2026-12-23", "time": "17:30"})
-    assert line.text == "All right, we'll call again on Wednesday, 23 December at 5:30 PM. Thank you, goodbye."
+    assert line.text == "All right. We'll call again on Wednesday, 23 December at 5:30 PM. Thank you, goodbye."
     assert call.outcome == "callback"
 
 
@@ -170,7 +170,7 @@ async def test_promises_outside_the_rules_are_not_taken(new_call, args, key):
 async def test_a_read_back_that_was_cut_off_is_read_again(new_call):
     call = await confirmed(new_call)
     await call.use("propose_promise", FRIDAY)
-    call.not_heard("Let me read that back: you'll pay ₹4,350 on")
+    call.not_heard("Let me read that back. You'll pay ₹4,350 on")
     assert (await call.use("confirm_promise", {})).key == "read_back"
     assert await saved(call, "promises") == []
     assert (await call.use("confirm_promise", {})).key == "promise_saved"
@@ -179,7 +179,7 @@ async def test_a_read_back_that_was_cut_off_is_read_again(new_call):
 async def test_a_yes_over_the_last_words_still_counts(new_call):
     call = await confirmed(new_call)
     await call.use("propose_promise", FRIDAY)
-    call.not_heard("Let me read that back: you'll pay ₹4,350 on Friday, 25 December.")
+    call.not_heard("Let me read that back. You'll pay ₹4,350 on Friday, 25 December.")
     assert (await call.use("confirm_promise", {})).key == "promise_saved"
 
 
