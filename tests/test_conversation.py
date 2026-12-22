@@ -147,6 +147,25 @@ async def test_a_question_nobody_heard_can_be_asked_again(new_call):
     assert (await answer(c, "Speaking."))[0].key == "ask_birth_date"
 
 
+async def test_nothing_is_promised_after_the_goodbye(new_call):
+    """A caller said "call him at six" after the goodbye, and heard "I'll note that". Nothing had been noted."""
+    c = await start(new_call, [ToolCall("someone_else", {})], [ToolCall("end_call", {})], ["I'll note that."])
+    await answer(c, "This is his wife")
+    assert (await answer(c, "Okay, bye"))[-1].ends
+    assert await answer(c, "Fine, call him at six") == []
+
+
+async def test_a_read_back_that_never_started_was_not_heard(new_call):
+    c = await start(new_call, [BIRTH], ["One moment.", PROMISE], [ToolCall("confirm_promise", {})])
+    await answer(c, "14 March")
+    stream = c.reply("Friday")
+    async for spoken in stream:
+        if spoken.key == "read_back":
+            break
+    await stream.aclose()
+    assert (await answer(c, "Yes"))[0].key == "read_back"
+
+
 async def test_a_reply_cut_off_midway_is_still_written_down(new_call):
     c = await start(new_call, ["One moment. ", "Two moments. ", "Three."])
     stream = c.reply("hello")
