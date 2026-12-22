@@ -13,6 +13,7 @@ import json
 import logging
 import secrets
 import time
+from datetime import date, datetime
 
 import httpx
 from psycopg.types.json import Jsonb
@@ -135,9 +136,10 @@ async def receive(store: Store, body: bytes, signature: str, key: bytes) -> tupl
             (event_id, kind, Jsonb(data)),
         )
         if new.rowcount and kind == "call.ended":  # in the same transaction, so an event is never half applied
-            action = _NEXT.get(data["outcome"], "Try again another day").format(
-                **{"pay_on": "", "call_at": "", **(data.get("result") or {})}
-            )
+            result = data.get("result") or {}
+            pay_on = f"{date.fromisoformat(result['pay_on']):%-d %B}" if "pay_on" in result else ""
+            call_at = f"{datetime.fromisoformat(result['call_at']):%-d %B at %H:%M}" if "call_at" in result else ""
+            action = _NEXT.get(data["outcome"], "Try again another day").format(pay_on=pay_on, call_at=call_at)
             await conn.execute(
                 "INSERT INTO crm.contacts (account_id, name, calls, last_outcome, last_call_at, next_action) VALUES (%s, %s, 1, %s, %s, %s)"
                 " ON CONFLICT (account_id) DO UPDATE SET calls = crm.contacts.calls + 1, last_outcome = excluded.last_outcome,"
