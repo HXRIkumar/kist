@@ -261,6 +261,10 @@ async def answer(ctx: JobContext) -> None:
         if agent.hang_up:  # also when they speak over the goodbye
             ctx.shutdown("the call is finished")
 
+    @session.on("close")
+    def session_closed(_: object) -> None:
+        ctx.shutdown("the caller left")  # otherwise the record would stay open until the time limit
+
     async def closed(reason: str) -> None:
         warm.cancel()
         await call.finish("hung_up")
