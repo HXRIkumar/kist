@@ -148,6 +148,10 @@ _LINES: dict[str, dict[Language, str]] = {
         "en": "Yes, that is noted. {amount} {on_day}. Is there anything else?",
         "hi": "जी हाँ, यह note है। {on_day} {amount}। और कुछ?",
     },
+    "offer_person": {
+        "en": "I can help you find a day to pay. Or shall I ask a person from our team to call you?",
+        "hi": "मैं payment का दिन तय करने में मदद कर सकती हूँ। या मैं अपनी team से किसी को call करने के लिए कहूँ?",
+    },
     "before_you_go": {
         "en": "Before I go. Is there a day that would work for you, or shall I ask a person to call you?",
         "hi": "फ़ोन रखने से पहले। क्या कोई दिन आपके लिए ठीक रहेगा, या मैं किसी व्यक्ति से call करवा दूँ?",

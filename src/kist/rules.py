@@ -99,8 +99,10 @@ def asks_something(text: str) -> bool:
 
 
 def is_closing(text: str) -> bool:
-    """Did the caller say goodbye, thank you, or that there is nothing else?"""
-    return bool(_CLOSING.search(normalise(text)))
+    """Did the caller say goodbye, thank you, or that there is nothing else? A bare "no" only counts in a short answer:
+    "just tell me yes or no" is not a goodbye."""
+    text = normalise(text)
+    return bool(_CLOSING.search(text)) or (len(text.split()) <= 4 and bool(_REFUSING.search(text)))
 
 
 def names_a_birth_date(text: str) -> bool:
@@ -158,9 +160,10 @@ _QUESTION = words(
     r"क्या", r"क्यों", r"कौन", r"कैसे", r"कब", r"कितन[ाेी]", r"कहाँ", r"किस(?:लिए|से)?", r"kya", r"kyu+n?", r"kaun", r"kaise", r"kab", r"kitn[aei]", r"kis",
 )  # fmt: skip
 _CLOSING = words(
-    r"(?:good\s?)?bye", r"thanks?", r"thank\s+you", r"that'?s\s+(?:all|it)", r"nothing\s+(?:else|more)", r"no", r"nope", r"not\s+now", r"stop", r"hang(?:ing)?\s+up", r"leave\s+me",
-    r"धन्यवाद", r"शुक्रिया", r"नमस्ते", r"बाय", r"बस", r"नहीं", r"अलविदा", r"रखती", r"रखता", r"रखो", r"dhanyava+d", r"shukriya", r"namaste", r"bas", r"nahi+n?", r"rakhta", r"rakhti",
+    r"(?:good\s?)?bye", r"thanks?", r"thank\s+you", r"that'?s\s+(?:all|it)", r"nothing\s+(?:else|more)", r"hang(?:ing)?\s+up", r"leave\s+me",
+    r"धन्यवाद", r"शुक्रिया", r"नमस्ते", r"बाय", r"बस", r"अलविदा", r"रखती", r"रखता", r"रखो", r"dhanyava+d", r"shukriya", r"namaste", r"bas", r"rakhta", r"rakhti",
 )  # fmt: skip
+_REFUSING = words(r"no", r"nope", r"not\s+now", r"stop", r"नहीं", r"nahi+n?")
 _ENGLISH_NUMBERS = (
     "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty "
     "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth "

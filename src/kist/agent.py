@@ -188,7 +188,6 @@ async def answer(ctx: JobContext) -> None:
             await ctx.room.local_participant.send_text(body, topic="kist")
 
     call.listener = show
-    await show("started", {"call_id": str(call.id)})
     tasks: set[asyncio.Task[None]] = set()
 
     def later(coroutine: Any) -> None:
@@ -259,7 +258,7 @@ async def answer(ctx: JobContext) -> None:
             heard = mouth.heard(event.playback_position)
             conversation.interrupted(heard)
             later(call.log("interrupted", heard=heard, after_ms=round(event.playback_position * 1000)))
-        elif agent.hang_up:
+        if agent.hang_up:  # also when they speak over the goodbye
             ctx.shutdown("the call is finished")
 
     async def closed(reason: str) -> None:
@@ -278,6 +277,7 @@ async def answer(ctx: JobContext) -> None:
         log.warning("%s", e)
         ctx.shutdown("outside calling hours")
         return
+    await show("started", {"call_id": str(call.id)})  # only now is the agent in the room
     if session.output.audio:
         session.output.audio.on("playback_finished", played)
     await asyncio.sleep(MAX_CALL_SECONDS)

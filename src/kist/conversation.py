@@ -173,6 +173,9 @@ class Conversation:
 
     async def reply(self, heard: str) -> AsyncIterator[Spoken]:
         call = self.call
+        if call.ended:  # the result is already on its way, so anything said now would be an empty promise
+            await call.log("after_the_end", text=normalise(heard).strip())
+            return
         heard = normalise(heard).strip()
         turn = Turn(heard)
         self.turns.append(turn)
@@ -189,11 +192,15 @@ class Conversation:
         call.language = language_of(heard, call.language)
         self._remember("user", heard or "(nothing could be understood)")
         await call.log("caller", text=heard)
+        finished = False
         try:
             async for spoken in self._answer(heard, turn, parts):
                 turn.said.append(spoken.text)
                 yield spoken
+            finished = True
         finally:  # also when the caller interrupts and the rest is never asked for
+            if not finished:
+                call.not_heard("")  # until the audio says otherwise
             text = " ".join(turn.said)
             if text:
                 self._remember("assistant", text)
@@ -268,6 +275,7 @@ class Conversation:
         if verdict.ok:
             return Spoken(sentence)
         turn.blocked.append(f"{verdict.rule}: {verdict.detail}")
+        self.call.last_line = "safe_customer" if self.call.confirmed else self.call.last_line  # it offers a person
         key = "safe_customer" if self.call.confirmed else "safe_stranger"
         if verdict.rule == "claims_to_be_human":
             key = "safe_ai"
