@@ -275,12 +275,13 @@ class Conversation:
         if verdict.ok:
             return Spoken(sentence)
         turn.blocked.append(f"{verdict.rule}: {verdict.detail}")
-        self.call.last_line = "safe_customer" if self.call.confirmed else self.call.last_line  # it offers a person
         key = "safe_customer" if self.call.confirmed else "safe_stranger"
         if verdict.rule == "claims_to_be_human":
             key = "safe_ai"
         elif verdict.rule == "threat" and self.call.confirmed:
             key = "reassure"  # nearly always the model answering "will you send the police?"
+        if key == "safe_customer":
+            self.call.last_line = key  # it offered a person, so a "yes" now means that
         return Spoken(say(key, self.call.language, name=self.call.name), key)
 
     def _fixed(self, line: Line) -> Spoken:

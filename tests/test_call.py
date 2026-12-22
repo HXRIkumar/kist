@@ -327,5 +327,7 @@ async def test_a_question_brings_an_offer_of_a_person_not_a_transfer(new_call):
     call.hear("What happens if I don't pay?")
     ask = {"reason": "asked_for_person", "summary": "Asked what happens"}
     assert (await call.use("hand_over", ask)).key == "offer_person"
+    call.last_line = ""
+    assert (await call.use("hand_over", {**ask, "reason": "low_confidence"})).key == "offer_person"  # another way to say it
     call.hear("Yes please")
     assert (await call.use("hand_over", ask)).ends

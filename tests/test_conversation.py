@@ -110,6 +110,18 @@ async def test_an_answer_to_nothing_is_not_spoken(new_call):
     assert [s.key for s in await answer(c, "This is Rohan.")] == ["ask_birth_date"]
 
 
+async def test_a_worried_question_is_answered_and_the_call_goes_on(new_call):
+    ask = ToolCall(
+        "hand_over",
+        {"reason": "low_confidence", "summary": "Asked about the police", "answer_first": "The police will not come."},
+    )
+    c = await start(new_call, [BIRTH], [ask])
+    await answer(c, "14 March")
+    said = await answer(c, "What happens if I don't pay? Will you send the police?")
+    assert [s.key for s in said] == ["reassure", "offer_person"]
+    assert not c.call.ended
+
+
 async def test_text_before_a_tool_is_spoken_first(new_call):
     c = await start(
         new_call, [BIRTH], ["I'm sorry to hear that.", ToolCall("hand_over", {"reason": "hardship", "summary": "Lost job"})]

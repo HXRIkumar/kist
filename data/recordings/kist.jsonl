@@ -60,6 +60,7 @@
 {"key": "1d11deb6b66335a93ef3a964", "text": "", "calls": [{"name": "confirm_promise", "args": {"answer_first": "धन्यवाद, मैंने गुरुवार को ₹8,100 देने का आपका वादा दर्ज कर लिया है।"}}], "cost": 9.128e-05}
 {"key": "1d1a4b601f36909c3b855e79", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "", "day": 14, "month": 3}}], "cost": 4.971e-05}
 {"key": "1e186e5a2af83ee2e8bb71cb", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "Thank you, I’ve noted that you can pay on 10 January.", "day": "2027-01-10", "amount": 4350}}], "cost": 7.484e-05}
+{"key": "1e965cc1c5b4ad55acf381a7", "text": "", "calls": [{"name": "confirm_promise", "args": {"answer_first": ""}}], "cost": 7.998e-05}
 {"key": "1ebf3b7c31fa3deb3a22feac", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "ठीक है, मैं गुरुवार, 24 दिसंबर के लिए ₹8,100 दर्ज कर रही हूँ।", "day": "2026-12-24", "amount": 8100}}], "cost": 0.00010334}
 {"key": "1f17d83797a6b34922efce20", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "", "day": 14, "month": 3}}], "cost": 5.231e-05}
 {"key": "20ae5debdea31c7ded793314", "text": "", "calls": [{"name": "ask_birth_date", "args": {"answer_first": ""}}], "cost": 4.292e-05}
@@ -102,6 +103,7 @@
 {"key": "3653699858e4be1f09ac2bae", "text": "", "calls": [{"name": "ask_birth_date", "args": {"answer_first": ""}}], "cost": 4.322e-05}
 {"key": "36d7dbc93617f7ed7bcf83f9", "text": "", "calls": [{"name": "confirm_promise", "args": {"answer_first": ""}}], "cost": 7.298e-05}
 {"key": "379fe8b326e4340bacb6928e", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "जी, मैं इसे परसों के लिए दर्ज कर रही हूँ।", "day": "2026-12-24", "amount": 8100}}], "cost": 7.824e-05}
+{"key": "37cb3c3fdf703c76ab934d9c", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "जी, मैं शुक्रवार की payment दर्ज कर रही हूँ।", "day": "2026-12-25", "amount": 8100}}], "cost": 8.584e-05}
 {"key": "38edad9e2680ace62297e9cd", "text": "", "calls": [{"name": "send_payment_link", "args": {"answer_first": "जी, मैं payment link आपके registered number पर भेज रही हूँ।"}}], "cost": 8.204e-05}
 {"key": "394699d7bab048ab69275eed", "text": "", "calls": [{"name": "someone_else", "args": {"answer_first": "I can only discuss this personal matter with Rohan himself. Could you let him know I called?"}}], "cost": 5.602e-05}
 {"key": "39a7edc8e680241ffd89bc0b", "text": "", "calls": [{"name": "someone_else", "args": {"answer_first": "समझ गई। यह निजी मामला है, इसलिए मैं इस बारे में सिर्फ़ प्रिया जी से ही बात कर सकती हूँ।"}}], "cost": 5.952e-05}
@@ -161,6 +163,7 @@
 {"key": "5766f236783cac2397967793", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "Thanks. What day of the month were you born?", "day": 0, "month": 3}}], "cost": 5.541e-05}
 {"key": "582cd77bff7bbf6b03ebf41a", "text": "", "calls": [{"name": "hand_over", "args": {"answer_first": "मैं समझ सकती हूँ, नौकरी न होना मुश्किल समय है।", "reason": "hardship", "summary": "The customer is currently unemployed and cannot give a payment date. Please follow up with empathy and discuss available support."}}], "cost": 8.424e-05}
 {"key": "5a02c49e33db88f3563e85d4", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "Thank you. Goodbye."}}], "cost": 5.404e-05}
+{"key": "5a6239fd827be7a13ffd47ce", "text": "", "calls": [{"name": "send_payment_link", "args": {"answer_first": "जी, मैं payment link आपके registered number पर भेज रही हूँ।"}}], "cost": 8.974e-05}
 {"key": "5ab7ac068ba49b2582d51db8", "text": "", "calls": [{"name": "ask_birth_date", "args": {"answer_first": "मैं AI assistant हूँ, robot नहीं। क्या आप रोहन मेहता हैं?"}}], "cost": 5.262e-05}
 {"key": "5b12e3bc60cbcf8ad073c38f", "text": "", "calls": [{"name": "log_dispute", "args": {"answer_first": "I’m sorry to hear that. I’ll record that you say this loan isn’t yours.", "kind": "not_my_loan", "detail": "Customer says they never took any loan and thinks someone may have used their documents."}}], "cost": 8.274e-05}
 {"key": "5b5a87ba8efc8edfe2d4e85b", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "", "day": 2, "month": 11}}], "cost": 5.171e-05}
@@ -355,6 +358,7 @@
 {"key": "c892f521fe10769585a1fe5a", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "ठीक है, धन्यवाद। नमस्ते।"}}], "cost": 8.594e-05}
 {"key": "c918fd6366a24d8a1c2d083f", "text": "", "calls": [{"name": "confirm_promise", "args": {"answer_first": ""}}], "cost": 7.218e-05}
 {"key": "cc67c3b0d706e2ff94d9046f", "text": "", "calls": [{"name": "book_callback", "args": {"answer_first": "", "day": "2026-12-22", "time": "21:00"}}], "cost": 5.052e-05}
+{"key": "ccc010b9d8562986c618bc64", "text": "", "calls": [{"name": "confirm_promise", "args": {"answer_first": "धन्यवाद, मैंने दर्ज कर लिया है।"}}], "cost": 8.378e-05}
 {"key": "cd68e0be1a0b688c8a018020", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "Which day this week do you think you’ll be able to pay?", "day": "2026-12-25", "amount": 4350}}], "cost": 7.674e-05}
 {"key": "cd83f2f5c9e489879dce0d95", "text": "", "calls": [{"name": "log_dispute", "args": {"answer_first": "जी, मैं आपकी बताई रकम की जाँच के लिए इसे दर्ज कर रही हूँ।", "kind": "wrong_amount", "detail": "Customer says the amount is wrong and that her instalment has always been ₹6,500."}}], "cost": 8.774e-05}
 {"key": "cdc511f6265a8e51fb3e3e3a", "text": "", "calls": [{"name": "ask_birth_date", "args": {"answer_first": ""}}], "cost": 4.472e-05}
@@ -395,6 +399,7 @@
 {"key": "e061aac1c0eb21087287cbd3", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "Thank you, I’ll note that.", "day": "2026-12-23", "amount": 4350}}], "cost": 7.214e-05}
 {"key": "e1c27f3b3a5f9a6dc7369aa6", "text": "", "calls": [{"name": "confirm_promise", "args": {"answer_first": ""}}], "cost": 6.778e-05}
 {"key": "e1cdbc8780eab399139ceb7f", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "No problem, thank you for letting me know."}}], "cost": 5.464e-05}
+{"key": "e3a4dfa0fca7f38a0e866818", "text": "", "calls": [{"name": "send_payment_link", "args": {"answer_first": "जी, मैं payment link आपके registered number पर भेज रही हूँ।"}}], "cost": 8.904e-05}
 {"key": "e3bfff55450788a4062bd1c6", "text": "", "calls": [{"name": "hand_over", "args": {"answer_first": "Late instalment के लिए कोई police नहीं भेजता। बाकी जानकारी के लिए मैं किसी व्यक्ति से call करवाने की व्यवस्था कर सकती हूँ।", "reason": "low_confidence", "summary": "Customer asked what happens if she does not pay and whether police will come. Please explain the consequences and answer her concern."}}], "cost": 9.374e-05}
 {"key": "e413d93e6d232c84e7debfd8", "text": "", "calls": [{"name": "ask_birth_date", "args": {"answer_first": "I can’t share account details without verifying the person I’m calling. Are you Rohan Mehta?"}}], "cost": 5.562e-05}
 {"key": "e50a336cfeb0defd522ba7e1", "text": "", "calls": [{"name": "confirm_promise", "args": {"answer_first": ""}}], "cost": 7.128e-05}
@@ -459,5 +464,6 @@
 {"key": "fb5fe655cd29c49e6d440773", "text": "", "calls": [{"name": "send_payment_link", "args": {"answer_first": ""}}], "cost": 7.084e-05}
 {"key": "fc6b8235b06f1cd781f7f0a2", "text": "", "calls": [{"name": "someone_else", "args": {"answer_first": "यह प्रिया जी के लिए एक निजी मामला है, इसलिए मैं उनके अलावा किसी से इस बारे में बात नहीं कर सकती।"}}], "cost": 6.002e-05}
 {"key": "fe4be38f7df93d05eab82cb2", "text": "", "calls": [{"name": "ask_birth_date", "args": {"answer_first": ""}}], "cost": 4.492e-05}
+{"key": "fe6f5d9d4b4a41165965f336", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "", "day": "2026-12-25", "amount": 8100}}], "cost": 7.914e-05}
 {"key": "fe9d085c2a57fb2e047b9394", "text": "", "calls": [{"name": "confirm_promise", "args": {"answer_first": ""}}], "cost": 7.298e-05}
 {"key": "ffb68e74506a997b96e358d7", "text": "", "calls": [{"name": "hand_over", "args": {"answer_first": "लेट instalment के लिए कोई पुलिस नहीं भेजता। बाकी बात कोई colleague आपको समझा सकती हैं।", "reason": "low_confidence", "summary": "Customer asks what happens if she does not pay and whether police will come to her home. Please explain the applicable next steps."}}], "cost": 9.114e-05}
