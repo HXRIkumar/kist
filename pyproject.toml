@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "fastapi>=0.168.4",
+    "h2>=4.4.1",
     "httpx>=0.29.0",
     "kokoro-onnx>=0.6.1",
     "livekit-agents[openai,sarvam,silero,turn-detector]==1.9.6",

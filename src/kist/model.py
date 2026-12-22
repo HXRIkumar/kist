@@ -12,7 +12,6 @@ from typing import Any, Protocol
 import httpx
 from openai import AsyncOpenAI, DefaultAsyncHttpxClient, OpenAIError
 
-from kist.config import setting
 from kist.spend import Ledger
 
 # US dollars per million tokens, from OpenAI's model page on 22 December 2026.
@@ -64,11 +63,14 @@ class Luna:
 
     def __init__(self, ledger: Ledger | None = None, *, name: str = "gpt-6-luna", tier: str | None = None) -> None:
         self.name, self.ledger = name, ledger or Ledger()
-        self.tier = tier or setting("SERVICE_TIER", "default")
+        self.tier = tier or "default"
         # The library closes a connection after 5 idle seconds, and callers talk for longer than that. Opening a
         # new one costs several hundred milliseconds in every turn.
         keep = httpx.Limits(max_connections=20, max_keepalive_connections=10, keepalive_expiry=300)
-        self._client = AsyncOpenAI(timeout=15, max_retries=1, http_client=DefaultAsyncHttpxClient(limits=keep))
+        # HTTP/2, because early questions are often dropped. Over HTTP/1.1 that closes the connection, and the next
+        # question once waited 17 seconds.
+        http = DefaultAsyncHttpxClient(http2=True, limits=keep)
+        self._client = AsyncOpenAI(timeout=httpx.Timeout(4, connect=3), max_retries=0, http_client=http)
 
     async def warm_up(self) -> None:
         """Open the connection while the greeting plays. Listing one model is free."""
