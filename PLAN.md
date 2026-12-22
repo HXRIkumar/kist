@@ -63,7 +63,7 @@ From the [RBI (NBFC - Responsible Business Conduct) Directions, 2025](https://ww
 | Say that the call is recorded; keep the record for six months | From 2027 para 100P | Fixed opening line; retention date on every call |
 | Name the grievance officer | From 2027 para 100AA | In every written message, and spoken on request |
 
-Two choices go beyond the rules, and are ours: the agent says it is an AI at the start, as RBI's
+Two choices go beyond the rules, and are mine: the agent says it is an AI at the start, as RBI's
 [voluntary AI guidance](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0)
 suggests, and a dispute stops the repayment talk until a person has looked at it.
 
@@ -89,7 +89,7 @@ Each is one or more pull requests with passing checks.
 | | Limit | How it is kept |
 |---|---|---|
 | OpenAI | $0.50 | Every call is priced and written to a ledger; nothing is sent once the cap is reached |
-| Sarvam speech | Its ₹100 free credit | Same ledger, stops at ₹95. Hari will not pay for voice |
+| Sarvam speech | Its ₹100 free credit | Same ledger, stops at ₹95. I won't pay for voice |
 | Everything else | Nothing | Free speech models on the laptop for daily work and tests |
 | Colab | 1.8 units | Only if a speech model is too slow to test locally |
 
@@ -98,7 +98,7 @@ conversations run on text and cost no speech at all.
 
 ## Risks
 
-| Risk | What we do |
+| Risk | What I do |
 |---|---|
 | The voice is too slow to feel like a call | Milestone 3 measures it before anything is built on top |
 | Speech recognition mishears a date or an amount | Read back in fixed wording; needs a clear yes |
