@@ -157,11 +157,9 @@ async def call(script: str, record: Path | None = None) -> list[dict]:
         await asyncio.gather(mic, *listeners, return_exceptions=True)
     if record:
         save(record, started, sent, heard.pieces)
-    timings = [n for n in heard.notes if n["kind"] == "timing"]
-    for turn, user, agent in zip(
-        turns, [t for t in timings if t["role"] == "user"], [t for t in timings if t["role"] == "assistant"][1:], strict=False
-    ):
-        turn |= {k: v for k, v in (user | agent).items() if k not in {"kind", "role"}}
+    timings = {n["turn"]: n for n in heard.notes if n["kind"] == "timing"}
+    for number, turn in enumerate(turns, 1):
+        turn |= {k: v for k, v in timings.get(number, {}).items() if k not in {"kind", "turn"}}
     return turns
 
 
