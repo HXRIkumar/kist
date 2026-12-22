@@ -13,12 +13,16 @@ from collections.abc import AsyncIterator
 from pathlib import Path
 from typing import Any, Protocol
 
+import numpy as np
 from num2words import num2words
+from opentelemetry.context import Context
+from opentelemetry.trace import Span
 
 from kist.config import DATA, setting
 from kist.lines import Language, openings
 from kist.rules import DAY_MONTH, HINDI_NUMBERS
 from kist.spend import Ledger
+from kist.tracing import tracer
 
 LANGUAGES: tuple[Language, ...] = ("en", "hi")
 RATE = 24_000  # samples per second, 16-bit mono
@@ -80,27 +84,58 @@ class LocalVoice:
         yield (samples.clip(-1, 1) * 32767).astype("int16").tobytes()
 
 
+def _first_audible(sound: bytes) -> int | None:
+    """Where the first sample louder than room noise is, in bytes, less 20 ms so that a soft consonant is kept. Voices
+    begin a clip with 130 to 370 ms of silence, which the caller would have to sit through."""
+    samples = np.frombuffer(sound, dtype=np.int16).astype(int)
+    loud = np.flatnonzero(np.abs(samples) > 200)
+    return 2 * max(0, int(loud[0]) - RATE // 50) if len(loud) else None
+
+
 class Mouth:
     """Speaks sentence by sentence, keeps the sound, and knows how far it got."""
 
     def __init__(self, voice: Voice, cache: Path | None = None) -> None:
         self.voice, self.cache = voice, cache or DATA / "voice"
         self.timeline: list[tuple[str, float]] = []  # sentences of the current reply, with their length in seconds
+        self.trimmed = 0.0  # seconds of silence left out before the first word
         self.replayed = 0  # sentences that did not need the voice
+        self.trace: Context | None = None
+        self.labels: dict[str, Any] = {}  # the call and the turn, for the trace
 
     def begin(self) -> None:
-        self.timeline = []
+        self.timeline, self.trimmed = [], 0.0
 
     def _path(self, text: str, language: Language) -> Path:
         key = hashlib.sha256(f"{self.voice.id}|{language}|{text}".encode()).hexdigest()[:24]
         return self.cache / f"{key}.pcm"
 
     async def speak(self, text: str, language: Language) -> AsyncIterator[bytes]:
+        span = tracer().start_span("voice", self.trace, attributes={**self.labels, "characters": len(text)})
+        waiting = not self.timeline  # the first sentence of a reply: the caller is listening for it
+        first = True
+        try:
+            async for piece in self._sound(text, language, span):
+                if waiting:
+                    audible = _first_audible(piece)
+                    self.trimmed += (len(piece) if audible is None else audible) / BYTES_PER_SECOND
+                    if audible is None:
+                        continue
+                    piece, waiting = piece[audible:], False
+                if first:
+                    span.add_event("first sound")
+                    first = False
+                yield piece
+        finally:
+            span.end()
+
+    async def _sound(self, text: str, language: Language, span: Span) -> AsyncIterator[bytes]:
         path = self._path(text, language)
         entry = len(self.timeline)
         self.timeline.append((text, 0.0))
         if path.exists():
             self.replayed += 1
+            span.set_attribute("replayed", True)
             sound = path.read_bytes()
             self.timeline[entry] = (text, len(sound) / BYTES_PER_SECOND)
             for start in range(0, len(sound), BYTES_PER_SECOND // 5):
@@ -120,6 +155,7 @@ class Mouth:
     def heard(self, seconds: float) -> str:
         """The words the caller heard before cutting in. Within a sentence, by the share of it that was played."""
         words: list[str] = []
+        seconds += self.trimmed
         for text, length in self.timeline:
             if seconds >= length > 0:
                 words.append(text)

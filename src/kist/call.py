@@ -8,7 +8,7 @@ turn needs one model request instead of two, which is where most of the delay in
 from __future__ import annotations
 
 import re
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from datetime import date, datetime, time
 from typing import Any
@@ -164,6 +164,7 @@ class Call:
         self._repeats = 0
         self._tries = 0
         self._seq = 0
+        self.listener: Callable[[str, dict[str, Any]], Awaitable[None]] | None = None  # sees every event as it happens
 
     # ---- facts -----------------------------------------------------------------------------------
 
@@ -230,6 +231,8 @@ class Call:
     async def log(self, kind: str, **data: Any) -> None:
         self._seq += 1
         await self.store.add_event(self.id, self._seq, kind, data)
+        if self.listener:
+            await self.listener(kind, data)
 
     async def use(self, name: str, args: dict[str, Any]) -> Line:
         """Do what the model asked for, if it is allowed now. Always returns something to say."""
@@ -297,7 +300,12 @@ class Call:
 
     async def _look_up_dues(self) -> Line:
         self.dues = await self.store.dues(self.account.id)
-        await self.log("tool", tool="look_up_dues", args={}, result="found" if self.dues else "nothing_due")
+        found = (
+            {"amount": self.dues.amount, "late_fee": self.dues.late_fee, "due_date": self.dues.due_date.isoformat()}
+            if self.dues
+            else {}
+        )
+        await self.log("tool", tool="look_up_dues", args={}, result="found" if self.dues else "nothing_due", **found)
         first = self.name.split()[0]
         if not self.dues:
             return self._line("nothing_due", first=first)
@@ -363,6 +371,7 @@ class Call:
             return self._read_back()
         promise, self.pending = self.pending, None
         await self.store.record("promises", self.id, self.account.id, amount=promise.amount, pay_on=promise.day)
+        await self.log("recorded", what="promise", amount=promise.amount, day=promise.day.isoformat())
         self.promise, self.outcome = promise, "promise"
         return self._line("promise_saved", amount=money(promise.amount), day=day_name(promise.day, self.language, weekday=False))
 
@@ -372,6 +381,7 @@ class Call:
         total = money(self.promise.amount if self.promise else self.dues.total) if self.dues else ""
         body = f"Marigold: pay {total} at https://pay.marigold.example/{self.id.hex[:8]}. Complaints: {GRIEVANCE}"
         await self.store.record("messages", self.id, self.account.id, phone=self.account.phone, body=body)
+        await self.log("recorded", what="link")
         self.outcome = self.outcome or "link_sent"
         self.link_sent = True
         return self._line("link_sent", last_digits=" ".join(self.account.phone[-4:]))
@@ -396,6 +406,7 @@ class Call:
         if callback_problem(when, now=self.now()):
             return self._line("callback_bad_time")
         await self.store.record("callbacks", self.id, self.account.id, call_at=when)
+        await self.log("recorded", what="callback", at=when.isoformat())
         self.outcome = "callback"
         return self._line(
             "callback_saved",
@@ -417,7 +428,9 @@ class Call:
 
     async def _to_person(self, reason: str, summary: str) -> Line:
         urgent = reason == "distress"
-        await self.store.record("handovers", self.id, self.account.id, reason=reason, urgent=urgent, summary=self.brief(summary))
+        brief = self.brief(summary)
+        await self.store.record("handovers", self.id, self.account.id, reason=reason, urgent=urgent, summary=brief)
+        await self.log("recorded", what="handover", reason=reason, urgent=urgent, summary=brief)
         self.outcome = "handover"
         return self._line(
             f"hand_over_{_GROUP.get(reason, 'other')}", when=next_working_hours(self.now(), self.language), ends=True

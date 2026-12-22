@@ -14,7 +14,7 @@ class Beep:
     async def speak(self, text, language):
         self.asked.append(text)
         for _ in text.split():
-            yield b"\x01\x02" * (BYTES_PER_SECOND // 20)
+            yield b"\x01\x20" * (BYTES_PER_SECOND // 20)
 
 
 @pytest.fixture
@@ -66,3 +66,15 @@ def test_numbers_become_words():
         == "Pay four thousand one hundred rupees on fifth December at five thirty PM."
     )
     assert in_words("25 दिसंबर को ₹4,350", "hi") == "पच्चीस दिसंबर को चार हज़ार तीन सौ पचास रुपये"
+
+
+async def test_the_first_word_is_not_kept_waiting(tmp_path):
+    class SlowToStart(Beep):
+        async def speak(self, text, language):
+            yield bytes(BYTES_PER_SECOND // 2)  # half a second of silence
+            yield b"\x00\x20" * (BYTES_PER_SECOND // 4)
+
+    mouth = Mouth(SlowToStart(), tmp_path)
+    assert len(await speak(mouth, "Thank you.")) == BYTES_PER_SECOND // 2
+    assert len(await speak(mouth, "Goodbye.")) == BYTES_PER_SECOND  # a pause between sentences is natural
+    assert mouth.heard(0.5) == "Thank you."
