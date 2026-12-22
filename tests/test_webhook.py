@@ -57,6 +57,18 @@ async def test_a_result_arrives(store, ended):
     assert case["summary"].startswith("Lost their job.")
 
 
+async def test_the_next_step_is_readable(new_call, store):
+    client, _ = crm(store)
+    call = await new_call()
+    await call.use("check_birth_date", {"day": 14, "month": 3})
+    call.hear("Friday")
+    await call.use("propose_promise", {"day": "2026-12-25", "amount": 4350})
+    await call.use("confirm_promise", {})
+    await call.finish()
+    await deliver(store, client, "http://crm", KEY)
+    assert (await contact(store, call))["next_action"] == "Check for the payment on 25 December"
+
+
 async def test_ending_twice_queues_one_result(store, ended):
     assert not await ended.store.end_call(ended.id, ended.now(), "promise")
     assert len(await store.rows("SELECT id FROM lender.outbox")) == 1

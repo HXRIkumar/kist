@@ -44,8 +44,31 @@ jobs:
         run: |
           { echo '### Recorded calls'; echo '```'; grep -v '^pass ' calls.log || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
+  web:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: web}}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json}
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  container:
+    # The image for LiveKit Cloud. Without a key it must still start its database and sign in to a LiveKit server.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t kist .
+      - run: docker run -d --name livekit --network host livekit/livekit-server:v1.14 --dev
+      - run: docker run -d --name kist --network host -e KIST_LIVEKIT=local -e OPENAI_API_KEY=not-a-key kist
+      - run: timeout 90 sh -c 'until docker logs kist 2>&1 | grep -q "registered worker"; do sleep 2; done'
+      - if: failure()
+        run: docker logs kist; docker logs livekit
+
   shell:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: shellcheck scripts/*.sh
+      - run: shellcheck scripts/*.sh deploy/*.sh

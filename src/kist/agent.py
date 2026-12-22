@@ -167,7 +167,7 @@ async def answer(ctx: JobContext) -> None:
         vad=ctx.proc.userdata["vad"],
         turn_handling={
             "turn_detection": inference.TurnDetector(version="v1-mini"),
-            "endpointing": {"min_delay": 0.3, "max_delay": float(setting("MAX_WAIT", "1.2"))},
+            "endpointing": {"min_delay": 0.45, "max_delay": float(setting("MAX_WAIT", "1.2"))},
             "interruption": {"mode": "vad", "min_duration": 0.4},
             # LiveKit's own early generation would run tools. `Conversation.prepare` only asks.
             "preemptive_generation": {"enabled": False},
@@ -181,6 +181,7 @@ async def answer(ctx: JobContext) -> None:
             await ctx.room.local_participant.send_text(body, topic="kist")
 
     call.listener = show
+    await show("started", {"call_id": str(call.id)})
     tasks: set[asyncio.Task[None]] = set()
 
     def later(coroutine: Any) -> None:
