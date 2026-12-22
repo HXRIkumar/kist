@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
@@ -16,6 +16,20 @@ from kist.config import database_url
 from kist.rules import RETENTION_DAYS
 
 SCHEMA = Path(__file__).with_name("schema.sql")
+
+_QUEUE_RESULT = """
+INSERT INTO lender.outbox (id, kind, payload)
+SELECT %(event)s, 'call.ended', jsonb_strip_nulls(jsonb_build_object(
+    'call_id', c.id, 'account_id', a.id, 'name', a.name, 'started_at', c.started_at, 'ended_at', c.ended_at,
+    'identity', c.identity, 'outcome', c.outcome, 'simulated', c.simulated,
+    'result', CASE
+        WHEN c.outcome = 'promise' THEN (SELECT jsonb_build_object('amount', amount, 'pay_on', pay_on) FROM lender.promises WHERE call_id = c.id)
+        WHEN c.outcome = 'callback' THEN (SELECT jsonb_build_object('call_at', to_char(call_at AT TIME ZONE 'Asia/Kolkata', 'YYYY-MM-DD HH24:MI')) FROM lender.callbacks WHERE call_id = c.id)
+    END,
+    'dispute', (SELECT jsonb_build_object('kind', kind, 'detail', detail) FROM lender.disputes WHERE call_id = c.id),
+    'handover', (SELECT jsonb_build_object('reason', reason, 'urgent', urgent, 'summary', summary) FROM lender.handovers WHERE call_id = c.id)
+)) FROM lender.calls c JOIN lender.accounts a ON a.id = c.account_id WHERE c.id = %(call)s
+"""
 
 
 @dataclass(frozen=True)
@@ -131,9 +145,12 @@ class Store:
             )
 
     async def end_call(self, call_id: UUID, at: datetime, outcome: str) -> bool:
-        """False if the call had already ended."""
+        """End the call and queue its result for the CRM, together or not at all. False if it had already ended."""
         async with self.pool.connection() as conn:
             done = await conn.execute(
                 "UPDATE lender.calls SET ended_at = %s, outcome = %s WHERE id = %s AND ended_at IS NULL", (at, outcome, call_id)
             )
-            return done.rowcount == 1
+            if done.rowcount != 1:
+                return False
+            await conn.execute(_QUEUE_RESULT, {"event": uuid4(), "call": call_id})
+            return True
