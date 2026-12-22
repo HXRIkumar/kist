@@ -11,11 +11,16 @@ import re
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
 
+from opentelemetry import trace
+from opentelemetry.context import Context
+
 from kist import prompts
 from kist.call import Call, Line
 from kist.lines import Language, say
 from kist.model import Model, ModelFailed, Request, ToolCall, Usage
 from kist.rules import asks_something, check_speech, normalise, words
+from kist.sounds import same_words, words_of
+from kist.tracing import CALL_ID, tracer
 
 _DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 _ROMAN_HINDI = words(
@@ -81,15 +86,11 @@ def split_sentences(buffer: str) -> tuple[list[str], str]:
     return [p for p in parts if p], buffer[start:]
 
 
-def _letters(text: str) -> str:
-    return re.sub(r"[^\w\u0900-\u0963\u0966-\u097F]+", " ", normalise(text).lower()).strip()
-
-
 class _Early:
     """A reply that was asked for while the caller may still go on. Until it is used, it has no effect."""
 
     def __init__(self, heard: str, parts: AsyncIterator[str | ToolCall | Usage]) -> None:
-        self.heard = _letters(heard)
+        self.heard = heard
         self._queue: asyncio.Queue[str | ToolCall | Usage | ModelFailed | None] = asyncio.Queue()
         self._task = asyncio.create_task(self._collect(parts))
 
@@ -115,6 +116,7 @@ class Conversation:
     def __init__(self, call: Call, model: Model) -> None:
         self.call, self.model = call, model
         self._early: _Early | None = None
+        self.trace: Context | None = None  # the call's span, when somebody is tracing
         self.messages: list[dict[str, str]] = []
         self.turns: list[Turn] = []
 
@@ -129,13 +131,35 @@ class Conversation:
 
         Only the question is early. Tools run and rules are applied in `reply`, once the turn is certain.
         """
-        if self.call.ended or not _letters(heard) or urgent_reason(heard):
+        if self.call.ended or not words_of(heard) or urgent_reason(heard):
             return
         if self._early:
-            if self._early.heard == _letters(heard):
+            if same_words(self._early.heard, heard):
                 return
             self._early.drop()
-        self._early = _Early(heard, self.model.stream(self._request(heard)))
+        self._early = _Early(heard, self._ask(self._request(heard), early=True))
+
+    async def _ask(self, request: Request, *, early: bool = False) -> AsyncIterator[str | ToolCall | Usage]:
+        turn = len(self.turns) + early  # an early question belongs to the turn that is about to start
+        span = tracer().start_span("model", self.trace, attributes={CALL_ID: str(self.call.id), "turn": turn, "early": early})
+        try:
+            async for part in self.model.stream(request):
+                if isinstance(part, Usage):
+                    span.set_attributes(
+                        {
+                            "first_token_ms": round(part.first_ms),
+                            "input_tokens": part.input_tokens,
+                            "cached_tokens": part.cached_tokens,
+                            "output_tokens": part.output_tokens,
+                            "cost_usd": part.cost_usd,
+                        }
+                    )
+                yield part
+        except ModelFailed as e:
+            span.set_status(trace.StatusCode.ERROR, str(e))
+            raise
+        finally:
+            span.end()
 
     def _request(self, heard: str) -> Request:
         heard = normalise(heard).strip()
@@ -153,11 +177,14 @@ class Conversation:
         turn = Turn(heard)
         self.turns.append(turn)
         early, self._early = self._early, None
-        if early and early.heard != _letters(heard):
+        if early and not same_words(early.heard, heard):
             early.drop()
             early = None
         turn.early = early is not None
-        parts = early.parts() if early else self.model.stream(self._request(heard))
+        parts = early.parts() if early else self._ask(self._request(heard))
+        span = tracer().start_span(
+            "answer", self.trace, attributes={CALL_ID: str(call.id), "turn": len(self.turns), "asked_early": turn.early}
+        )
         call.hear(heard)
         call.language = language_of(heard, call.language)
         self._remember("user", heard or "(nothing could be understood)")
@@ -170,6 +197,9 @@ class Conversation:
             text = " ".join(turn.said)
             if text:
                 self._remember("assistant", text)
+            for reason in turn.blocked:
+                span.add_event("held back", {"rule": reason.split(":")[0]})
+            span.end()
             await call.log("agent", text=text, line=turn.tool, blocked=turn.blocked)
 
     async def _answer(self, heard: str, turn: Turn, parts: AsyncIterator[str | ToolCall | Usage]) -> AsyncIterator[Spoken]:
@@ -215,9 +245,17 @@ class Conversation:
             if first and trusted and not turn.said and asks_something(heard):
                 sentences, rest = split_sentences(first)
                 yield self._checked((sentences or [rest])[0], turn)
-            yield self._fixed(await call.use(wanted.name, args))
+            yield self._fixed(await self._use(wanted.name, args))
         elif not turn.said:
             yield self._fixed(Line(say("say_again", call.language), "say_again"))
+
+    async def _use(self, name: str, args: dict) -> Line:
+        with tracer().start_as_current_span(
+            "tool", self.trace, attributes={CALL_ID: str(self.call.id), "turn": len(self.turns), "tool": name}
+        ) as span:
+            line = await self.call.use(name, args)
+            span.set_attribute("line", line.key)
+            return line
 
     def interrupted(self, heard: str) -> None:
         """The caller spoke over the agent. Keep only what they heard, so the agent doesn't assume the rest."""
