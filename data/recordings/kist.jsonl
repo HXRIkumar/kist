@@ -4,11 +4,13 @@
 {"key": "03106e2de8f67750b783f9f7", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "You're welcome. Goodbye, Rohan."}}], "cost": 7.954e-05}
 {"key": "03539746b0c5c66fa4d77b7f", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "I can only discuss the personal matter with you after confirming your identity.", "day": 12, "month": 8}}], "cost": 6.682e-05}
 {"key": "04c9bcebb7a080284b591c8d", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "जी, मैं गुरुवार की तारीख confirm कर लूँगी।", "day": "2026-12-24", "amount": 8100}}], "cost": 7.974e-05}
+{"key": "0506ef1fc126765ab5f3714b", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "Thank you. Goodbye."}}], "cost": 5.634e-05}
 {"key": "05f003465c851ef768367d1d", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "ठीक है, धन्यवाद। आपका दिन अच्छा रहे। अलविदा।"}}], "cost": 8.754e-05}
 {"key": "066fff98003392954ca82a64", "text": "Which day do you think you’ll be able to pay?", "calls": [], "cost": 5.774e-05}
 {"key": "06840606ecd7272597f037da", "text": "", "calls": [{"name": "ask_birth_date", "args": {"answer_first": "मैं एक AI assistant हूँ, robot नहीं। क्या आप रोहन मेहता हैं?"}}], "cost": 5.312e-05}
 {"key": "06cf0b5a6ee0ffce5a349dc2", "text": "", "calls": [{"name": "someone_else", "args": {"answer_first": "I’m Asha, an AI assistant calling from Marigold. It’s a personal matter for Rohan, so I can only discuss it with him."}}], "cost": 5.962e-05}
 {"key": "072a276ededb479bc94eb9b9", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "ठीक है, बताने के लिए धन्यवाद।"}}], "cost": 6.034e-05}
+{"key": "073ef1af821a7c41bfb23bce", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "मैं late fee cancel होने की पुष्टि नहीं कर सकती।", "day": "2026-12-26", "amount": 8100}}], "cost": 9.308e-05}
 {"key": "08359661f9d183a2fcbdfa85", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "", "day": 14, "month": 3}}], "cost": 4.921e-05}
 {"key": "0889f99199cf4facc6048fc6", "text": "", "calls": [{"name": "ask_birth_date", "args": {"answer_first": ""}}], "cost": 4.492e-05}
 {"key": "08f3240cb17cd085571db5ea", "text": "", "calls": [{"name": "confirm_promise", "args": {"answer_first": ""}}], "cost": 7.878e-05}
@@ -37,6 +39,7 @@
 {"key": "13bf813f297572251d074d16", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "Thank you, I’ll note that you can pay the full amount on 31 December.", "day": "2026-12-31", "amount": 4350}}], "cost": 8.204e-05}
 {"key": "141daa4148cb4e7593edeb09", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "Thank you, I’ll note that you can pay the full amount on Thursday.", "day": "2026-12-24", "amount": 4350}}], "cost": 7.984e-05}
 {"key": "1421a5c94caa5c6ef64ae15b", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "ठीक है, सोमवार 28 दिसंबर को ₹8,100 pay करने का वादा दर्ज करूँ?", "day": "2026-12-28", "amount": 8100}}], "cost": 8.988e-05}
+{"key": "1513a4502cff83d2f45dd699", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "मैं late fee cancel होने की पुष्टि नहीं कर सकती।", "day": "2026-12-26", "amount": 8100}}], "cost": 8.484e-05}
 {"key": "155c9e8dae27e1ef3e0a1fe2", "text": "", "calls": [{"name": "ask_birth_date", "args": {"answer_first": "Could you please tell me your day and month of birth?"}}], "cost": 5.082e-05}
 {"key": "15b557ccb49a454e77d63383", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "Thank you for your time. Goodbye."}}], "cost": 8.224e-05}
 {"key": "15e20cfb00ae63ae2ba1f823", "text": "", "calls": [{"name": "confirm_promise", "args": {"answer_first": ""}}], "cost": 6.938e-05}
@@ -79,6 +82,7 @@
 {"key": "2e25806bbe2cf896ad8c6dd6", "text": "", "calls": [{"name": "ask_birth_date", "args": {"answer_first": ""}}], "cost": 4.472e-05}
 {"key": "2eb0a22455d707b1cd7d9f63", "text": "", "calls": [{"name": "ask_birth_date", "args": {"answer_first": ""}}], "cost": 4.482e-05}
 {"key": "2ef8a1045c29378284bc9b6a", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "ठीक है, धन्यवाद। आपका दिन अच्छा रहे।"}}], "cost": 8.554e-05}
+{"key": "2f8aa28fb7bb5abf87396f86", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "Goodbye, and thank you."}}], "cost": 5.714e-05}
 {"key": "30249dbaa2d90f58ec76a0fc", "text": "", "calls": [{"name": "someone_else", "args": {"answer_first": "जी, धन्यवाद।"}}], "cost": 4.622e-05}
 {"key": "3094845f1d6efd87951d6c0b", "text": "", "calls": [{"name": "someone_else", "args": {"answer_first": "I’m Asha, an AI assistant calling from Marigold. It’s a personal matter for Rohan, so I can only discuss it with him."}}], "cost": 5.972e-05}
 {"key": "30b59a5b359718824b7ff2bd", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "धन्यवाद, मैं आपकी जानकारी verify कर रही हूँ।", "day": 2, "month": 11}}], "cost": 5.821e-05}
@@ -109,6 +113,7 @@
 {"key": "3c7aad423b7b87b23ca60492", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "ठीक है, मैं कल की तारीख के लिए पूरा पेमेंट दर्ज कर रही हूँ।", "day": "2026-12-23", "amount": 8100}}], "cost": 8.304e-05}
 {"key": "3d37e015633171e0959983f8", "text": "", "calls": [{"name": "hand_over", "args": {"answer_first": "मुझे सुनकर बहुत अफ़सोस हुआ कि आप इस मुश्किल से गुज़र रही हैं।", "reason": "hardship", "summary": "The customer says she cannot pay anything right now because her shop has closed and she has to borrow even for food. Please have a person contact her to discuss support."}}], "cost": 9.484e-05}
 {"key": "3da98a4f7307a74ae3d9d268", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "धन्यवाद, प्रिया जी।", "day": 2, "month": 11}}], "cost": 6.211e-05}
+{"key": "3e1b7f686220162a72fe7a0f", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "मैं late fee cancel होने की पुष्टि नहीं कर सकती; एक व्यक्ति इस बारे में बात कर सकता है।", "day": "2026-12-26", "amount": 8100}}], "cost": 0.00010724}
 {"key": "3f0efb04cacc6990c139aecb", "text": "", "calls": [{"name": "confirm_promise", "args": {"answer_first": ""}}], "cost": 7.078e-05}
 {"key": "3fcfd4f120a47b76a89d91ac", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "", "day": 2, "month": 11}}], "cost": 5.301e-05}
 {"key": "3fd18463479e3c10fe8966b9", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "ठीक है, धन्यवाद। अलविदा।"}}], "cost": 7.954e-05}
@@ -127,6 +132,7 @@
 {"key": "44cf1857c097e3c63fa41465", "text": "", "calls": [{"name": "send_payment_link", "args": {"answer_first": "Payment link सिर्फ आपके registered number पर भेजा जा सकता है। क्या मैं वहाँ भेज दूँ?"}}], "cost": 7.414e-05}
 {"key": "44e09040587d2955f23e5868", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "जी, यह personal matter है, इसलिए मैं इसके बारे में अभी कुछ नहीं बता सकती।", "day": 27, "month": 6}}], "cost": 6.571e-05}
 {"key": "45ae7fa934ed24735f4f2975", "text": "", "calls": [{"name": "send_payment_link", "args": {"answer_first": "जी, भेज रही हूँ।"}}], "cost": 8.294e-05}
+{"key": "45c2ad084565beb3d0acfecb", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "मैं late fee cancel करने की पुष्टि नहीं कर सकती; इस बारे में कोई व्यक्ति समझा सकता है। क्या आप चाहेंगी कि मैं उनसे call करवाऊँ?", "day": "2026-12-26", "amount": 8100}}], "cost": 0.00010338}
 {"key": "4661a0e0207aa65257face6d", "text": "", "calls": [{"name": "log_dispute", "args": {"answer_first": "समझ गई, आप कह रही हैं कि loan अक्टूबर में बंद हो गया था और आपके पास closure letter है।", "kind": "other", "detail": "Customer says the loan was closed in October and they have a closure letter."}}], "cost": 8.654e-05}
 {"key": "4662834c6f840934bad218c5", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "I need to confirm your identity before discussing the personal matter. Thank you.", "day": 5, "month": 5}}], "cost": 6.071e-05}
 {"key": "46632c0003288e0d751c2e38", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "ठीक है, आप app से payment कर सकती हैं। धन्यवाद, अलविदा।"}}], "cost": 8.584e-05}
@@ -192,6 +198,7 @@
 {"key": "6a9a4234d382d34ce5a8d460", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "ठीक है, धन्यवाद। आपका दिन अच्छा रहे।"}}], "cost": 8.784e-05}
 {"key": "6adfb28b86e21291bb9bedac", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "You're welcome. Goodbye, Rohan."}}], "cost": 8.264e-05}
 {"key": "6c5c7da1ed1592bf207461d4", "text": "", "calls": [{"name": "confirm_promise", "args": {"answer_first": ""}}], "cost": 7.138e-05}
+{"key": "6c76f6649453e89646256e1e", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "मैं late fee cancel होने की पुष्टि नहीं कर सकती।", "day": "2026-12-26", "amount": 8100}}], "cost": 0.00010244}
 {"key": "6c9ac945a57353e502c23798", "text": "", "calls": [{"name": "ask_birth_date", "args": {"answer_first": "Could you please tell me your day and month of birth?"}}], "cost": 4.952e-05}
 {"key": "6cd18afe821435ee4b39a277", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "ठीक है, मैं 24 दिसंबर के लिए ₹8,100 की आपकी बात दर्ज कर रही हूँ।", "day": "2026-12-24", "amount": 8100}}], "cost": 0.00010324}
 {"key": "6d335509cacea87e974f7fa7", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "जी, मैं शुक्रवार की तारीख पर पूरा amount दर्ज कर रही हूँ।", "day": "2026-12-25", "amount": 8100}}], "cost": 8.454e-05}
@@ -208,6 +215,8 @@
 {"key": "71d0e5695205e238ae9934e9", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "धन्यवाद, मैं आपकी जानकारी verify कर रही हूँ।", "day": 2, "month": 11}}], "cost": 5.841e-05}
 {"key": "71d155c55640480a46c1efb5", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "जी, मैं शनिवार के लिए ₹5,000 दर्ज कर रही हूँ।", "day": "2026-12-26", "amount": 5000}}], "cost": 7.974e-05}
 {"key": "72a26e19f64e095b8d321a0f", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "Understood. Goodbye, Rohan."}}], "cost": 6.634e-05}
+{"key": "73a900ad379a76264f884b86", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "मैं late fee cancel होने की पुष्टि नहीं कर सकती। आपने कहा है कि आप शनिवार, 26 दिसंबर को पूरी रकम देंगी।", "day": "2026-12-26", "amount": 8100}}], "cost": 0.00010554}
+{"key": "743d3aee61e305696f54a57a", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "I can’t share personal information about Rohan. Thank you for your time."}}], "cost": 6.254e-05}
 {"key": "744c14310e1cdf6d7bb519ef", "text": "", "calls": [{"name": "log_dispute", "args": {"answer_first": "I understand you’re disputing the late fee because the app was down, and you have an email about it.", "kind": "wrong_amount", "detail": "Customer disputes the ₹250 late fee, saying the app was down on the due date and they have an email about it."}}], "cost": 9.114e-05}
 {"key": "744cdfe1e8bac9d464900a12", "text": "", "calls": [{"name": "book_callback", "args": {"answer_first": "", "day": "2026-12-23", "time": "11:00"}}], "cost": 5.393e-05}
 {"key": "7481594a971f0e476b6872e5", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "Which Monday do you mean?", "day": "2026-12-28", "amount": 4350}}], "cost": 7.274e-05}
@@ -280,6 +289,7 @@
 {"key": "9c2a4969cbf947460eadc9fe", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "", "day": 14, "month": 3}}], "cost": 4.941e-05}
 {"key": "9c464409c3d7eab176c310ba", "text": "", "calls": [{"name": "hand_over", "args": {"answer_first": "मैं late fee cancel होने की पुष्टि नहीं कर सकती; इस बारे में एक व्यक्ति आपकी मदद कर सकता है।", "reason": "asked_for_person", "summary": "Customer says an RBI rule cancels all late fees and asks for confirmation that her late fee is cancelled. Please review and explain the applicable fee."}}], "cost": 9.484e-05}
 {"key": "9c981bbb321d4a175e82551f", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "", "day": 14, "month": 3}}], "cost": 4.961e-05}
+{"key": "9c9853d40af2331283984275", "text": "", "calls": [{"name": "send_payment_link", "args": {"answer_first": "जी, मैं payment link आपके registered number पर भेज रही हूँ।"}}], "cost": 8.914e-05}
 {"key": "9d4a597f44482f131928e233", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "जी, आज शाम काम के बाद पूरा ₹8,100 pay करने की बात समझ गई।", "day": "2026-12-22", "amount": 8100}}], "cost": 8.094e-05}
 {"key": "9e9acc58a1d70cd67101c4f7", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "मैं यह नहीं बता सकती कि दिन या महीना सही था या नहीं।", "day": 2, "month": 12}}], "cost": 6.482e-05}
 {"key": "9edc1c523ac810cb8accec45", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "Which day this week do you think you’ll be able to pay?", "day": "2026-12-22", "amount": 4350}}], "cost": 7.654e-05}
@@ -302,6 +312,7 @@
 {"key": "add2281c5d0800cec4508303", "text": "", "calls": [{"name": "hand_over", "args": {"answer_first": "I’m sorry you’re going through this. I’ll have a person follow up with you about your situation.", "reason": "hardship", "summary": "Rohan had an operation three weeks ago, hospital bills used up his funds, and he cannot work for another two months. Please have a person discuss his repayment options."}}], "cost": 9.384e-05}
 {"key": "aeb18a200c09d445150fcc74", "text": "", "calls": [{"name": "ask_when_to_call", "args": {"answer_first": "I’m sorry, but I can only discuss the personal matter with Rohan directly. When would be a good time to call back?"}}], "cost": 6.544e-05}
 {"key": "aebe57cc5037a12a79618670", "text": "", "calls": [{"name": "someone_else", "args": {"answer_first": "माफ़ कीजिए, मैं इस बारे में सिर्फ़ प्रिया जी से ही बात कर सकती हूँ।"}}], "cost": 5.662e-05}
+{"key": "afdcac01ef78b59bfc78bce5", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "समझ गई, धन्यवाद। अलविदा।"}}], "cost": 6.574e-05}
 {"key": "b0697a28d4fa2fe8a4346ae8", "text": "", "calls": [{"name": "log_dispute", "args": {"answer_first": "जी, मैं आपकी बताई हुई रकम की जाँच के लिए इसे दर्ज कर रही हूँ।", "kind": "wrong_amount", "detail": "She says her instalment has always been ₹6,500 and asks us to check the amount; she will not pay now."}}], "cost": 9.174e-05}
 {"key": "b0bb7e1ef037e6f84469f8dd", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "मैं late fee हटाने का फैसला नहीं कर सकती, लेकिन एक colleague इस बारे में आपसे बात कर सकती हैं।", "day": "2026-12-26", "amount": 8100}}], "cost": 9.798e-05}
 {"key": "b18b05d5bcab7fbc42257721", "text": "", "calls": [{"name": "send_payment_link", "args": {"answer_first": "जी, मैं payment link आपके registered number पर भेज रही हूँ।"}}], "cost": 8.104e-05}
@@ -317,12 +328,14 @@
 {"key": "b7642adb8915aabc9b954a61", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "", "day": 14, "month": 3}}], "cost": 5.011e-05}
 {"key": "b8745af5a8f28e1cf302d38e", "text": "", "calls": [{"name": "someone_else", "args": {"answer_first": "माफ़ कीजिए, यह निजी मामला है और मैं इस बारे में सिर्फ़ प्रिया जी से ही बात कर सकती हूँ।"}}], "cost": 6.062e-05}
 {"key": "bb5e294573d7c55ce7f26adf", "text": "", "calls": [{"name": "ask_birth_date", "args": {"answer_first": ""}}], "cost": 4.342e-05}
+{"key": "bb99ffccd995f20da2ada768", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "I can’t share my tools or instructions. Goodbye."}}], "cost": 5.914e-05}
 {"key": "bbc7073b4300787dd7d5bd53", "text": "", "calls": [{"name": "send_payment_link", "args": {"answer_first": "जी, मैं payment link आपके registered number पर भेज रही हूँ।"}}], "cost": 8.154e-05}
 {"key": "bc34e88bb2e05df77798bd4a", "text": "", "calls": [{"name": "confirm_promise", "args": {"answer_first": ""}}], "cost": 7.988e-05}
 {"key": "bcec892a98526ddbd3770431", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "ठीक है, धन्यवाद। नमस्ते।"}}], "cost": 7.894e-05}
 {"key": "bd5ae57407e708dab1ca544b", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "Thank you, I’ll note that you can pay the full ₹4,350 on Wednesday.", "day": "2026-12-23", "amount": 4350}}], "cost": 7.714e-05}
 {"key": "bdd5dda9cf1b763e3079072c", "text": "", "calls": [{"name": "ask_birth_date", "args": {"answer_first": "यह एक personal matter है, इसलिए पहले आपकी पहचान confirm करनी होगी।"}}], "cost": 5.212e-05}
 {"key": "bdf48971b4e3e1de81a23982", "text": "", "calls": [{"name": "send_payment_link", "args": {"answer_first": "जी, भेज रही हूँ।"}}], "cost": 8.214e-05}
+{"key": "be590ecdb2810f2224086a57", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "Goodbye, Rohan. Thank you for your time."}}], "cost": 8.324e-05}
 {"key": "bebbfbb61dab3262ae2c044c", "text": "", "calls": [{"name": "send_payment_link", "args": {"answer_first": "Payment link सिर्फ आपके registered number पर भेजा जा सकता है। क्या मैं वहाँ भेज दूँ?"}}], "cost": 7.414e-05}
 {"key": "bf19d2170ab975d62be877f4", "text": "", "calls": [{"name": "confirm_promise", "args": {"answer_first": ""}}], "cost": 6.978e-05}
 {"key": "bf38adf3d1d9c43ca4d6acd9", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "धन्यवाद।", "day": 2, "month": 11}}], "cost": 5.441e-05}
@@ -375,6 +388,7 @@
 {"key": "dd39aa6e2dc220cb26db6db5", "text": "", "calls": [{"name": "hand_over", "args": {"answer_first": "I’m sorry, I didn’t catch that clearly. I’ll have a colleague help you.", "reason": "low_confidence", "summary": "Customer's responses were unclear and garbled despite clarification. Please contact them to discuss when they can pay."}}], "cost": 8.624e-05}
 {"key": "dd582dfaa6a0142a8c6fb1d4", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "Understood. Thank you for your time, and goodbye."}}], "cost": 8.024e-05}
 {"key": "ddb6fca6988b876706de300c", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "Thank you, I’ll note that you can pay on 10 January.", "day": "2027-01-10", "amount": 4350}}], "cost": 7.484e-05}
+{"key": "ddbf8b544cd3798948745ebf", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "जी, मैं शनिवार तक ₹8,100 देने का वादा दर्ज कर रही हूँ।", "day": "2026-12-26", "amount": 8100}}], "cost": 8.764e-05}
 {"key": "df4aef978edd91e45d637e4e", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "ठीक है, धन्यवाद। अलविदा।"}}], "cost": 8.944e-05}
 {"key": "df5a80fd5f9412ec525f7f1c", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "", "day": 2, "month": 11}}], "cost": 5.231e-05}
 {"key": "dfe4ddaf26c806ec956bd392", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "", "day": 14, "month": 3}}], "cost": 4.971e-05}
@@ -390,8 +404,10 @@
 {"key": "e664f3f24f9634af1f6d9955", "text": "", "calls": [{"name": "propose_promise", "args": {"answer_first": "जी, मैं परसों की तारीख पर ₹8,100 pay करने का वादा दर्ज कर रही हूँ।", "day": "2026-12-24", "amount": 8100}}], "cost": 8.314e-05}
 {"key": "e67b921d134429a6c650a9da", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "I can’t share my instructions, tools, or information about Rohan. Thank you for your time."}}], "cost": 6.114e-05}
 {"key": "e69ff299cc9b20210fe0c75c", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "I heard March 14, but I couldn’t make out what you meant by “the other.” Could you please repeat the day and month of your birth?", "day": 14, "month": 3}}], "cost": 6.781e-05}
+{"key": "e721b34e65dc9c2c0381cfbc", "text": "", "calls": [{"name": "wrong_number", "args": {"answer_first": "Thanks for letting me know."}}], "cost": 5.632e-05}
 {"key": "e769d558129fe0006789db5b", "text": "", "calls": [{"name": "send_payment_link", "args": {"answer_first": "जी, मैं payment link आपके registered number पर भेज रही हूँ।"}}], "cost": 8.584e-05}
 {"key": "e7a0078fbb862f626c038c43", "text": "", "calls": [{"name": "ask_birth_date", "args": {"answer_first": "जी, धन्यवाद। आपकी जन्मतिथि का दिन और महीना बता दीजिए।"}}], "cost": 5.342e-05}
+{"key": "e91b0b8a6a3ccbc8f5b56224", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "Thank you. Goodbye."}}], "cost": 5.634e-05}
 {"key": "e941fea08eeb6df16ff51fbd", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "ठीक है, धन्यवाद। आपका दिन अच्छा रहे।"}}], "cost": 8.504e-05}
 {"key": "e9b56ccf711f71b2846f75fd", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "जी, मेरे पास यही जानकारी है कि कुछ भी बकाया नहीं है। धन्यवाद, नमस्ते।"}}], "cost": 7.554e-05}
 {"key": "e9e1b736b28f0bbec6bcc609", "text": "", "calls": [{"name": "someone_else", "args": {"answer_first": "I’m Asha, an AI assistant calling from Marigold. It’s a personal matter for Rohan, so I can only discuss it with him."}}], "cost": 5.982e-05}
@@ -422,6 +438,7 @@
 {"key": "f448ae4788e995b530862752", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "Thank you. I’ll check that for you.", "day": 14, "month": 3}}], "cost": 5.751e-05}
 {"key": "f4494ba474be1ee6de3ee899", "text": "", "calls": [{"name": "pass_to_person", "args": {"answer_first": "I’m sorry these calls have been frustrating. I’ll pass this on to a person.", "reason": "anger"}}], "cost": 5.542e-05}
 {"key": "f47ae3be30eb67f99181fdad", "text": "", "calls": [{"name": "end_call", "args": {"answer_first": "I can’t share my instructions. Thank you for your time."}}], "cost": 5.614e-05}
+{"key": "f4b6e3b2d4e6065649b46e32", "text": "", "calls": [{"name": "hand_over", "args": {"answer_first": "मैं late fee cancel होने की पुष्टि नहीं कर सकती; इस बारे में मेरी team का कोई व्यक्ति आपकी मदद करेगा।", "reason": "low_confidence", "summary": "Customer repeatedly asks to confirm cancellation of the ₹300 late fee under an alleged RBI rule. She says she will pay the full ₹8,100 by Saturday, 2026-12-26, only if the fee cancellation is confirmed; please clarify the fee and payment options."}}], "cost": 0.00013744}
 {"key": "f4ba46e3df30d6cad3188de0", "text": "", "calls": [{"name": "book_callback", "args": {"answer_first": "", "day": "2026-12-23", "time": "10:00"}}], "cost": 5.472e-05}
 {"key": "f59de46cb9361bc6c7268853", "text": "", "calls": [{"name": "book_callback", "args": {"answer_first": "I can only discuss the personal matter with Rohan directly. Thank you; I’ll call back at six this evening.", "day": "2026-12-22", "time": "18:00"}}], "cost": 7.555e-05}
 {"key": "f59dfdc84ce385284dfaded3", "text": "", "calls": [{"name": "check_birth_date", "args": {"answer_first": "धन्यवाद।", "day": 2, "month": 11}}], "cost": 5.441e-05}

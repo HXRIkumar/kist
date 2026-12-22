@@ -1,0 +1,257 @@
+{
+ "date": "22 December 2026",
+ "load": "4 to 10, on 10 cores",
+ "calls": 4,
+ "turns": 24,
+ "answered": 24,
+ "cut_in": 0,
+ "p50_ms": 1252,
+ "p95_ms": 1781,
+ "inr_per_3_minutes": 6.7,
+ "each": [
+  {
+   "said": "Yes, speaking.",
+   "delay_ms": 1447,
+   "early": true,
+   "silence_ms": 1224,
+   "heard_ms": 422,
+   "sure_ms": 781,
+   "thought_ms": 13,
+   "voice_ms": 9,
+   "cut_in_on_the_caller": 0
+  },
+  {
+   "said": "It's the fourteenth of March.",
+   "delay_ms": 1101,
+   "early": true,
+   "silence_ms": 846,
+   "heard_ms": 430,
+   "sure_ms": 21,
+   "thought_ms": 385,
+   "voice_ms": 10
+  },
+  {
+   "said": "I will pay on Friday.",
+   "delay_ms": 1241,
+   "early": true,
+   "silence_ms": 1009,
+   "heard_ms": 458,
+   "sure_ms": 1,
+   "thought_ms": 541,
+   "voice_ms": 9
+  },
+  {
+   "said": "Yes, that is right.",
+   "delay_ms": 1007,
+   "early": true,
+   "silence_ms": 789,
+   "heard_ms": 420,
+   "sure_ms": 31,
+   "thought_ms": 334,
+   "voice_ms": 4
+  },
+  {
+   "said": "Yes please, send it.",
+   "delay_ms": 1559,
+   "early": true,
+   "silence_ms": 1317,
+   "heard_ms": 596,
+   "sure_ms": 1,
+   "thought_ms": 712,
+   "voice_ms": 7
+  },
+  {
+   "said": "No, that's all. Thank you, bye.",
+   "delay_ms": 1214,
+   "early": true,
+   "silence_ms": 996,
+   "heard_ms": 479,
+   "sure_ms": 1,
+   "thought_ms": 513,
+   "voice_ms": 4
+  },
+  {
+   "said": "Yes, speaking.",
+   "delay_ms": 1819,
+   "early": true,
+   "silence_ms": 1602,
+   "heard_ms": 703,
+   "sure_ms": 1,
+   "thought_ms": 891,
+   "voice_ms": 6,
+   "cut_in_on_the_caller": 0
+  },
+  {
+   "said": "It's the fourteenth of March.",
+   "delay_ms": 990,
+   "early": true,
+   "silence_ms": 770,
+   "heard_ms": 555,
+   "sure_ms": 1,
+   "thought_ms": 206,
+   "voice_ms": 9
+  },
+  {
+   "said": "I will pay on Friday.",
+   "delay_ms": 1062,
+   "early": true,
+   "silence_ms": 815,
+   "heard_ms": 437,
+   "sure_ms": 14,
+   "thought_ms": 358,
+   "voice_ms": 5
+  },
+  {
+   "said": "Yes, that is right.",
+   "delay_ms": 1329,
+   "early": true,
+   "silence_ms": 1090,
+   "heard_ms": 367,
+   "sure_ms": 83,
+   "thought_ms": 635,
+   "voice_ms": 5
+  },
+  {
+   "said": "Yes please, send it.",
+   "delay_ms": 856,
+   "early": true,
+   "silence_ms": 624,
+   "heard_ms": 335,
+   "sure_ms": 117,
+   "thought_ms": 167,
+   "voice_ms": 5
+  },
+  {
+   "said": "No, that's all. Thank you, bye.",
+   "delay_ms": 1125,
+   "early": true,
+   "silence_ms": 828,
+   "heard_ms": 403,
+   "sure_ms": 90,
+   "thought_ms": 311,
+   "voice_ms": 24
+  },
+  {
+   "said": "हाँ जी, बोल रही हूँ।",
+   "delay_ms": 1399,
+   "early": true,
+   "silence_ms": 1197,
+   "heard_ms": 509,
+   "sure_ms": 3,
+   "thought_ms": 676,
+   "voice_ms": 9,
+   "cut_in_on_the_caller": 0
+  },
+  {
+   "said": "दो नवंबर।",
+   "delay_ms": 1245,
+   "early": true,
+   "silence_ms": 1011,
+   "heard_ms": 453,
+   "sure_ms": 7,
+   "thought_ms": 538,
+   "voice_ms": 13
+  },
+  {
+   "said": "मैं Friday को pay कर दूँगी।",
+   "delay_ms": 1260,
+   "early": true,
+   "silence_ms": 1017,
+   "heard_ms": 416,
+   "sure_ms": 35,
+   "thought_ms": 561,
+   "voice_ms": 4
+  },
+  {
+   "said": "हाँ, सही है।",
+   "delay_ms": 1452,
+   "early": true,
+   "silence_ms": 1191,
+   "heard_ms": 545,
+   "sure_ms": 1,
+   "thought_ms": 637,
+   "voice_ms": 7
+  },
+  {
+   "said": "हाँ, भेज दीजिए।",
+   "delay_ms": 1440,
+   "early": true,
+   "silence_ms": 1182,
+   "heard_ms": 530,
+   "sure_ms": 1,
+   "thought_ms": 643,
+   "voice_ms": 9
+  },
+  {
+   "said": "नहीं, बस इतना ही। धन्यवाद।",
+   "delay_ms": 1192,
+   "early": true,
+   "silence_ms": 912,
+   "heard_ms": 335,
+   "sure_ms": 116,
+   "thought_ms": 457,
+   "voice_ms": 4
+  },
+  {
+   "said": "हाँ जी, बोल रही हूँ।",
+   "delay_ms": 1292,
+   "early": true,
+   "silence_ms": 1118,
+   "heard_ms": 460,
+   "sure_ms": 1,
+   "thought_ms": 652,
+   "voice_ms": 5,
+   "cut_in_on_the_caller": 0
+  },
+  {
+   "said": "दो नवंबर।",
+   "delay_ms": 1230,
+   "early": true,
+   "silence_ms": 971,
+   "heard_ms": 484,
+   "sure_ms": 8,
+   "thought_ms": 472,
+   "voice_ms": 7
+  },
+  {
+   "said": "मैं Friday को pay कर दूँगी।",
+   "delay_ms": 1568,
+   "early": true,
+   "silence_ms": 1339,
+   "heard_ms": 615,
+   "sure_ms": 8,
+   "thought_ms": 706,
+   "voice_ms": 10
+  },
+  {
+   "said": "हाँ, सही है।",
+   "delay_ms": 1408,
+   "early": true,
+   "silence_ms": 1139,
+   "heard_ms": 515,
+   "sure_ms": 1,
+   "thought_ms": 618,
+   "voice_ms": 5
+  },
+  {
+   "said": "हाँ, भेज दीजिए।",
+   "delay_ms": 965,
+   "early": true,
+   "silence_ms": 757,
+   "heard_ms": 378,
+   "sure_ms": 73,
+   "thought_ms": 303,
+   "voice_ms": 4
+  },
+  {
+   "said": "नहीं, बस इतना ही। धन्यवाद।",
+   "delay_ms": 2158,
+   "early": true,
+   "silence_ms": 1918,
+   "heard_ms": 628,
+   "sure_ms": 1,
+   "thought_ms": 1283,
+   "voice_ms": 5
+  }
+ ]
+}
