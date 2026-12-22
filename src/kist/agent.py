@@ -188,6 +188,7 @@ async def answer(ctx: JobContext) -> None:
             await ctx.room.local_participant.send_text(body, topic="kist")
 
     call.listener = show
+    limit: asyncio.TimerHandle | None = None
     tasks: set[asyncio.Task[None]] = set()
 
     def later(coroutine: Any) -> None:
@@ -266,6 +267,8 @@ async def answer(ctx: JobContext) -> None:
         ctx.shutdown("the caller left")  # otherwise the record would stay open until the time limit
 
     async def closed(reason: str) -> None:
+        if limit:
+            limit.cancel()
         warm.cancel()
         await call.finish("hung_up")
         await asyncio.gather(*tasks, return_exceptions=True)
@@ -284,9 +287,8 @@ async def answer(ctx: JobContext) -> None:
     await show("started", {"call_id": str(call.id)})  # only now is the agent in the room
     if session.output.audio:
         session.output.audio.on("playback_finished", played)
-    await asyncio.sleep(MAX_CALL_SECONDS)
-    log.info("call %s reached its time limit", call.id)
-    ctx.shutdown("time limit")
+    # On a timer, not by waiting here: a shutdown first waits for this function to return.
+    limit = asyncio.get_running_loop().call_later(MAX_CALL_SECONDS, ctx.shutdown, "time limit")
 
 
 def _ns(seconds: float) -> int:
