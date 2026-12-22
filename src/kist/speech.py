@@ -8,8 +8,10 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import logging
+import os
 import re
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -25,6 +27,7 @@ from kist.spend import Ledger
 from kist.tracing import tracer
 
 LANGUAGES: tuple[Language, ...] = ("en", "hi")
+log = logging.getLogger("kist.speech")
 RATE = 24_000  # samples per second, 16-bit mono
 BYTES_PER_SECOND = RATE * 2
 SARVAM_VOICE_INR = 3.0 / 1000  # per character, bulbul:v3, from Sarvam's price page on 22 December 2026
@@ -82,6 +85,35 @@ class LocalVoice:
         async with self._one_at_a_time:
             samples, _ = await asyncio.to_thread(self._voice.create, in_words(text, language), voice=voice, lang=lang)
         yield (samples.clip(-1, 1) * 32767).astype("int16").tobytes()
+
+
+class WithSpare:
+    """Speak with the first voice, and with the spare one from the moment it fails: credit used up, service down, no
+    network. The caller hears another voice, which is better than silence. A sentence that has begun is not repeated."""
+
+    def __init__(self, first: Voice, make_spare: Callable[[], Voice]) -> None:
+        self.first, self._make_spare = first, make_spare
+        self._spare: Voice | None = None
+
+    @property
+    def id(self) -> str:
+        return (self._spare or self.first).id
+
+    async def speak(self, text: str, language: Language) -> AsyncIterator[bytes]:
+        if self._spare is None:
+            begun = False
+            try:
+                async for piece in self.first.speak(text, language):
+                    begun = True
+                    yield piece
+                return
+            except Exception as e:
+                log.warning("%s failed (%s). Changing to the spare voice", self.first.id, type(e).__name__)
+                self._spare = await asyncio.to_thread(self._make_spare)
+                if begun:
+                    raise
+        async for piece in self._spare.speak(text, language):
+            yield piece
 
 
 def _first_audible(sound: bytes) -> int | None:
@@ -142,11 +174,17 @@ class Mouth:
                 yield sound[start : start + BYTES_PER_SECOND // 5]
             return
         whole = bytearray()
-        async for piece in self.voice.speak(text, language):
-            whole += piece
-            self.timeline[entry] = (text, len(whole) / BYTES_PER_SECOND)
-            yield piece
+        try:
+            async for piece in self.voice.speak(text, language):
+                whole += piece
+                self.timeline[entry] = (text, len(whole) / BYTES_PER_SECOND)
+                yield piece
+        except Exception:
+            if not whole:
+                raise
+            return  # it broke off halfway. Go on with the next sentence, and don't keep this one
         if whole:  # reached only if nobody interrupted, so half a sentence is never kept
+            path = self._path(text, language)  # again, because the spare voice may have taken over
             self.cache.mkdir(parents=True, exist_ok=True)
             part = path.with_suffix(".part")
             part.write_bytes(whole)
@@ -199,11 +237,9 @@ def in_words(text: str, language: Language) -> str:
 
 
 def make_mouth(name: str | None = None) -> Mouth:
-    """Sarvam if its key is set, otherwise the free voice on this machine."""
-    import os
-
+    """Sarvam if its key is set, with the free voice on this machine to spare. Otherwise the free voice alone."""
     name = name or setting("VOICE", "sarvam" if os.environ.get("SARVAM_API_KEY") else "local")
-    return Mouth(SarvamVoice() if name == "sarvam" else LocalVoice())
+    return Mouth(WithSpare(SarvamVoice(), LocalVoice) if name == "sarvam" else LocalVoice())
 
 
 async def store_openings(voice: Voice) -> int:
