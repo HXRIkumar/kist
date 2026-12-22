@@ -115,3 +115,16 @@ CREATE TABLE IF NOT EXISTS crm.cases (
     opened_at  timestamptz NOT NULL DEFAULT now(),
     closed_at  timestamptz
 );
+
+-- One row per step of a turn, from OpenTelemetry. The call page draws them; an OTLP server can get them too.
+CREATE TABLE IF NOT EXISTS lender.spans (
+    span_id    text PRIMARY KEY,
+    trace_id   text NOT NULL,
+    parent_id  text,
+    call_id    uuid,
+    name       text NOT NULL,
+    started_at timestamptz NOT NULL,
+    ended_at   timestamptz NOT NULL,
+    attributes jsonb NOT NULL DEFAULT '{}'
+);
+CREATE INDEX IF NOT EXISTS spans_of_call ON lender.spans (call_id, started_at);
