@@ -41,6 +41,7 @@ from kist.config import livekit_server, setting
 from kist.conversation import Conversation, split_sentences
 from kist.model import Luna
 from kist.speech import RATE, Mouth, make_mouth
+from kist.spend import Ledger, LimitReached
 from kist.store import Store
 
 log = logging.getLogger("kist")
@@ -120,8 +121,14 @@ class Asha(Agent):
 
 
 def ears(language: str) -> Any:
-    """Speech to text for the call. Deepgram's and Sarvam's models both follow Hindi and English in one sentence."""
-    name = setting("EARS", "sarvam" if os.environ.get("SARVAM_API_KEY") else "deepgram")
+    """Speech to text for the call. Both models follow Hindi and English in one sentence; Sarvam makes half the mistakes.
+    Without its key, or once its credit is used up, Deepgram listens."""
+    has_credit = bool(os.environ.get("SARVAM_API_KEY"))
+    try:
+        Ledger().check("sarvam")
+    except LimitReached:
+        has_credit = False
+    name = setting("EARS", "sarvam" if has_credit else "deepgram")
     if name == "sarvam":
         return sarvam.STTRealtime(
             model="saaras:v4",
