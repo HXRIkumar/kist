@@ -16,7 +16,10 @@ from kist.config import setting
 from kist.spend import Ledger
 
 # US dollars per million tokens, from OpenAI's model page on 22 December 2026.
-PRICES = {"gpt-6-luna": {"input": 0.10, "cached": 0.01, "cache_write": 0.125, "output": 0.50}}
+PRICES = {
+    "gpt-6-luna": {"input": 0.10, "cached": 0.01, "cache_write": 0.125, "output": 0.50},
+    "gpt-6.1-terra": {"input": 1.00, "cached": 0.05, "cache_write": 1.25, "output": 5.00},  # only judges, never talks
+}
 FAST_TIER = 2.0  # what the faster service tier multiplies the price by
 CACHEABLE_CHARS = 4_500  # about 1,024 tokens, the shortest prefix the provider caches
 

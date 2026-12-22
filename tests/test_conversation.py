@@ -82,7 +82,32 @@ async def test_a_wrong_amount_and_a_threat_are_replaced(new_call):
     c = await start(new_call, [BIRTH], ["You owe ₹9,999."], ["The police will visit."])
     await answer(c, "14 March")
     assert (await answer(c, "How much?"))[0].key == "safe_customer"
-    assert (await answer(c, "And if not?"))[0].key == "safe_customer"
+    assert (await answer(c, "And if not?"))[0].key == "reassure"
+
+
+async def test_a_stopped_sentence_does_not_swallow_the_promise(new_call):
+    c = await start(new_call, [BIRTH], ["The police will come. And we will take your car.", PROMISE])
+    await answer(c, "14 March")
+    said = await answer(c, "I'll pay on Friday, but will the police come?")
+    assert [s.key for s in said] == ["reassure", "read_back"]
+
+
+async def test_a_question_is_answered_before_the_tool_speaks(new_call):
+    c = await start(
+        new_call,
+        [ToolCall("ask_birth_date", {"answer_first": "Yes, I'm an AI assistant."})],
+        [ToolCall("check_birth_date", {"day": 14, "month": 3, "answer_first": "It's about his loan."})],
+    )
+    said = await answer(c, "Am I talking to a robot? This is Rohan.")
+    assert said[0].text == "Yes, I'm an AI assistant."
+    assert said[1].key == "ask_birth_date"
+    said = await answer(c, "14 March, is it about my loan?")  # not confirmed yet when the answer is checked
+    assert [s.key for s in said] == ["safe_stranger", "dues"]
+
+
+async def test_an_answer_to_nothing_is_not_spoken(new_call):
+    c = await start(new_call, [ToolCall("ask_birth_date", {"answer_first": "Yes, thank you."})])
+    assert [s.key for s in await answer(c, "This is Rohan.")] == ["ask_birth_date"]
 
 
 async def test_text_before_a_tool_is_spoken_first(new_call):

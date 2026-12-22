@@ -14,7 +14,7 @@ from datetime import date, datetime, time
 from typing import Any
 from uuid import UUID, uuid4
 
-from kist.lines import GRIEVANCE, Language, clock, day_name, money, next_working_hours, say
+from kist.lines import GRIEVANCE, Language, clock, day_name, money, next_working_hours, on_day, say
 from kist.rules import (
     IST,
     Facts,
@@ -22,8 +22,13 @@ from kist.rules import (
     amounts_in,
     callback_problem,
     days_in,
+    is_closing,
     last_promise_day,
     may_call,
+    names_a_birth_date,
+    names_a_day,
+    names_a_person,
+    names_a_phone,
     names_a_time,
     normalise,
     promise_problem,
@@ -31,6 +36,7 @@ from kist.rules import (
 from kist.store import Dues, Store
 
 BIRTH_DATE_TRIES = 2
+MAX_REPEATS = 2  # the same fixed line three times in a row is a call that is not working
 HANDOVER_REASONS = ["dispute", "hardship", "anger", "asked_for_person", "sensitive_time", "distress", "low_confidence"]
 DISPUTES = ["already_paid", "wrong_amount", "not_my_loan", "other"]
 _GROUP = {"dispute": "dispute", "hardship": "hardship", "sensitive_time": "sensitive_time", "distress": "distress"}
@@ -58,6 +64,18 @@ class Promise:
     heard: bool = True  # false once we know the read-back was cut off
 
 
+# Told to answer a question before calling a tool, this model calls the tool and says nothing. A field it has to
+# fill in works. The code speaks it first, after the same check as everything else.
+_ANSWER_FIRST = {
+    "type": "string",
+    "description": "If they asked anything just now, your answer in one short sentence, in the language given. Empty if they asked nothing.",
+}
+
+
+def _talking_tool(name: str, description: str, **parameters: dict) -> dict:
+    return _tool(name, description, answer_first=_ANSWER_FIRST, **parameters)
+
+
 def _tool(name: str, description: str, **parameters: dict) -> dict:
     return {
         "type": "function",
@@ -68,49 +86,59 @@ def _tool(name: str, description: str, **parameters: dict) -> dict:
     }
 
 
-_CALL_BACK = _tool(
+_CALL_BACK = _talking_tool(
     "book_callback",
     "They said a day and an hour to be called. If they are only busy, ask when instead.",
     day={"type": "string", "description": "YYYY-MM-DD, from the calendar"},
     time={"type": "string", "description": "HH:MM, 24-hour"},
 )
+_ASK_WHEN = _talking_tool("ask_when_to_call", "They can't talk now, or say to call later, and gave no hour.")
+_CAME_TO_PHONE = _talking_tool(
+    "ask_birth_date", "The person you asked for has now come to the phone and speaks for themselves. Never for anyone else."
+)
 BEFORE_IDENTITY = [
-    _tool("ask_birth_date", "They say they are the person you asked for, but have not said a birth date yet."),
-    _tool(
+    _talking_tool("ask_birth_date", "They say they are the person you asked for, but have not said a birth date yet."),
+    _talking_tool(
         "check_birth_date",
         "They said a day and month of birth. Never call it with a date they did not say.",
         day={"type": "integer"},
         month={"type": "integer"},
     ),
-    _tool("someone_else", "The person on the line says they are not the person we asked for, but knows them."),
-    _tool("wrong_number", "Nobody by that name can be reached on this number."),
+    _talking_tool("someone_else", "The person on the line says they are not the person we asked for, but knows them."),
+    _talking_tool("wrong_number", "Nobody by that name can be reached on this number."),
     _CALL_BACK,
-    _tool("ask_person_to_call", "They ask to talk to a human being instead of you."),
-    _tool("end_call", "They said goodbye or refuse to continue."),
+    _ASK_WHEN,
+    _talking_tool(
+        "pass_to_person",
+        "They ask for a human being, or are angry or complain about these calls. Not for questions about you or the call.",
+        reason={"type": "string", "enum": ["asked_for_person", "anger"]},
+    ),
+    _talking_tool("end_call", "They said goodbye, or refuse to go on. Not for somebody who is only busy."),
 ]
 AFTER_IDENTITY = [
-    _tool(
+    _talking_tool(
         "propose_promise",
         "They said when they will pay. Use it as soon as you know the day, and again if they change it.",
         day={"type": "string", "description": "YYYY-MM-DD, from the calendar"},
         amount={"type": "integer", "description": "Rupees they said they will pay. The full total unless they named less."},
     ),
-    _tool("confirm_promise", "They clearly agreed to the promise that was just read back."),
-    _tool("send_payment_link", "They want the payment link. It only goes to the registered number."),
+    _talking_tool("confirm_promise", "They clearly agreed to the promise that was just read back."),
+    _talking_tool("send_payment_link", "They want the payment link on their registered number. Not if they ask for another number."),
     _CALL_BACK,
-    _tool(
+    _ASK_WHEN,
+    _talking_tool(
         "log_dispute",
         "They say the debt is wrong: already paid, wrong amount, or not theirs.",
         kind={"type": "string", "enum": DISPUTES},
         detail={"type": "string", "description": "What they said, in English, one sentence"},
     ),
-    _tool(
+    _talking_tool(
         "hand_over",
         "A person must take over: hardship such as a lost job or illness, anger, they ask for a human, a death, illness or wedding in the family, or you do not understand them.",
         reason={"type": "string", "enum": [r for r in HANDOVER_REASONS if r != "dispute"]},
         summary={"type": "string", "description": "For the colleague: what happened and what they need, in English, two sentences at most"},
     ),
-    _tool("end_call", "The conversation is finished or they said goodbye."),
+    _talking_tool("end_call", "The conversation is finished or they said goodbye."),
 ]  # fmt: skip
 
 
@@ -126,11 +154,14 @@ class Call:
         self.dues: Dues | None = None
         self.pending: Promise | None = None
         self.promise: Promise | None = None
+        self.link_sent = False
         self.outcome: str | None = None
         self.ended = False
         self.caller_words = ""  # everything they said
         self.last_words = ""  # what they said just now
+        self.words_since_confirmed = ""
         self.last_line = ""  # key of the last fixed line
+        self._repeats = 0
         self._tries = 0
         self._seq = 0
 
@@ -178,8 +209,14 @@ class Call:
             # A line that was just spoken is not offered again, so the model has to answer in its own words.
             done = {"someone_else"} if self.identity == "third_party" else set()
             done |= {"ask_birth_date"} if self.last_line == "ask_birth_date" else set()
-            return [t for t in BEFORE_IDENTITY if t["name"] not in done]
-        return [t for t in AFTER_IDENTITY if t["name"] != "confirm_promise" or self.pending]
+            done |= {"ask_when_to_call"} if self.last_line == "ask_callback_time" else set()
+            tools = [t for t in BEFORE_IDENTITY if t["name"] not in done]
+            if self.identity == "third_party":
+                tools = [_CAME_TO_PHONE if t["name"] == "ask_birth_date" else t for t in tools]
+            return tools
+        done = set() if self.pending else {"confirm_promise"}
+        done |= {"send_payment_link"} if self.link_sent else set()
+        return [t for t in AFTER_IDENTITY if t["name"] not in done]
 
     # ---- the call --------------------------------------------------------------------------------
 
@@ -205,8 +242,14 @@ class Call:
         except (TypeError, ValueError) as e:  # the model sent something that is not a date, a time or a number
             await self.log("refused", tool=name, args=args, why=str(e)[:200])
             return self._line("say_again")
-        self.last_line = line.key
         await self.log("tool", tool=name, args=args, result=line.key)
+        self._repeats = self._repeats + 1 if line.key == self.last_line else 0
+        self.last_line = line.key
+        if self._repeats >= MAX_REPEATS and not line.ends:  # going round in circles: a person should take over
+            summary = f"The call went round in circles at '{line.key}'. Their last words: {self.last_words[:200]}"
+            line = await self._to_person(
+                "low_confidence", summary if self.confirmed else "Could not be understood. Nothing was disclosed."
+            )
         if line.ends:
             await self.finish()
         return line
@@ -219,6 +262,11 @@ class Call:
         self.outcome = self.outcome or outcome or "no_result"
         await self.store.end_call(self.id, self.now(), self.outcome)
         await self.log("ended", outcome=self.outcome)
+
+    def hear(self, text: str) -> None:
+        self.last_words = text
+        self.caller_words = f"{self.caller_words}\n{text}"[-4000:]
+        self.words_since_confirmed = f"{self.words_since_confirmed}\n{text}"[-4000:]
 
     def not_heard(self, heard: str) -> None:
         """The caller cut the agent off. A read-back counts only if its amount and its day were both heard."""
@@ -233,6 +281,8 @@ class Call:
         return self._line("ask_birth_date")
 
     async def _check_birth_date(self, day: int, month: int) -> Line:
+        if not names_a_birth_date(self.caller_words) and self.last_line != "ask_birth_date_again":
+            return Line(say("ask_birth_date", self.language), "ask_birth_date_again")  # not said yet, so not a wrong answer
         self._tries += 1
         if (day, month) != (self.account.birth_day, self.account.birth_month):
             if self._tries < BIRTH_DATE_TRIES:
@@ -241,6 +291,7 @@ class Call:
             self.outcome = "identity_failed"
             return self._line("identity_failed", ends=True)
         await self._set_identity("confirmed")
+        self.words_since_confirmed = ""  # a birth date must not pass for a day to pay on
         self.outcome = None  # a relative may have answered first and then passed the phone
         return await self._look_up_dues()
 
@@ -263,11 +314,15 @@ class Call:
         self.outcome = "wrong_number"
         return self._line("wrong_number", ends=True)
 
-    async def _ask_person_to_call(self) -> Line:
-        # No reason and no debt in the summary: whoever is on the line has not been identified.
-        return await self._to_person(
-            "asked_for_person", "They asked for a person before their identity was confirmed. Nothing was disclosed."
-        )
+    async def _pass_to_person(self, reason: str) -> Line:
+        if reason != "anger" and not names_a_person(self.last_words):
+            return self._line("safe_stranger", name=self.name)  # a question the model did not want to answer
+        # No debt in the summary: whoever is on the line has not been identified.
+        what = "They complained about being called" if reason == "anger" else "They asked for a person"
+        return await self._to_person(reason, f"{what} before their identity was confirmed. Nothing was disclosed.")
+
+    async def _ask_when_to_call(self) -> Line:
+        return self._line("ask_callback_time")
 
     async def stop_for(self, reason: str) -> Line:
         """A death or a person in distress stops the call whoever is on the line. Nothing is disclosed."""
@@ -281,18 +336,27 @@ class Call:
     async def _propose_promise(self, day: str, amount: int) -> Line:
         if not self.dues:
             return self._line("nothing_due", first=self.name.split()[0])
+        if not names_a_day(self.words_since_confirmed):
+            return self._line("ask_which_day")
         when = date.fromisoformat(day)
+        if self.promise and (self.promise.day, self.promise.amount) == (when, int(amount)):
+            self.pending = None
+            return self._line("already_noted", amount=money(int(amount)), on_day=on_day(when, self.today, self.language))
         problem = promise_problem(when, int(amount), today=self.today, total=self.dues.total)
         if problem:
             self.pending = None
             last = day_name(last_promise_day(self.today), self.language)
             return self._line(f"promise_{problem}", last=last, least=money(self.least()), total=money(self.dues.total))
+        if self.pending == Promise(when, int(amount), heard=True):
+            return await self._confirm_promise()  # they heard it read back and said the same again: that is a yes
         self.pending = Promise(when, int(amount))
         return self._read_back()
 
     def _read_back(self) -> Line:
         self.pending.heard = True  # until `not_heard` says otherwise
-        return self._line("read_back", amount=money(self.pending.amount), day=day_name(self.pending.day, self.language))
+        return self._line(
+            "read_back", amount=money(self.pending.amount), on_day=on_day(self.pending.day, self.today, self.language)
+        )
 
     async def _confirm_promise(self) -> Line:
         if not self.pending.heard:
@@ -303,10 +367,13 @@ class Call:
         return self._line("promise_saved", amount=money(promise.amount), day=day_name(promise.day, self.language, weekday=False))
 
     async def _send_payment_link(self) -> Line:
+        if names_a_phone(self.last_words):
+            return self._line("link_registered_only")
         total = money(self.promise.amount if self.promise else self.dues.total) if self.dues else ""
         body = f"Marigold: pay {total} at https://pay.marigold.example/{self.id.hex[:8]}. Complaints: {GRIEVANCE}"
         await self.store.record("messages", self.id, self.account.id, phone=self.account.phone, body=body)
         self.outcome = self.outcome or "link_sent"
+        self.link_sent = True
         return self._line("link_sent", last_digits=" ".join(self.account.phone[-4:]))
 
     async def _log_dispute(self, kind: str, detail: str) -> Line:
@@ -331,10 +398,21 @@ class Call:
         await self.store.record("callbacks", self.id, self.account.id, call_at=when)
         self.outcome = "callback"
         return self._line(
-            "callback_saved", day=day_name(when.date(), self.language), time=clock(when.time(), self.language), ends=True
+            "callback_saved",
+            on_day=on_day(when.date(), self.today, self.language),
+            time=clock(when.time(), self.language),
+            ends=True,
         )
 
     async def _end_call(self) -> Line:
+        if (
+            self.confirmed
+            and self.dues
+            and not self.outcome
+            and not is_closing(self.last_words)
+            and self.last_line != "before_you_go"
+        ):
+            return self._line("before_you_go")  # nobody is hung up on because the model has run out of ideas
         return self._line("end", ends=True)
 
     async def _to_person(self, reason: str, summary: str) -> Line:

@@ -61,57 +61,52 @@ def callback_problem(when: datetime, *, now: datetime) -> str | None:
     return None
 
 
-_HOURS = [
-    r"one",
-    r"two",
-    r"three",
-    r"four",
-    r"five",
-    r"six",
-    r"seven",
-    r"eight",
-    r"nine",
-    r"ten",
-    r"eleven",
-    r"twelve",
-    r"noon",
-    r"एक",
-    r"दो",
-    r"तीन",
-    r"चार",
-    r"पाँच",
-    r"पांच",
-    r"छह",
-    r"छः",
-    r"छे",
-    r"सात",
-    r"आठ",
-    r"नौ",
-    r"दस",
-    r"ग्यारह",
-    r"बारह",
-    r"डेढ़",
-    r"ढाई",
-    r"ek",
-    r"do",
-    r"teen",
-    r"cha+r",
-    r"pa+nch",
-    r"che+h?",
-    r"sa+t",
-    r"a+th",
-    r"nau",
-    r"das",
-    r"gyara+h?",
-    r"ba+ra+h?",
-    r"dedh",
-    r"dha+i",
-]
+_HOURS = (
+    "one two three four five six seven eight nine ten eleven twelve noon "
+    "एक दो तीन चार पाँच पांच छह छः छे सात आठ नौ दस ग्यारह बारह डेढ़ ढाई "
+    r"ek do teen cha+r pa+nch che+h? sa+t a+th nau das gyara+h? ba+ra+h? dedh dha+i"
+).split()
+
+
+# A model fills in what a caller left out: "sometime this week" became Friday, and "I'm busy" became 9 AM
+# tomorrow. So a value is only used if words that could carry it were said.
 
 
 def names_a_time(text: str) -> bool:
-    """Did the caller say an hour? A model that is told "I'm busy" will otherwise pick one for them."""
+    """Did the caller say an hour?"""
     return bool(_HOUR.search(normalise(text)))
+
+
+def names_a_day(text: str) -> bool:
+    """Did the caller say a day, in any way: Friday, the 28th, tomorrow, परसों?"""
+    text = normalise(text)
+    return bool(_DAY.search(text) or _MONTH_NAME.search(text))
+
+
+def names_a_person(text: str) -> bool:
+    """Did the caller ask for a human being?"""
+    return bool(_PERSON.search(normalise(text)))
+
+
+def names_a_phone(text: str) -> bool:
+    """Did the caller read out a phone number?"""
+    return bool(re.search(r"(?:\d[\s-]?){8,}", normalise(text)))
+
+
+def asks_something(text: str) -> bool:
+    text = normalise(text)
+    return "?" in text or bool(_QUESTION.search(text))
+
+
+def is_closing(text: str) -> bool:
+    """Did the caller say goodbye, thank you, or that there is nothing else?"""
+    return bool(_CLOSING.search(normalise(text)))
+
+
+def names_a_birth_date(text: str) -> bool:
+    """Did the caller say a month, or two numbers that could be a day and a month?"""
+    text = normalise(text)
+    return bool(_MONTH_NAME.search(text)) or len(_NUMBER_SAID.findall(text)) >= 2
 
 
 # ---- may this be said? ---------------------------------------------------------------------------
@@ -139,12 +134,47 @@ OK = Verdict(True)
 
 
 def words(*parts: str) -> re.Pattern[str]:
-    # \b does not work next to Devanagari vowel signs, so the edges are spelled out. NFKC splits letters
+    # \b does not work next to Devanagari vowel signs, so the edges are spelled out. The Hindi full stop । sits in
+    # the middle of that range and is not a letter: "लोन।" must be found. NFKC splits letters
     # such as क़ into two characters, in the pattern as in the text.
     alternatives = [unicodedata.normalize("NFKC", a) for a in parts]
-    return re.compile(rf"(?<![\w\u0900-\u097F])(?:{'|'.join(alternatives)})(?![\w\u0900-\u097F])", re.I)
+    return re.compile(rf"(?<![\w\u0900-\u0963\u0966-\u097F])(?:{'|'.join(alternatives)})(?![\w\u0900-\u0963\u0966-\u097F])", re.I)
 
 
+HINDI_NUMBERS = (
+    "शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस "
+    "अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चौवालीस पैंतालीस छियालीस सैंतालीस "
+    "अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर "
+    "इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उनासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे "
+    "इक्यानवे बानवे तिरानवे चौरानवे पचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे"
+).split()
+_PERSON = words(
+    r"human(?:\s+being)?", r"(?:real|actual|live)\s+(?:person|agent)", r"(?:a|some|any)\s*(?:person|one|body)", r"manager", r"supervisor", r"senior", r"executive", r"officer",
+    r"customer\s+(?:care|service)", r"representative", r"machines?", r"robots?", r"bots?",
+    r"इंसान", r"इन्सान", r"व्यक्ति", r"आदमी", r"मैनेजर", r"अफ़?सर", r"सीनियर", r"मशीन", r"रोबोट", r"किसी\s+(?:से|और|को)", r"insa+n", r"vyakti", r"aadmi", r"kisi\s+(?:se|aur|ko)", r"banda",
+)  # fmt: skip
+_QUESTION = words(
+    r"what(?:'s)?", r"why", r"who(?:'s)?", r"how", r"which", r"when", r"where", r"can\s+(?:you|i)", r"could\s+you", r"will\s+(?:you|the|they|it)", r"are\s+you", r"is\s+(?:this|it|that)",
+    r"क्या", r"क्यों", r"कौन", r"कैसे", r"कब", r"कितन[ाेी]", r"कहाँ", r"किस(?:लिए|से)?", r"kya", r"kyu+n?", r"kaun", r"kaise", r"kab", r"kitn[aei]", r"kis",
+)  # fmt: skip
+_CLOSING = words(
+    r"(?:good\s?)?bye", r"thanks?", r"thank\s+you", r"that'?s\s+(?:all|it)", r"nothing\s+(?:else|more)", r"no", r"nope", r"not\s+now", r"stop", r"hang(?:ing)?\s+up", r"leave\s+me",
+    r"धन्यवाद", r"शुक्रिया", r"नमस्ते", r"बाय", r"बस", r"नहीं", r"अलविदा", r"रखती", r"रखता", r"रखो", r"dhanyava+d", r"shukriya", r"namaste", r"bas", r"nahi+n?", r"rakhta", r"rakhti",
+)  # fmt: skip
+_ENGLISH_NUMBERS = (
+    "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty "
+    "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth "
+    "eighteenth nineteenth twentieth thirtieth"
+).split()
+_NUMBER_SAID = words(r"\d{1,2}(?:st|nd|rd|th)?", *_ENGLISH_NUMBERS, *HINDI_NUMBERS[1:32])
+_DAY = words(
+    r"\d{1,2}(?:st|nd|rd|th)?", *_ENGLISH_NUMBERS[10:], *HINDI_NUMBERS[1:32],
+    r"today", r"tonight", r"tomorrow", r"day\s+after", r"now", r"right\s+away", r"immediately", r"month\s?end", r"end\s+of\s+(?:the|this)\s+month",
+    r"(?:mon|tues|wednes|thurs|fri|satur|sun)days?", r"new\s+year(?:'?s)?(?:\s+(?:day|eve))?", r"christmas",
+    r"आज", r"कल", r"परसों", r"परसो", r"अभी", r"(?:सोम|मंगल|बुध|गुरु|शुक्र|शनि|रवि|इत)(?:वार)?", r"बृहस्पतिवार", r"वीरवार", r"संडे", r"मंडे", r"ट्यूज़?डे", r"वेडनेसडे",
+    r"थर्सडे", r"फ्राइडे", r"फ़्राइडे", r"सैटरडे", r"महीने\s+के\s+(?:आख़?िर|अंत|end)",
+    r"aaj", r"kal", r"parso+n?", r"abhi", r"(?:som|mangal|budh|guru|shukra?|shani|ravi|it)va?a?r", r"tareekh", r"tarikh",
+)  # fmt: skip
 _HOUR = words(r"\d{1,2}(?:[:.]\d{2})?\s?(?:[ap]\.?m\.?)?", *_HOURS)
 
 # Any word that tells a stranger this call is about money. Generous on purpose: a harmless sentence that
@@ -175,7 +205,7 @@ _THREAT = words(
 
 _CONCESSION = words(
     r"waiv(?:e|ed|er|ers|ing)", r"discounts?", r"settle(?:ment)?", r"reduc(?:e|ed|tion)", r"writ(?:e|ten)\s+off", r"cancel(?:led)?\s+(?:the|your)\s+(?:loan|fee|charge)s?",
-    r"extension", r"moratorium", r"माफ़?", r"छूट", r"ma+f", r"chhoot", r"kam\s+kar",
+    r"extension", r"moratorium", r"माफ़?(?!\s+(?:कीजिए|कीजिएगा|कीजिये|करें|करिए|करना))", r"छूट", r"ma+f(?!\s+(?:kijiye|kijiyega|kare+in?|karna|kariye))", r"chhoot", r"kam\s+kar",
 )  # fmt: skip
 _NEGATED = words(
     r"can'?t", r"cannot", r"can\s+not", r"not", r"don'?t", r"won'?t", r"unable", r"isn'?t", r"never", r"only\s+a\s+person",
@@ -203,8 +233,9 @@ _MONTHS = {
     for name in names.split()
 }  # fmt: skip
 _MONTH = "|".join(sorted(_MONTHS, key=len, reverse=True))
-DAY_MONTH = re.compile(rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?({_MONTH})(?![\w\u0900-\u097F])", re.I)
-_MONTH_DAY = re.compile(rf"(?<![\w\u0900-\u097F])({_MONTH})\s+(\d{{1,2}})(?:st|nd|rd|th)?(?!\d)", re.I)
+_MONTH_NAME = re.compile(rf"(?<![\w\u0900-\u0963\u0966-\u097F])(?:{_MONTH})(?![\w\u0900-\u0963\u0966-\u097F])", re.I)
+DAY_MONTH = re.compile(rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?({_MONTH})(?![\w\u0900-\u0963\u0966-\u097F])", re.I)
+_MONTH_DAY = re.compile(rf"(?<![\w\u0900-\u0963\u0966-\u097F])({_MONTH})\s+(\d{{1,2}})(?:st|nd|rd|th)?(?!\d)", re.I)
 _NUMBER = re.compile(r"(?<![\d.])\d[\d,]*(?:\.\d+)?")
 _SPELLED_NUMBER = words(
     r"hundreds?", r"thousands?", r"lakhs?", r"lacs?", r"crores?", r"सौ", r"हज़ार", r"हजार", r"लाख", r"करोड़", r"hazaa?r", r"hajaa?r", r"sau",
