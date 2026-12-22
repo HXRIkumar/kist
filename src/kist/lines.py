@@ -1,5 +1,8 @@
 """Everything the agent says in fixed words: the lines that carry a fact, a promise or a legal duty.
 
+A line begins with a sentence that never changes, so its sound is already stored and the agent can start at once
+while the voice prepares the rest.
+
 The model writes the conversation around these. It never writes these. Hindi lines keep common English
 words in Latin letters, which is how people say them and how the speech model reads them best. The voice
 is a woman's, so Hindi verbs are feminine.
@@ -7,6 +10,7 @@ is a woman's, so Hindi verbs are feminine.
 
 from __future__ import annotations
 
+import re
 from datetime import date, datetime, time, timedelta
 from typing import Literal
 
@@ -61,48 +65,48 @@ _LINES: dict[str, dict[Language, str]] = {
         "hi": "आपको परेशान करने के लिए माफ़ कीजिए। हम अपना record ठीक कर लेंगे। नमस्ते।",
     },
     "dues": {
-        "en": "Thank you, {first}. Your loan instalment of {amount} was due on {due}. {fee}When would you be able to pay it?",
-        "hi": "धन्यवाद, {first} जी। आपके loan की {amount} की किस्त {due} को देनी थी। {fee}आप इसे कब तक pay कर पाएँगे?",
+        "en": "Thank you. {first}, your loan instalment of {amount} was due on {due}. {fee}When would you be able to pay it?",
+        "hi": "धन्यवाद। {first} जी, आपके loan की {amount} की किस्त {due} को देनी थी। {fee}आप इसे कब तक pay कर पाएँगे?",
     },
     "dues_fee": {
         "en": "With a late fee of {late_fee}, the total is {total}. ",
         "hi": "{late_fee} late fee मिलाकर कुल {total} बनते हैं। ",
     },
     "nothing_due": {
-        "en": "Thank you, {first}. Good news: nothing is due on your loan right now. Is there anything else you'd like to ask?",
-        "hi": "धन्यवाद, {first} जी। अच्छी बात यह है कि अभी आपके loan पर कुछ भी बकाया नहीं है। क्या आप कुछ और पूछना चाहेंगे?",
+        "en": "Thank you. {first}, good news: nothing is due on your loan right now. Is there anything else you'd like to ask?",
+        "hi": "धन्यवाद। {first} जी, अच्छी बात यह है कि अभी आपके loan पर कुछ भी बकाया नहीं है। क्या आप कुछ और पूछना चाहेंगे?",
     },
     "read_back": {
-        "en": "Let me read that back: you'll pay {amount} on {day}. Is that right?",
-        "hi": "मैं दोहरा देती हूँ: आप {day} को {amount} pay करेंगे। क्या यह सही है?",
+        "en": "Let me read that back. You'll pay {amount} on {day}. Is that right?",
+        "hi": "मैं दोहरा देती हूँ। आप {day} को {amount} pay करेंगे। क्या यह सही है?",
     },
     "promise_saved": {
-        "en": "Done, I've noted {amount} for {day}. Shall I send the payment link to your registered number?",
-        "hi": "ठीक है, मैंने {day} के लिए {amount} note कर लिया है। क्या मैं payment link आपके registered number पर भेज दूँ?",
+        "en": "All done. I've noted {amount} for {day}. Shall I send the payment link to your registered number?",
+        "hi": "ठीक है। मैंने {day} के लिए {amount} note कर लिया है। क्या मैं payment link आपके registered number पर भेज दूँ?",
     },
     "promise_past_date": {
         "en": "That date has already passed. Which day from today up to {last} would work?",
         "hi": "वह तारीख निकल चुकी है। आज से {last} तक कौन सा दिन ठीक रहेगा?",
     },
     "promise_too_late": {
-        "en": "The latest day I can note is {last}. Could you pay by then, or shall I ask a person to call you?",
-        "hi": "मैं ज़्यादा से ज़्यादा {last} तक की तारीख note कर सकती हूँ। क्या आप तब तक pay कर पाएँगे, या मैं किसी व्यक्ति से call करवा दूँ?",
+        "en": "That's a little too far ahead. The latest day I can note is {last}. Could you pay by then, or shall I ask a person to call you?",
+        "hi": "यह तारीख थोड़ी दूर है। मैं ज़्यादा से ज़्यादा {last} तक की तारीख note कर सकती हूँ। क्या आप तब तक pay कर पाएँगे, या मैं किसी व्यक्ति से call करवा दूँ?",
     },
     "promise_too_small": {
-        "en": "The smallest part payment I can note is {least}. Would that be possible, or shall I ask a person to call you?",
-        "hi": "मैं कम से कम {least} का part payment note कर सकती हूँ। क्या यह हो पाएगा, या मैं किसी व्यक्ति से call करवा दूँ?",
+        "en": "Thank you for offering that. The smallest part payment I can note is {least}. Would that be possible, or shall I ask a person to call you?",
+        "hi": "बताने के लिए धन्यवाद। मैं कम से कम {least} का part payment note कर सकती हूँ। क्या यह हो पाएगा, या मैं किसी व्यक्ति से call करवा दूँ?",
     },
     "promise_above_dues": {
-        "en": "The total due is only {total}. Shall I note that amount?",
-        "hi": "कुल बकाया सिर्फ़ {total} है। क्या मैं यही amount note कर लूँ?",
+        "en": "You don't need to pay that much. The total due is only {total}. Shall I note that amount?",
+        "hi": "इतना देने की ज़रूरत नहीं है। कुल बकाया सिर्फ़ {total} है। क्या मैं यही amount note कर लूँ?",
     },
     "link_sent": {
-        "en": "I've sent the payment link to your registered number ending in {last_digits}. Is there anything else?",
-        "hi": "मैंने payment link आपके registered number पर भेज दिया है, जिसके आख़िरी अंक {last_digits} हैं। और कुछ?",
+        "en": "I've sent the payment link. It went to your registered number ending in {last_digits}. Is there anything else?",
+        "hi": "मैंने payment link भेज दिया है। वह आपके registered number पर गया है, जिसके आख़िरी अंक {last_digits} हैं। और कुछ?",
     },
     "callback_saved": {
-        "en": "All right, we'll call again on {day} at {time}. Thank you, goodbye.",
-        "hi": "ठीक है, हम {day} को {time} बजे फिर call करेंगे। धन्यवाद, नमस्ते।",
+        "en": "All right. We'll call again on {day} at {time}. Thank you, goodbye.",
+        "hi": "ठीक है। हम {day} को {time} बजे फिर call करेंगे। धन्यवाद, नमस्ते।",
     },
     "ask_callback_time": {
         "en": "No problem. Which day and what time should I call?",
@@ -135,8 +139,8 @@ _LINES: dict[str, dict[Language, str]] = {
     "end": {"en": "Thank you for your time. Goodbye.", "hi": "आपके समय के लिए धन्यवाद। नमस्ते।"},
     # Spoken instead of a sentence that a rule stopped.
     "safe_stranger": {
-        "en": "It's a personal matter, so I can only discuss it with {name}.",
-        "hi": "यह एक निजी मामला है, इसलिए मैं सिर्फ़ {name} जी से ही बात कर सकती हूँ।",
+        "en": "It's a personal matter. I can only discuss it with {name}.",
+        "hi": "यह एक निजी मामला है। मैं सिर्फ़ {name} जी से ही बात कर सकती हूँ।",
     },
     "safe_customer": {
         "en": "I can't speak about that on this call, but a person from our team can. Shall I ask them to call you?",
@@ -149,6 +153,13 @@ _LINES: dict[str, dict[Language, str]] = {
     },
     "still_there": {"en": "Are you still there?", "hi": "क्या आप सुन पा रहे हैं?"},
 }  # fmt: skip
+
+
+def openings(language: Language) -> list[str]:
+    """The first sentence of every line. None of them has a value in it, so their sound can be stored."""
+    names = {"agent": AGENT if language == "en" else "आशा", "lender": LENDER, "helpline": HELPLINE}
+    firsts = [re.split(r"(?<=[.!?।])\s+", line[language])[0] for key, line in _LINES.items() if key != "dues_fee"]
+    return list(dict.fromkeys(first.format(**names) for first in firsts))
 
 
 def say(key: str, language: Language, **values: object) -> str:
