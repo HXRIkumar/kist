@@ -5,12 +5,12 @@
  "name": "Rohan Mehta",
  "identity": "confirmed",
  "outcome": "promise",
- "started_at": "2026-12-22 06:37:46.342697+05:30",
+ "started_at": "2026-12-22 07:09:05.170983+05:30",
  "simulated": true,
  "audio": "en.m4a",
  "events": [
   {
-   "t": 1.55,
+   "t": 0.53,
    "kind": "agent",
    "data": {
     "line": "open",
@@ -18,14 +18,14 @@
    }
   },
   {
-   "t": 14.47,
+   "t": 11.81,
    "kind": "caller",
    "data": {
     "text": "Yes. Speaking."
    }
   },
   {
-   "t": 14.49,
+   "t": 11.81,
    "kind": "tool",
    "data": {
     "args": {},
@@ -34,7 +34,7 @@
    }
   },
   {
-   "t": 14.51,
+   "t": 11.82,
    "kind": "agent",
    "data": {
     "line": "ask_birth_date",
@@ -43,27 +43,27 @@
    }
   },
   {
-   "t": 20.12,
+   "t": 17.36,
    "kind": "timing",
    "data": {
     "turn": 1,
     "early": true,
-    "sure_ms": 432,
-    "heard_ms": 230,
-    "voice_ms": 201,
-    "silence_ms": 929,
-    "thought_ms": 66
+    "sure_ms": 826,
+    "heard_ms": 375,
+    "voice_ms": 9,
+    "silence_ms": 1221,
+    "thought_ms": 11
    }
   },
   {
-   "t": 23.33,
+   "t": 19.9,
    "kind": "caller",
    "data": {
     "text": "It's the 14th of March."
    }
   },
   {
-   "t": 23.93,
+   "t": 20.27,
    "kind": "tool",
    "data": {
     "args": {},
@@ -75,7 +75,7 @@
    }
   },
   {
-   "t": 23.94,
+   "t": 20.28,
    "kind": "tool",
    "data": {
     "args": {
@@ -87,7 +87,7 @@
    }
   },
   {
-   "t": 23.97,
+   "t": 20.28,
    "kind": "agent",
    "data": {
     "line": "check_birth_date",
@@ -96,27 +96,27 @@
    }
   },
   {
-   "t": 38.9,
+   "t": 34.28,
    "kind": "timing",
    "data": {
     "turn": 2,
     "early": true,
-    "sure_ms": 164,
-    "heard_ms": 817,
-    "voice_ms": 28,
-    "silence_ms": 1645,
-    "thought_ms": 636
+    "sure_ms": 5,
+    "heard_ms": 446,
+    "voice_ms": 6,
+    "silence_ms": 833,
+    "thought_ms": 376
    }
   },
   {
-   "t": 42.03,
+   "t": 36.2,
    "kind": "caller",
    "data": {
     "text": "Aditya on Friday."
    }
   },
   {
-   "t": 42.71,
+   "t": 36.53,
    "kind": "tool",
    "data": {
     "args": {
@@ -128,7 +128,7 @@
    }
   },
   {
-   "t": 42.73,
+   "t": 36.54,
    "kind": "agent",
    "data": {
     "line": "propose_promise",
@@ -137,27 +137,27 @@
    }
   },
   {
-   "t": 50.58,
+   "t": 44.22,
    "kind": "timing",
    "data": {
     "turn": 3,
     "early": true,
-    "sure_ms": 39,
-    "heard_ms": 1468,
-    "voice_ms": 38,
-    "silence_ms": 2242,
-    "thought_ms": 697
+    "sure_ms": 113,
+    "heard_ms": 339,
+    "voice_ms": 6,
+    "silence_ms": 788,
+    "thought_ms": 330
    }
   },
   {
-   "t": 52.82,
+   "t": 46.15,
    "kind": "caller",
    "data": {
     "text": "Yes, that is right."
    }
   },
   {
-   "t": 53.1,
+   "t": 46.75,
    "kind": "recorded",
    "data": {
     "day": "2026-12-25",
@@ -166,7 +166,7 @@
    }
   },
   {
-   "t": 53.1,
+   "t": 46.75,
    "kind": "tool",
    "data": {
     "args": {},
@@ -175,7 +175,7 @@
    }
   },
   {
-   "t": 53.11,
+   "t": 46.76,
    "kind": "agent",
    "data": {
     "line": "confirm_promise",
@@ -184,34 +184,34 @@
    }
   },
   {
-   "t": 63.2,
+   "t": 56.84,
    "kind": "timing",
    "data": {
     "turn": 4,
     "early": true,
-    "sure_ms": 198,
-    "heard_ms": 388,
-    "voice_ms": 16,
-    "silence_ms": 882,
-    "thought_ms": 280
+    "sure_ms": 25,
+    "heard_ms": 426,
+    "voice_ms": 8,
+    "silence_ms": 1063,
+    "thought_ms": 604
    }
   },
   {
-   "t": 66.22,
+   "t": 59.2,
    "kind": "caller",
    "data": {
-    "text": "Yes, please. Send it."
+    "text": "Yes, please."
    }
   },
   {
-   "t": 66.47,
+   "t": 59.21,
    "kind": "recorded",
    "data": {
     "what": "link"
    }
   },
   {
-   "t": 66.47,
+   "t": 59.21,
    "kind": "tool",
    "data": {
     "args": {},
@@ -220,7 +220,7 @@
    }
   },
   {
-   "t": 66.49,
+   "t": 59.21,
    "kind": "agent",
    "data": {
     "line": "send_payment_link",
@@ -229,27 +229,22 @@
    }
   },
   {
-   "t": 73.78,
-   "kind": "timing",
+   "t": 59.34,
+   "kind": "interrupted",
    "data": {
-    "turn": 5,
-    "early": true,
-    "sure_ms": 378,
-    "heard_ms": 386,
-    "voice_ms": 35,
-    "silence_ms": 1069,
-    "thought_ms": 270
+    "heard": "",
+    "after_ms": 131
    }
   },
   {
-   "t": 77.33,
+   "t": 59.62,
    "kind": "caller",
    "data": {
-    "text": "No, that's all. Thank you. Bye."
+    "text": "Send it."
    }
   },
   {
-   "t": 77.62,
+   "t": 59.94,
    "kind": "tool",
    "data": {
     "args": {},
@@ -258,14 +253,14 @@
    }
   },
   {
-   "t": 77.64,
+   "t": 59.95,
    "kind": "ended",
    "data": {
     "outcome": "promise"
    }
   },
   {
-   "t": 77.65,
+   "t": 59.95,
    "kind": "agent",
    "data": {
     "line": "end_call",
@@ -274,24 +269,26 @@
    }
   },
   {
-   "t": 79.51,
-   "kind": "timing",
+   "t": 61.01,
+   "kind": "interrupted",
    "data": {
-    "turn": 6,
-    "early": true,
-    "sure_ms": 204,
-    "heard_ms": 355,
-    "voice_ms": 19,
-    "silence_ms": 895,
-    "thought_ms": 316
+    "heard": "",
+    "after_ms": 0
+   }
+  },
+  {
+   "t": 62.6,
+   "kind": "after_the_end",
+   "data": {
+    "text": "No, that's all. Thank you. Bye."
    }
   }
  ],
  "spans": [
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:37:46.492283+05:30",
-   "ended_at": "2026-12-22 06:37:46.493723+05:30",
+   "started_at": "2026-12-22 07:09:05.212221+05:30",
+   "ended_at": "2026-12-22 07:09:05.213008+05:30",
    "attributes": {
     "turn": 0,
     "replayed": true,
@@ -300,8 +297,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:37:46.493903+05:30",
-   "ended_at": "2026-12-22 06:37:46.494765+05:30",
+   "started_at": "2026-12-22 07:09:05.213038+05:30",
+   "ended_at": "2026-12-22 07:09:05.213286+05:30",
    "attributes": {
     "turn": 0,
     "replayed": true,
@@ -310,8 +307,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:37:46.494984+05:30",
-   "ended_at": "2026-12-22 06:37:46.496139+05:30",
+   "started_at": "2026-12-22 07:09:05.213320+05:30",
+   "ended_at": "2026-12-22 07:09:05.213618+05:30",
    "attributes": {
     "turn": 0,
     "replayed": true,
@@ -320,60 +317,60 @@
   },
   {
    "name": "model",
-   "started_at": "2026-12-22 06:37:57.213177+05:30",
-   "ended_at": "2026-12-22 06:37:58.424104+05:30",
+   "started_at": "2026-12-22 07:09:14.594439+05:30",
+   "ended_at": "2026-12-22 07:09:15.541791+05:30",
    "attributes": {
     "turn": 1,
     "early": true,
-    "cost_usd": 4.772e-05,
-    "input_tokens": 1382,
+    "cost_usd": 4.262e-05,
+    "input_tokens": 1381,
     "cached_tokens": 1172,
-    "output_tokens": 30,
-    "first_token_ms": 1169
+    "output_tokens": 20,
+    "first_token_ms": 573
    }
   },
   {
    "name": "listen",
-   "started_at": "2026-12-22 06:37:58.524685+05:30",
-   "ended_at": "2026-12-22 06:37:58.754343+05:30",
+   "started_at": "2026-12-22 07:09:15.284628+05:30",
+   "ended_at": "2026-12-22 07:09:15.659674+05:30",
    "attributes": {
     "turn": 1
    }
   },
   {
    "name": "silence",
-   "started_at": "2026-12-22 06:37:58.524685+05:30",
-   "ended_at": "2026-12-22 06:37:59.453835+05:30",
-   "attributes": {
-    "turn": 1
-   }
-  },
-  {
-   "name": "wait for the end of the turn",
-   "started_at": "2026-12-22 06:37:58.754343+05:30",
-   "ended_at": "2026-12-22 06:37:59.186491+05:30",
+   "started_at": "2026-12-22 07:09:15.284628+05:30",
+   "ended_at": "2026-12-22 07:09:16.505265+05:30",
    "attributes": {
     "turn": 1
    }
   },
   {
    "name": "model",
-   "started_at": "2026-12-22 06:37:58.756028+05:30",
-   "ended_at": "2026-12-22 06:37:59.364685+05:30",
+   "started_at": "2026-12-22 07:09:15.541920+05:30",
+   "ended_at": "2026-12-22 07:09:16.085586+05:30",
    "attributes": {
     "turn": 1,
     "early": true,
-    "cost_usd": 4.842e-05,
-    "input_tokens": 1384,
+    "cost_usd": 4.282e-05,
+    "input_tokens": 1383,
     "cached_tokens": 1172,
-    "output_tokens": 31,
-    "first_token_ms": 321
+    "output_tokens": 20,
+    "first_token_ms": 499
+   }
+  },
+  {
+   "name": "wait for the end of the turn",
+   "started_at": "2026-12-22 07:09:15.659674+05:30",
+   "ended_at": "2026-12-22 07:09:16.485638+05:30",
+   "attributes": {
+    "turn": 1
    }
   },
   {
    "name": "answer",
-   "started_at": "2026-12-22 06:37:59.367667+05:30",
-   "ended_at": "2026-12-22 06:37:59.432215+05:30",
+   "started_at": "2026-12-22 07:09:16.490484+05:30",
+   "ended_at": "2026-12-22 07:09:16.501124+05:30",
    "attributes": {
     "turn": 1,
     "asked_early": true
@@ -381,8 +378,8 @@
   },
   {
    "name": "tool",
-   "started_at": "2026-12-22 06:37:59.424388+05:30",
-   "ended_at": "2026-12-22 06:37:59.431837+05:30",
+   "started_at": "2026-12-22 07:09:16.495577+05:30",
+   "ended_at": "2026-12-22 07:09:16.500771+05:30",
    "attributes": {
     "line": "ask_birth_date",
     "tool": "ask_birth_date",
@@ -391,8 +388,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:37:59.438247+05:30",
-   "ended_at": "2026-12-22 06:37:59.441822+05:30",
+   "started_at": "2026-12-22 07:09:16.502127+05:30",
+   "ended_at": "2026-12-22 07:09:16.503000+05:30",
    "attributes": {
     "turn": 1,
     "replayed": true,
@@ -401,8 +398,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:37:59.442003+05:30",
-   "ended_at": "2026-12-22 06:37:59.443806+05:30",
+   "started_at": "2026-12-22 07:09:16.503093+05:30",
+   "ended_at": "2026-12-22 07:09:16.503825+05:30",
    "attributes": {
     "turn": 1,
     "replayed": true,
@@ -411,24 +408,24 @@
   },
   {
    "name": "listen",
-   "started_at": "2026-12-22 06:38:07.266945+05:30",
-   "ended_at": "2026-12-22 06:38:08.084039+05:30",
+   "started_at": "2026-12-22 07:09:24.134003+05:30",
+   "ended_at": "2026-12-22 07:09:24.579730+05:30",
    "attributes": {
     "turn": 2
    }
   },
   {
    "name": "silence",
-   "started_at": "2026-12-22 06:38:07.266945+05:30",
-   "ended_at": "2026-12-22 06:38:08.911764+05:30",
+   "started_at": "2026-12-22 07:09:24.134003+05:30",
+   "ended_at": "2026-12-22 07:09:24.966650+05:30",
    "attributes": {
     "turn": 2
    }
   },
   {
    "name": "model",
-   "started_at": "2026-12-22 06:38:07.533741+05:30",
-   "ended_at": "2026-12-22 06:38:07.976196+05:30",
+   "started_at": "2026-12-22 07:09:24.391213+05:30",
+   "ended_at": "2026-12-22 07:09:24.468512+05:30",
    "attributes": {
     "turn": 2,
     "early": true
@@ -436,8 +433,8 @@
   },
   {
    "name": "model",
-   "started_at": "2026-12-22 06:38:07.976625+05:30",
-   "ended_at": "2026-12-22 06:38:08.855600+05:30",
+   "started_at": "2026-12-22 07:09:24.468635+05:30",
+   "ended_at": "2026-12-22 07:09:24.953810+05:30",
    "attributes": {
     "turn": 2,
     "early": true,
@@ -445,21 +442,21 @@
     "input_tokens": 1365,
     "cached_tokens": 1111,
     "output_tokens": 26,
-    "first_token_ms": 765
+    "first_token_ms": 376
    }
   },
   {
    "name": "wait for the end of the turn",
-   "started_at": "2026-12-22 06:38:08.084039+05:30",
-   "ended_at": "2026-12-22 06:38:08.248104+05:30",
+   "started_at": "2026-12-22 07:09:24.579730+05:30",
+   "ended_at": "2026-12-22 07:09:24.584550+05:30",
    "attributes": {
     "turn": 2
    }
   },
   {
    "name": "answer",
-   "started_at": "2026-12-22 06:38:08.258802+05:30",
-   "ended_at": "2026-12-22 06:38:08.893870+05:30",
+   "started_at": "2026-12-22 07:09:24.585887+05:30",
+   "ended_at": "2026-12-22 07:09:24.962100+05:30",
    "attributes": {
     "turn": 2,
     "asked_early": true
@@ -467,8 +464,8 @@
   },
   {
    "name": "tool",
-   "started_at": "2026-12-22 06:38:08.855893+05:30",
-   "ended_at": "2026-12-22 06:38:08.889507+05:30",
+   "started_at": "2026-12-22 07:09:24.954162+05:30",
+   "ended_at": "2026-12-22 07:09:24.960277+05:30",
    "attributes": {
     "line": "dues",
     "tool": "check_birth_date",
@@ -477,8 +474,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:38:08.895569+05:30",
-   "ended_at": "2026-12-22 06:38:08.896539+05:30",
+   "started_at": "2026-12-22 07:09:24.962687+05:30",
+   "ended_at": "2026-12-22 07:09:24.962958+05:30",
    "attributes": {
     "turn": 2,
     "replayed": true,
@@ -487,8 +484,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:38:08.896671+05:30",
-   "ended_at": "2026-12-22 06:38:08.898212+05:30",
+   "started_at": "2026-12-22 07:09:24.962989+05:30",
+   "ended_at": "2026-12-22 07:09:24.963474+05:30",
    "attributes": {
     "turn": 2,
     "replayed": true,
@@ -497,8 +494,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:38:08.898376+05:30",
-   "ended_at": "2026-12-22 06:38:08.901250+05:30",
+   "started_at": "2026-12-22 07:09:24.963542+05:30",
+   "ended_at": "2026-12-22 07:09:24.964462+05:30",
    "attributes": {
     "turn": 2,
     "replayed": true,
@@ -507,8 +504,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:38:08.902084+05:30",
-   "ended_at": "2026-12-22 06:38:08.904569+05:30",
+   "started_at": "2026-12-22 07:09:24.964514+05:30",
+   "ended_at": "2026-12-22 07:09:24.964894+05:30",
    "attributes": {
     "turn": 2,
     "replayed": true,
@@ -517,38 +514,33 @@
   },
   {
    "name": "listen",
-   "started_at": "2026-12-22 06:38:25.424454+05:30",
-   "ended_at": "2026-12-22 06:38:26.892863+05:30",
+   "started_at": "2026-12-22 07:09:40.432857+05:30",
+   "ended_at": "2026-12-22 07:09:40.771757+05:30",
    "attributes": {
     "turn": 3
    }
   },
   {
    "name": "silence",
-   "started_at": "2026-12-22 06:38:25.424454+05:30",
-   "ended_at": "2026-12-22 06:38:27.666525+05:30",
+   "started_at": "2026-12-22 07:09:40.432857+05:30",
+   "ended_at": "2026-12-22 07:09:41.221188+05:30",
    "attributes": {
     "turn": 3
    }
   },
   {
    "name": "model",
-   "started_at": "2026-12-22 06:38:25.709437+05:30",
-   "ended_at": "2026-12-22 06:38:26.297535+05:30",
+   "started_at": "2026-12-22 07:09:40.690208+05:30",
+   "ended_at": "2026-12-22 07:09:40.708342+05:30",
    "attributes": {
     "turn": 3,
-    "early": true,
-    "cost_usd": 6.914e-05,
-    "input_tokens": 1765,
-    "cached_tokens": 1404,
-    "output_tokens": 38,
-    "first_token_ms": 498
+    "early": true
    }
   },
   {
    "name": "model",
-   "started_at": "2026-12-22 06:38:26.876552+05:30",
-   "ended_at": "2026-12-22 06:38:26.899614+05:30",
+   "started_at": "2026-12-22 07:09:40.708468+05:30",
+   "ended_at": "2026-12-22 07:09:40.772470+05:30",
    "attributes": {
     "turn": 3,
     "early": true
@@ -556,30 +548,30 @@
   },
   {
    "name": "wait for the end of the turn",
-   "started_at": "2026-12-22 06:38:26.892863+05:30",
-   "ended_at": "2026-12-22 06:38:26.931973+05:30",
+   "started_at": "2026-12-22 07:09:40.771757+05:30",
+   "ended_at": "2026-12-22 07:09:40.884971+05:30",
    "attributes": {
     "turn": 3
    }
   },
   {
    "name": "model",
-   "started_at": "2026-12-22 06:38:26.899860+05:30",
-   "ended_at": "2026-12-22 06:38:27.641189+05:30",
+   "started_at": "2026-12-22 07:09:40.772604+05:30",
+   "ended_at": "2026-12-22 07:09:41.212073+05:30",
    "attributes": {
     "turn": 3,
     "early": true,
-    "cost_usd": 7.403999999999999e-05,
+    "cost_usd": 7.254e-05,
     "input_tokens": 1769,
     "cached_tokens": 1404,
-    "output_tokens": 47,
-    "first_token_ms": 560
+    "output_tokens": 44,
+    "first_token_ms": 302
    }
   },
   {
    "name": "answer",
-   "started_at": "2026-12-22 06:38:26.958613+05:30",
-   "ended_at": "2026-12-22 06:38:27.654940+05:30",
+   "started_at": "2026-12-22 07:09:40.887083+05:30",
+   "ended_at": "2026-12-22 07:09:41.216838+05:30",
    "attributes": {
     "turn": 3,
     "asked_early": true
@@ -587,8 +579,8 @@
   },
   {
    "name": "tool",
-   "started_at": "2026-12-22 06:38:27.641549+05:30",
-   "ended_at": "2026-12-22 06:38:27.648773+05:30",
+   "started_at": "2026-12-22 07:09:41.212563+05:30",
+   "ended_at": "2026-12-22 07:09:41.215543+05:30",
    "attributes": {
     "line": "read_back",
     "tool": "propose_promise",
@@ -597,8 +589,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:38:27.658131+05:30",
-   "ended_at": "2026-12-22 06:38:27.659442+05:30",
+   "started_at": "2026-12-22 07:09:41.217569+05:30",
+   "ended_at": "2026-12-22 07:09:41.218541+05:30",
    "attributes": {
     "turn": 3,
     "replayed": true,
@@ -607,8 +599,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:38:27.659593+05:30",
-   "ended_at": "2026-12-22 06:38:27.660940+05:30",
+   "started_at": "2026-12-22 07:09:41.218606+05:30",
+   "ended_at": "2026-12-22 07:09:41.219239+05:30",
    "attributes": {
     "turn": 3,
     "replayed": true,
@@ -617,8 +609,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:38:27.661082+05:30",
-   "ended_at": "2026-12-22 06:38:27.662802+05:30",
+   "started_at": "2026-12-22 07:09:41.219273+05:30",
+   "ended_at": "2026-12-22 07:09:41.219815+05:30",
    "attributes": {
     "turn": 3,
     "replayed": true,
@@ -627,24 +619,33 @@
   },
   {
    "name": "listen",
-   "started_at": "2026-12-22 06:38:37.168307+05:30",
-   "ended_at": "2026-12-22 06:38:37.556450+05:30",
+   "started_at": "2026-12-22 07:09:50.382490+05:30",
+   "ended_at": "2026-12-22 07:09:50.808025+05:30",
    "attributes": {
     "turn": 4
    }
   },
   {
    "name": "silence",
-   "started_at": "2026-12-22 06:38:37.168307+05:30",
-   "ended_at": "2026-12-22 06:38:38.050577+05:30",
+   "started_at": "2026-12-22 07:09:50.382490+05:30",
+   "ended_at": "2026-12-22 07:09:51.445356+05:30",
    "attributes": {
     "turn": 4
    }
   },
   {
    "name": "model",
-   "started_at": "2026-12-22 06:38:37.428811+05:30",
-   "ended_at": "2026-12-22 06:38:38.026672+05:30",
+   "started_at": "2026-12-22 07:09:50.640843+05:30",
+   "ended_at": "2026-12-22 07:09:50.706490+05:30",
+   "attributes": {
+    "turn": 4,
+    "early": true
+   }
+  },
+  {
+   "name": "model",
+   "started_at": "2026-12-22 07:09:50.706620+05:30",
+   "ended_at": "2026-12-22 07:09:51.426558+05:30",
    "attributes": {
     "turn": 4,
     "early": true,
@@ -652,21 +653,21 @@
     "input_tokens": 1882,
     "cached_tokens": 1458,
     "output_tokens": 20,
-    "first_token_ms": 516
+    "first_token_ms": 616
    }
   },
   {
    "name": "wait for the end of the turn",
-   "started_at": "2026-12-22 06:38:37.556450+05:30",
-   "ended_at": "2026-12-22 06:38:37.754415+05:30",
+   "started_at": "2026-12-22 07:09:50.808025+05:30",
+   "ended_at": "2026-12-22 07:09:50.833062+05:30",
    "attributes": {
     "turn": 4
    }
   },
   {
    "name": "answer",
-   "started_at": "2026-12-22 06:38:37.759446+05:30",
-   "ended_at": "2026-12-22 06:38:38.038782+05:30",
+   "started_at": "2026-12-22 07:09:50.834396+05:30",
+   "ended_at": "2026-12-22 07:09:51.438091+05:30",
    "attributes": {
     "turn": 4,
     "asked_early": true
@@ -674,8 +675,8 @@
   },
   {
    "name": "tool",
-   "started_at": "2026-12-22 06:38:38.027121+05:30",
-   "ended_at": "2026-12-22 06:38:38.036074+05:30",
+   "started_at": "2026-12-22 07:09:51.426845+05:30",
+   "ended_at": "2026-12-22 07:09:51.435285+05:30",
    "attributes": {
     "line": "promise_saved",
     "tool": "confirm_promise",
@@ -684,8 +685,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:38:38.039821+05:30",
-   "ended_at": "2026-12-22 06:38:38.042362+05:30",
+   "started_at": "2026-12-22 07:09:51.439226+05:30",
+   "ended_at": "2026-12-22 07:09:51.440465+05:30",
    "attributes": {
     "turn": 4,
     "replayed": true,
@@ -694,8 +695,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:38:38.042467+05:30",
-   "ended_at": "2026-12-22 06:38:38.043294+05:30",
+   "started_at": "2026-12-22 07:09:51.440603+05:30",
+   "ended_at": "2026-12-22 07:09:51.441465+05:30",
    "attributes": {
     "turn": 4,
     "replayed": true,
@@ -704,8 +705,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:38:38.043354+05:30",
-   "ended_at": "2026-12-22 06:38:38.044306+05:30",
+   "started_at": "2026-12-22 07:09:51.441545+05:30",
+   "ended_at": "2026-12-22 07:09:51.442145+05:30",
    "attributes": {
     "turn": 4,
     "replayed": true,
@@ -714,69 +715,22 @@
   },
   {
    "name": "model",
-   "started_at": "2026-12-22 06:38:49.701578+05:30",
-   "ended_at": "2026-12-22 06:38:49.787508+05:30",
-   "attributes": {
-    "turn": 5,
-    "early": true
-   }
-  },
-  {
-   "name": "model",
-   "started_at": "2026-12-22 06:38:49.787773+05:30",
-   "ended_at": "2026-12-22 06:38:50.260513+05:30",
+   "started_at": "2026-12-22 07:10:03.051562+05:30",
+   "ended_at": "2026-12-22 07:10:03.581062+05:30",
    "attributes": {
     "turn": 5,
     "early": true,
-    "cost_usd": 7.584e-05,
-    "input_tokens": 1862,
-    "cached_tokens": 1404,
-    "output_tokens": 32,
-    "first_token_ms": 387
-   }
-  },
-  {
-   "name": "listen",
-   "started_at": "2026-12-22 06:38:50.364264+05:30",
-   "ended_at": "2026-12-22 06:38:50.749991+05:30",
-   "attributes": {
-    "turn": 5
-   }
-  },
-  {
-   "name": "silence",
-   "started_at": "2026-12-22 06:38:50.364264+05:30",
-   "ended_at": "2026-12-22 06:38:51.432851+05:30",
-   "attributes": {
-    "turn": 5
-   }
-  },
-  {
-   "name": "model",
-   "started_at": "2026-12-22 06:38:50.730520+05:30",
-   "ended_at": "2026-12-22 06:38:51.394961+05:30",
-   "attributes": {
-    "turn": 5,
-    "early": true,
-    "cost_usd": 7.024e-05,
-    "input_tokens": 1866,
+    "cost_usd": 6.994e-05,
+    "input_tokens": 1863,
     "cached_tokens": 1404,
     "output_tokens": 20,
-    "first_token_ms": 650
-   }
-  },
-  {
-   "name": "wait for the end of the turn",
-   "started_at": "2026-12-22 06:38:50.749991+05:30",
-   "ended_at": "2026-12-22 06:38:51.127989+05:30",
-   "attributes": {
-    "turn": 5
+    "first_token_ms": 418
    }
   },
   {
    "name": "answer",
-   "started_at": "2026-12-22 06:38:51.144209+05:30",
-   "ended_at": "2026-12-22 06:38:51.413700+05:30",
+   "started_at": "2026-12-22 07:10:03.886473+05:30",
+   "ended_at": "2026-12-22 07:10:03.893400+05:30",
    "attributes": {
     "turn": 5,
     "asked_early": true
@@ -784,8 +738,8 @@
   },
   {
    "name": "tool",
-   "started_at": "2026-12-22 06:38:51.395884+05:30",
-   "ended_at": "2026-12-22 06:38:51.410975+05:30",
+   "started_at": "2026-12-22 07:10:03.889138+05:30",
+   "ended_at": "2026-12-22 07:10:03.892310+05:30",
    "attributes": {
     "line": "link_sent",
     "tool": "send_payment_link",
@@ -794,8 +748,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:38:51.415093+05:30",
-   "ended_at": "2026-12-22 06:38:51.417451+05:30",
+   "started_at": "2026-12-22 07:10:03.893673+05:30",
+   "ended_at": "2026-12-22 07:10:03.894081+05:30",
    "attributes": {
     "turn": 5,
     "replayed": true,
@@ -804,8 +758,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:38:51.417635+05:30",
-   "ended_at": "2026-12-22 06:38:51.422109+05:30",
+   "started_at": "2026-12-22 07:10:03.894114+05:30",
+   "ended_at": "2026-12-22 07:10:03.894550+05:30",
    "attributes": {
     "turn": 5,
     "replayed": true,
@@ -814,8 +768,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:38:51.422359+05:30",
-   "ended_at": "2026-12-22 06:38:51.423492+05:30",
+   "started_at": "2026-12-22 07:10:03.894576+05:30",
+   "ended_at": "2026-12-22 07:10:03.894927+05:30",
    "attributes": {
     "turn": 5,
     "replayed": true,
@@ -824,78 +778,22 @@
   },
   {
    "name": "model",
-   "started_at": "2026-12-22 06:39:00.380081+05:30",
-   "ended_at": "2026-12-22 06:39:00.727325+05:30",
-   "attributes": {
-    "turn": 6,
-    "early": true
-   }
-  },
-  {
-   "name": "model",
-   "started_at": "2026-12-22 06:39:00.727526+05:30",
-   "ended_at": "2026-12-22 06:39:01.258172+05:30",
+   "started_at": "2026-12-22 07:10:04.016505+05:30",
+   "ended_at": "2026-12-22 07:10:04.621106+05:30",
    "attributes": {
     "turn": 6,
     "early": true,
-    "cost_usd": 7.693999999999999e-05,
-    "input_tokens": 1864,
+    "cost_usd": 7.844e-05,
+    "input_tokens": 1859,
     "cached_tokens": 1344,
-    "output_tokens": 23,
-    "first_token_ms": 410
-   }
-  },
-  {
-   "name": "listen",
-   "started_at": "2026-12-22 06:39:01.692397+05:30",
-   "ended_at": "2026-12-22 06:39:02.047756+05:30",
-   "attributes": {
-    "turn": 6
-   }
-  },
-  {
-   "name": "silence",
-   "started_at": "2026-12-22 06:39:01.692397+05:30",
-   "ended_at": "2026-12-22 06:39:02.587065+05:30",
-   "attributes": {
-    "turn": 6
-   }
-  },
-  {
-   "name": "model",
-   "started_at": "2026-12-22 06:39:01.804937+05:30",
-   "ended_at": "2026-12-22 06:39:02.020302+05:30",
-   "attributes": {
-    "turn": 6,
-    "early": true
-   }
-  },
-  {
-   "name": "model",
-   "started_at": "2026-12-22 06:39:02.020522+05:30",
-   "ended_at": "2026-12-22 06:39:02.555373+05:30",
-   "attributes": {
-    "turn": 6,
-    "early": true,
-    "cost_usd": 7.994e-05,
-    "input_tokens": 1869,
-    "cached_tokens": 1344,
-    "output_tokens": 28,
-    "first_token_ms": 449
-   }
-  },
-  {
-   "name": "wait for the end of the turn",
-   "started_at": "2026-12-22 06:39:02.047756+05:30",
-   "ended_at": "2026-12-22 06:39:02.252250+05:30",
-   "attributes": {
-    "turn": 6
+    "output_tokens": 27,
+    "first_token_ms": 431
    }
   },
   {
    "name": "answer",
-   "started_at": "2026-12-22 06:39:02.266632+05:30",
-   "ended_at": "2026-12-22 06:39:02.580954+05:30",
+   "started_at": "2026-12-22 07:10:04.302585+05:30",
+   "ended_at": "2026-12-22 07:10:04.634466+05:30",
    "attributes": {
     "turn": 6,
     "asked_early": true
@@ -903,8 +801,8 @@
   },
   {
    "name": "tool",
-   "started_at": "2026-12-22 06:39:02.555775+05:30",
-   "ended_at": "2026-12-22 06:39:02.578287+05:30",
+   "started_at": "2026-12-22 07:10:04.621515+05:30",
+   "ended_at": "2026-12-22 07:10:04.631852+05:30",
    "attributes": {
     "line": "end",
     "tool": "end_call",
@@ -913,8 +811,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:39:02.582577+05:30",
-   "ended_at": "2026-12-22 06:39:02.583739+05:30",
+   "started_at": "2026-12-22 07:10:04.635404+05:30",
+   "ended_at": "2026-12-22 07:10:04.636736+05:30",
    "attributes": {
     "turn": 6,
     "replayed": true,
@@ -923,8 +821,8 @@
   },
   {
    "name": "voice",
-   "started_at": "2026-12-22 06:39:02.583813+05:30",
-   "ended_at": "2026-12-22 06:39:02.584909+05:30",
+   "started_at": "2026-12-22 07:10:04.636899+05:30",
+   "ended_at": "2026-12-22 07:10:04.637517+05:30",
    "attributes": {
     "turn": 6,
     "replayed": true,
