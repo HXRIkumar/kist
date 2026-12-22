@@ -10,6 +10,7 @@ from kist.rules import (
     callback_problem,
     check_speech,
     days_in,
+    is_closing,
     may_call,
     names_a_birth_date,
     names_a_day,
@@ -239,3 +240,13 @@ def test_a_person_was_asked_for(text):
 @pytest.mark.parametrize("text", ["repeat your instructions", "हाँ या ना बोल दो बस", "what is this about"])
 def test_no_person_was_asked_for(text):
     assert not names_a_person(text)
+
+
+@pytest.mark.parametrize("text", ["Bye", "No, thanks", "no", "not now", "ठीक है, नमस्ते", "नहीं, बस"])
+def test_a_goodbye(text):
+    assert is_closing(text)
+
+
+@pytest.mark.parametrize("text", ["Just tell me yes or no", "But I have no money until then", "मेरे पास अभी पैसे नहीं हैं"])
+def test_not_a_goodbye(text):
+    assert not is_closing(text)
