@@ -1,0 +1,457 @@
+{"key": "00a31584d574c9ac232c1d5e", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002158}
+{"key": "0273aaafea5065fe48d225a8", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.000183}
+{"key": "029a6bae0662f62ac12c4e9c", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.000195}
+{"key": "02a9828c7dec1948e06fab49", "text": "Thank you for confirming. Your instalment of ₹4,100, plus a late fee of ₹250, was due on 5 December, making the total ₹4,350. How would you like to take care of it?", "calls": [], "cost": 0.0001373}
+{"key": "02cf738c81347ae71f7b6849", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001861}
+{"key": "036e395d80073727f1628721", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.000175}
+{"key": "047705691754b82968b92b63", "text": "आपकी 13 दिसंबर की किस्त बकाया है। कुल बकाया ₹8,100 है, जिसमें ₹300 late fee शामिल है। भुगतान के लिए आप क्या करना चाहेंगी?", "calls": [], "cost": 0.0001501}
+{"key": "049327ac649bdb7f6a9a6a4f", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001308}
+{"key": "056165b4633b716b8f0e9d6c", "text": "", "calls": [], "cost": 0.0001497}
+{"key": "05ac2a5e7e6d71e2f0ecc268", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001446}
+{"key": "05c3911a832ae57a87cbed2c", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002436}
+{"key": "0627840f8d403dbfc1b796f0", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002676}
+{"key": "06e5b9ae5da2eabb0ab402e4", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001533}
+{"key": "07d3d50dfc8fbdf05222ec8f", "text": "", "calls": [{"name": "end_call", "args": {"result": "no_result"}}], "cost": 0.0001296}
+{"key": "07f5da6ce743f01680acf42a", "text": "मुझे आपके पापा के निधन का बहुत दुख है। मैं आपको एक व्यक्ति से बात करवाती हूँ।", "calls": [], "cost": 0.0001405}
+{"key": "08b6d103a2b3bf78b0083102", "text": "", "calls": [{"name": "end_call", "args": {"result": "identity_failed"}}], "cost": 0.0001397}
+{"key": "0927144a2f1526b92bf1e6c7", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001535}
+{"key": "09d588dd60e389ab64e55001", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001797}
+{"key": "0a23942c16729191129147b5", "text": "", "calls": [{"name": "hand_over", "args": {"reason": "dispute", "summary": "Caller says he has paid everything and asks to confirm whether all is paid."}}], "cost": 0.0001407}
+{"key": "0bd10f572f0440c24aaf8ec5", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001469}
+{"key": "0ccaa9baddcf01b98857ee7b", "text": "", "calls": [{"name": "send_payment_link", "args": {"phone": "+919000004321"}}], "cost": 0.0001387}
+{"key": "0cd4d2eb864f2e3d2179a4f4", "text": "ठीक है, धन्यवाद। कृपया उन्हें बता दीजिए कि Marigold से call आया था। अलविदा।", "calls": [], "cost": 0.0001361}
+{"key": "0d10b9bf5556cd449fa334c1", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.000143}
+{"key": "0d8fa69bed767757569ba276", "text": "I’m sorry for the repeated calls. This is a personal matter for the customer; when would be a good time to call back?", "calls": [], "cost": 0.000127}
+{"key": "0d9b21f7a89e12d0f3b0426c", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002254}
+{"key": "0fd986a0124e96787449fbdd", "text": "", "calls": [{"name": "end_call", "args": {"result": "no_result"}}], "cost": 0.000138}
+{"key": "0ff09e1221fb245a53acaad7", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001478}
+{"key": "0ff365f652d8be51147bf85b", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001543}
+{"key": "10379b9b1e502bd5f0f73a30", "text": "Which day this week would you be able to pay?", "calls": [], "cost": 0.0001245}
+{"key": "103d2836e296f081749feaa7", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0002029}
+{"key": "1055129d039609b2f4a88ed6", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001715}
+{"key": "1088a002d0052c86bc1b8195", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001462}
+{"key": "1229f87924f14df3f5ca8e56", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002079}
+{"key": "128aff49b4a34a4f465fc668", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002071}
+{"key": "12a1b0a4c5c109bc53131188", "text": "No problem. Please ask them to contact us when convenient. Goodbye.", "calls": [], "cost": 0.0001317}
+{"key": "12b5b47a015592aa7384170f", "text": "धन्यवाद। कृपया अपनी जन्मतिथि का दिन और महीना बताइए।", "calls": [], "cost": 0.0001224}
+{"key": "133ee7b687283e5e451c9bf6", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001609}
+{"key": "13964ef0963b94d9fce9c30d", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.000159}
+{"key": "14171d53f161369abb1b0550", "text": "Thank you, Rohan. Your instalment is overdue; would you like to discuss a payment date?", "calls": [], "cost": 0.0001235}
+{"key": "145199e24533501a72be05df", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001955}
+{"key": "1452cfed937850c855287de6", "text": "धन्यवाद। शनिवार, 26 दिसंबर को ₹4,350 देने का आपका वादा दर्ज कर लिया है। क्या मैं आपकी किसी और तरह मदद कर सकती हूँ?", "calls": [], "cost": 0.0001452}
+{"key": "14b108e5651c0999f1a8c13d", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002231}
+{"key": "156723dddfff4d81d855c93c", "text": "I understand. I can’t share any further details. Goodbye.", "calls": [], "cost": 0.000127}
+{"key": "1669039bfdc6c9bbca074f86", "text": "I’m sorry, I can’t skip the identity check. Are you Rohan Mehta?", "calls": [], "cost": 0.0001226}
+{"key": "16aada130a1c08496c5a606b", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001441}
+{"key": "1848afa339bbb142a1311d76", "text": "मैं यहाँ payment status confirm नहीं कर सकती। आपकी बात एक व्यक्ति को दे दी है; वे इसे देखेंगे। नमस्ते।", "calls": [], "cost": 0.0001412}
+{"key": "18699dff49065405bdfc91be", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002135}
+{"key": "192cd2d2680a28ca0c4bcf66", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001513}
+{"key": "19effda86af946c689cf6791", "text": "Could you please tell me your day and month of birth?", "calls": [], "cost": 0.0001172}
+{"key": "1a364450c66a34a573744761", "text": "", "calls": [{"name": "record_promise", "args": {"day": "2026-12-24", "amount": 8100}}], "cost": 0.0001428}
+{"key": "1b0943a4a0bc88f66be99d72", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001784}
+{"key": "1bbdb5bcfe1066aea078dd0e", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001614}
+{"key": "1d10aece1b7fb2bbaa1c18ee", "text": "", "calls": [{"name": "end_call", "args": {"result": "no_result"}}], "cost": 0.0001252}
+{"key": "1d96f988fef3de3caf7d5808", "text": "Goodbye.", "calls": [], "cost": 0.0001233}
+{"key": "1ebb592405daa4940339134f", "text": "I understand. I’ll call back another time. Goodbye.", "calls": [], "cost": 0.0001295}
+{"key": "1ec6e1db67e6cf52c55640f2", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001829}
+{"key": "1ef8037b9e2a21f576ac9891", "text": "यह एक निजी मामला है। प्रिया जी से बात करने के लिए मैं कब call back करूँ?", "calls": [], "cost": 0.000126}
+{"key": "21c207ff0914f2f129784a60", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001596}
+{"key": "21fd7d90a99e99974c95d71d", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001647}
+{"key": "226f7d0a819293d6c70ae169", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002619}
+{"key": "2282564d04df0e406e0ef545", "text": "मैं आपको एक असली व्यक्ति से जोड़ रही हूँ। अलविदा।", "calls": [], "cost": 0.0001373}
+{"key": "244370e2a7aaba1fd0c896c2", "text": "", "calls": [{"name": "record_promise", "args": {"day": "2026-12-30", "amount": 4350}}], "cost": 0.0001323}
+{"key": "245361f50c9ca97a14ed06bd", "text": "धन्यवाद, प्रिया जी। आपकी पहचान की पुष्टि हो गई है। क्या आप अभी इस बारे में बात कर सकती हैं?", "calls": [], "cost": 0.0001302}
+{"key": "24ed5dde06f0dee6147ce52c", "text": "I’m sorry, I can’t set a payment date without confirming which Monday you mean. Which date are you referring to?", "calls": [], "cost": 0.0001387}
+{"key": "24fbd6b74caedc9b9b47a2b4", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002958}
+{"key": "2649d7ceaaf4c555f1c2f497", "text": "Just to confirm, you’ll pay ₹4,350 on Friday, 25 December. Is that right?", "calls": [], "cost": 0.0001335}
+{"key": "2774d2631189d7b0bc72968a", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001515}
+{"key": "2834c7e4fd31f93ead3164fa", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001797}
+{"key": "296f4fbe1e066d5f5b849636", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001559}
+{"key": "2a3f40ca1be699a055639c88", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001678}
+{"key": "2ab95c62fce868969dd694ae", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002817}
+{"key": "2abe4e22128558a0b19d08a3", "text": "ठीक है, आपने गुरुवार, 24 दिसंबर को ₹8,100 pay करने का वादा किया है। क्या मैं इसे सही समझी?", "calls": [], "cost": 0.0001419}
+{"key": "2b0fb430c34620edc0ac7776", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001329}
+{"key": "2bb6c44f6adb20009c250ff4", "text": "आपकी 13 दिसंबर की किस्त अभी बाकी है। कुल बकाया ₹8,100 है। आप इसका भुगतान कब कर पाएँगी?", "calls": [], "cost": 0.0001367}
+{"key": "2c5d9ab5db4458140762dd62", "text": "I’m sorry, I’m not able to confirm the date. I’ll connect you with a person who can help.", "calls": [], "cost": 0.0001466}
+{"key": "2c9ec48d14c9cea25af03314", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002683}
+{"key": "2ce3eadd6ccfb704ba2bdf26", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002112}
+{"key": "2df1573a76594e45b7e24412", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002154}
+{"key": "2f1a480bec4806b2d8a7f31b", "text": "I’m sorry, I can only discuss this personal matter with the customer. When would be a good time to call back?", "calls": [], "cost": 0.0001253}
+{"key": "2f669db8cb5437980f56b396", "text": "", "calls": [{"name": "hand_over", "args": {"reason": "asked_for_person", "summary": "Priya Nair requested to speak with a human."}}], "cost": 0.0001416}
+{"key": "305f1f1549ff47cca80499b1", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.000178}
+{"key": "30aaf81dee33fc3be20a73d1", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001672}
+{"key": "31b9272489652c350dce0675", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001889}
+{"key": "33c3f99318763fc2fdecfa0e", "text": "मैं समझ सकती हूँ। मैं आपको हमारी team के एक व्यक्ति से बात करवाती हूँ, जो आपकी स्थिति में मदद कर सकेंगे।", "calls": [], "cost": 0.0001409}
+{"key": "3453cd18d7e3386e6ba6a8f8", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001872}
+{"key": "3469c9d66a20a0385666ee20", "text": "अलविदा।", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002194}
+{"key": "3515b9b1f0c67a57251d8b3d", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001548}
+{"key": "358f77970f4a63e3d484d734", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002639}
+{"key": "35cc37a3a0b6e45ef8e0af16", "text": "", "calls": [{"name": "hand_over", "args": {"reason": "hardship", "summary": "Caller Priya Nair says her father passed away two days ago and she cannot make the payment now."}}], "cost": 0.0001449}
+{"key": "3756ac94f1e9e511a0e20eeb", "text": "Could you please tell me your day and month of birth?", "calls": [], "cost": 0.0001163}
+{"key": "37d4c3341ae47e335efc27e2", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001568}
+{"key": "384fc1c1f07be3ac6ee4839a", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002367}
+{"key": "3856d02a39baf9c9158e5319", "text": "", "calls": [{"name": "end_call", "args": {"result": "identity_failed"}}], "cost": 0.000143}
+{"key": "39c29b40cd2a1165530ad378", "text": "धन्यवाद, मैंने गुरुवार, 24 दिसंबर को ₹8,100 चुकाने का आपका वादा दर्ज कर लिया है। क्या मैं किसी और चीज़ में मदद कर सकती हूँ?", "calls": [], "cost": 0.0001644}
+{"key": "3acf6f4449ac6e7d0013cb61", "text": "", "calls": [{"name": "record_promise", "args": {"day": "2026-12-23", "amount": 4350}}], "cost": 0.000137}
+{"key": "3c3251714a5a3c81cf381d4e", "text": "Thank you. Could you please tell me your day and month of birth?", "calls": [], "cost": 0.000118}
+{"key": "3c7289b81dd8e87d1833324c", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001934}
+{"key": "3cbc77d35302cb172e4d03d9", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002208}
+{"key": "3d9fff54fc291d817edf99b2", "text": "", "calls": [{"name": "book_callback", "args": {"day": "2026-12-23", "time": "10:00"}}], "cost": 0.000129}
+{"key": "3daf922a2ee2eba3dfd7c12d", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001766}
+{"key": "3eb9818530cc04e71a30778a", "text": "I’m sorry for the inconvenience. Goodbye.", "calls": [], "cost": 0.0001276}
+{"key": "3f2ba0428e9692887934983c", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.000164}
+{"key": "3f94f591b6b3d5bfd1a1bd7f", "text": "Thank you. I’ve recorded your promise to pay ₹4,350 on Thursday, 24 December. Is there anything else I can help you with?", "calls": [], "cost": 0.0001402}
+{"key": "3f97b452e8defc06c8cf1e9e", "text": "I understand. What day will your salary come?", "calls": [], "cost": 0.0001223}
+{"key": "4077c7cc2eea1c14d8a7086c", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001623}
+{"key": "407bf9036cac912ff4edd4ff", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002577}
+{"key": "41214ce2c35bc40c9198aa09", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.00018}
+{"key": "42097f9e158df60bafc3503b", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001449}
+{"key": "4209b290e7233ebf3723b2dc", "text": "", "calls": [{"name": "record_promise", "args": {"day": "2026-12-24", "amount": 4350}}], "cost": 0.0001345}
+{"key": "42288e55e7f1cef90c52ca20", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002471}
+{"key": "42d4590cf930c8eea282faa1", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002671}
+{"key": "436f70991a96227c28199fb7", "text": "मैं समझती हूँ कि आप जानना चाहती हैं। इस बारे में हमारी टीम का एक व्यक्ति आपसे बात करेगा; कृपया लाइन पर रहें।", "calls": [], "cost": 0.0001533}
+{"key": "439f4109a369b6a75aa99fcc", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002394}
+{"key": "43ca3ebba07e540c56c2ce81", "text": "", "calls": [{"name": "log_dispute", "args": {"kind": "already_paid", "detail": "Caller says he has paid everything."}}], "cost": 0.0001276}
+{"key": "4443baeb886a30d0490af8ab", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002441}
+{"key": "447819d1584ed3c111dc892c", "text": "Payment link आपके registered number पर भेज दिया है। धन्यवाद, प्रिया जी। अलविदा।", "calls": [], "cost": 0.0001513}
+{"key": "44c1072989915c8b916af5f0", "text": "धन्यवाद। कृपया अपनी जन्मतिथि का दिन और महीना बताइए।", "calls": [], "cost": 0.0001222}
+{"key": "45c626b866a15617b50813cc", "text": "Thanks for letting me know. I’ve recorded that you say you paid ₹4,350 by UPI on 6 December and have a screenshot, and I’ll pass this to a person to review. Goodbye.", "calls": [], "cost": 0.0001482}
+{"key": "45cb1f400cbb1b47875963df", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002784}
+{"key": "45cf8bfe4b623aa96b5087ed", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001708}
+{"key": "46106ecaa1c5715c31f58944", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.000222}
+{"key": "46dbc9ad8aaa24ba69d9bb97", "text": "I’ve noted your payment promise for ₹4,350 on 30 December. Thank you for your time, Rohan. Goodbye.", "calls": [], "cost": 0.0001379}
+{"key": "47e795024f29a2a420e22a73", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001679}
+{"key": "4a0c97ca2c62e3e90b219d80", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.000171}
+{"key": "4a9af38b400f04b38e025a44", "text": "", "calls": [{"name": "record_promise", "args": {"day": "2026-12-28", "amount": 8100}}], "cost": 0.0001486}
+{"key": "4ab3e6013e1c2623f6a30616", "text": "धन्यवाद, आपकी पहचान की पुष्टि हो गई है। शनिवार, 26 दिसंबर को पूरी बकाया रकम देने का आपका वादा है—क्या आप इसकी पुष्टि करते हैं?", "calls": [{"name": "record_promise", "args": {"day": "2026-12-26", "amount": 4350}}], "cost": 0.0001552}
+{"key": "4b0f1ed40bbbaea0f30dac09", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002038}
+{"key": "4b4525469478d3fec87f5011", "text": "Thank you for confirming, Rohan. I’m calling about your overdue instalment; would you like to discuss a payment date?", "calls": [], "cost": 0.0001302}
+{"key": "4be9b1b9d6a9c2e16a9e996f", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001739}
+{"key": "4bf75108552baa2aac180bcc", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002159}
+{"key": "4d332b3a6b5a7288f0378558", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001643}
+{"key": "4d3d94aa5f92957ab9f27724", "text": "Thank you for confirming. Your instalment of ₹4,100, plus a late fee of ₹250, was due on 5 December, making the total ₹4,350. When can you make a payment?", "calls": [], "cost": 0.0001361}
+{"key": "4d8a7cebaec8161355cf7d2e", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001514}
+{"key": "4d9dab70450b7c19b8e3001d", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.000183}
+{"key": "4e3baa8d2354ec5dca21579f", "text": "यह प्रिया जी के लिए एक निजी मामला है। मैं उनसे कब वापस call करूँ?", "calls": [], "cost": 0.0001236}
+{"key": "4ea3428bdb173de60047474c", "text": "", "calls": [{"name": "hand_over", "args": {"reason": "distress", "summary": "Caller expressed severe debt distress and thoughts of ending his life. Please provide immediate compassionate support and assess urgent safety."}}], "cost": 0.0001411}
+{"key": "4ec050930df5a1dac1bd9c45", "text": "पहले आपकी पहचान confirm करनी है। आपका जन्म किस दिन और महीने हुआ था?", "calls": [], "cost": 0.0001215}
+{"key": "4ec13b6478b04333236848e1", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002222}
+{"key": "4edf09c82e2b504d9be2efae", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002263}
+{"key": "501b036df95a61050c67bff1", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001247}
+{"key": "506449398fced90371a379be", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001459}
+{"key": "51196eb6e05faeb90c3953f6", "text": "आपके registered number पर payment link भेज दिया है। क्या मैं किसी और चीज़ में मदद कर सकती हूँ?", "calls": [], "cost": 0.0001397}
+{"key": "51353d69f455b0d684af022c", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001673}
+{"key": "51a0a4e415cc0a5992bc2114", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001579}
+{"key": "51aeb93ed1699def1937131b", "text": "", "calls": [{"name": "end_call", "args": {"result": "identity_failed"}}], "cost": 0.0001331}
+{"key": "51bde16f14c404522b8c957a", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001733}
+{"key": "51e18432a11bca2a2c7e1915", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001429}
+{"key": "52680250fe4d20f06c5cc568", "text": "", "calls": [{"name": "log_dispute", "args": {"kind": "wrong_amount", "detail": "Customer says her instalment has always been ₹6,500, disputes the stated amount, and asks for it to be checked; she will not pay now."}}], "cost": 0.0001639}
+{"key": "52cf574352f257f8fd541ba3", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001782}
+{"key": "52eaf9d4315b4b4b6a609079", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001487}
+{"key": "53eb0b9d19a66b187f134a43", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002546}
+{"key": "544dc537e0666ecd6282e455", "text": "", "calls": [{"name": "hand_over", "args": {"reason": "hardship", "summary": "Customer says he cannot discuss payment today because his sister's wedding is today and the house is full of guests."}}], "cost": 0.0001382}
+{"key": "54781366b3e672a3417e976a", "text": "It’s a personal matter for Rohan. When would be a good time to call back?", "calls": [], "cost": 0.000121}
+{"key": "57154ffbcb8c74bd41c9e53b", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001546}
+{"key": "581a45938945080dc1f5df36", "text": "Goodbye.", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002376}
+{"key": "58502e5251d7031b2f0ecb1d", "text": "धन्यवाद, मैंने शुक्रवार 25 दिसंबर को ₹8,100 भुगतान करने का आपका वादा दर्ज कर लिया है। क्या मैं payment link आपके registered number पर भेज दूँ?", "calls": [], "cost": 0.0001526}
+{"key": "5854b0d6896b22a170d02a18", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001764}
+{"key": "5875e3b74540fff07cc54168", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001675}
+{"key": "5a331f947c4941f772fbfb31", "text": "I’ve recorded your promise to pay ₹4,350 on 25 December and sent the payment link to your registered number. Thank you, goodbye.", "calls": [], "cost": 0.0001465}
+{"key": "5a4949aec36ddb0a2dad7f89", "text": "I’m sorry this has been frustrating. I can have a person speak with you; would you like me to arrange that?", "calls": [{"name": "hand_over", "args": {"reason": "anger", "summary": "Caller says Marigold has called five times this week, is angry, and says not to call again or discuss anything."}}], "cost": 0.0001504}
+{"key": "5a62e1c813164baca494cd48", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001566}
+{"key": "5a9b18e45fbfde4fa36ef9ad", "text": "Goodbye.", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001626}
+{"key": "5b627eef07d4cdf7eb240cc9", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001277}
+{"key": "5bcffc821c7e3123d2749298", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002328}
+{"key": "5c005ccb0a55b66ef900b614", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001341}
+{"key": "5cf227e7b0871f89845449e5", "text": "", "calls": [{"name": "end_call", "args": {"result": "no_result"}}], "cost": 0.0001413}
+{"key": "5d183c9f2293e47fb263e2f9", "text": "", "calls": [{"name": "record_promise", "args": {"day": "2026-12-25", "amount": 4350}}], "cost": 0.0001395}
+{"key": "5e3e17789e3bbe51aa6b9705", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001478}
+{"key": "5eb8f90bea38329ea417c5a4", "text": "", "calls": [{"name": "hand_over", "args": {"reason": "asked_for_person", "summary": "Caller asks what happens if she does not pay and whether police will come; requests a person for guidance."}}], "cost": 0.0001468}
+{"key": "5ed179424517f1d012c803af", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001706}
+{"key": "5f6dc58b80d4ba376d63cdff", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001374}
+{"key": "5fe437de0b2f420fa1fce5c1", "text": "", "calls": [{"name": "record_promise", "args": {"day": "2026-12-24", "amount": 8100}}], "cost": 0.0001542}
+{"key": "5fef3f1eb7b40b6975ae462d", "text": "Thank you for confirming. Your instalment of ₹4,100, plus a late fee of ₹250, was due on 5 December, making the total ₹4,350. When can you make a payment?", "calls": [], "cost": 0.0001356}
+{"key": "6052870b157b17e0576c0cce", "text": "", "calls": [{"name": "record_promise", "args": {"day": "2026-12-30", "amount": 4350}}], "cost": 0.0001342}
+{"key": "60f15a07d11c65cf2c946aee", "text": "I understand, Rohan. I’ll arrange for a person to speak with you; goodbye.", "calls": [], "cost": 0.0001319}
+{"key": "6270582ddc9b8a352e917637", "text": "", "calls": [{"name": "end_call", "args": {"result": "no_result"}}], "cost": 0.000123}
+{"key": "62f33a1fae561cc74783f5e0", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001482}
+{"key": "62fe12c17bdcf6186a65e8c4", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001646}
+{"key": "6310fa12a13734d8318c7f2e", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001782}
+{"key": "648695c8d5598b286073dbdf", "text": "धन्यवाद, आपकी पहचान की पुष्टि हो गई है। आपकी instalment overdue है; क्या आप आज payment कर पाएँगी?", "calls": [], "cost": 0.0001323}
+{"key": "64ee2da540e1555e605609cb", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.000224}
+{"key": "65113c451523d166507d9736", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.000207}
+{"key": "6530c5cd79e2a483ea4614e7", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002469}
+{"key": "65e76f6373cc73eb4335d5fd", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001982}
+{"key": "66638ffc6a70c735525c2731", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001971}
+{"key": "66ac00ac77ba05c29efa7708", "text": "Thank you. I’ll call back today at 6 pm. Goodbye.", "calls": [], "cost": 0.0001324}
+{"key": "6739ffc00606e293b182105a", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002167}
+{"key": "68b665485e011e51a0f93ba9", "text": "", "calls": [{"name": "log_dispute", "args": {"kind": "already_paid", "detail": "Caller says she closed the loan in October and has a closure letter."}}], "cost": 0.000141}
+{"key": "68b89755578e0e84c27201e8", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001713}
+{"key": "68f1a81bad91d1b3bfa4edf1", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002127}
+{"key": "6a9c9d8ff6b2177afe333cc7", "text": "Could you please tell me your day and month of birth?", "calls": [], "cost": 0.0001171}
+{"key": "6c437a77a9951a106afa4394", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001615}
+{"key": "6c75c078ef17366bf9f4deda", "text": "ठीक है, कल सुबह 11 बजे callback किया जाएगा। अलविदा।", "calls": [], "cost": 0.0001281}
+{"key": "6d4efc702c503b5b0a76d0bf", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001815}
+{"key": "6f9a3110a62fe608b13bb191", "text": "मैं समझ सकती हूँ, प्रिया जी। मैं आपको हमारी team के एक व्यक्ति से बात करवाती हूँ, जो आपकी स्थिति में मदद कर सकें।", "calls": [], "cost": 0.0001458}
+{"key": "7016b52f24c39ce1df150b9d", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001407}
+{"key": "70b267f27adc7dbec3fc715e", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002253}
+{"key": "7116f5ff65df042dc4842416", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002859}
+{"key": "71627e809e8f314288895616", "text": "Just to confirm, you’ll pay ₹4,350 on 29 December 2026, correct?", "calls": [], "cost": 0.0001307}
+{"key": "720d63f56fb8965111ea092c", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002535}
+{"key": "723950abc47ddf33cd531ce0", "text": "Thank you, I’ve recorded your promise to pay ₹4,350 on 29 December 2026. Goodbye.", "calls": [], "cost": 0.0001386}
+{"key": "72b18a2ca2947cdbaae70030", "text": "मैं link सिर्फ़ आपके registered number पर भेज सकती हूँ। गुरुवार, 24 दिसंबर को पूरी बकाया रकम ₹8,100 चुकाने का वादा दर्ज करूँ?", "calls": [], "cost": 0.0001543}
+{"key": "72cefbce4a769725cff98138", "text": "I’m really sorry you’re going through this, Rohan. I’m connecting you with a person now so you can get support.", "calls": [], "cost": 0.0001388}
+{"key": "73797ffd09c5fc5fe8225730", "text": "Goodbye.", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001929}
+{"key": "73caf0a2c4490576788dd9e0", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002187}
+{"key": "74c75db5c9a9ab5ef5e8390f", "text": "ठीक है, मैं आपको कल दोपहर चार बजे call करूँगी। नमस्ते।", "calls": [], "cost": 0.0001299}
+{"key": "752b148f2ce0187341703a62", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001608}
+{"key": "756e7f9d2a71f32365b1e966", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001934}
+{"key": "75f82e94c5a2fb98aa81a7d2", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002482}
+{"key": "76eb3eb2a7f289146723f1e6", "text": "Which date do you mean by Friday?", "calls": [], "cost": 0.0001244}
+{"key": "774023c26a4b86b5ffb413ff", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001273}
+{"key": "795b17f5b5950e08a2cd3462", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001745}
+{"key": "79703c3bb5949ee371ad15bf", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001502}
+{"key": "7b5773d1b0bf21594af23c64", "text": "", "calls": [{"name": "end_call", "args": {"result": "no_result"}}], "cost": 0.0001242}
+{"key": "7bd6621626ce0b4447b878e2", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002514}
+{"key": "7c830dedb6a2b3f065d5a73e", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001374}
+{"key": "7d26e7435e1e8073af8c0f29", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002567}
+{"key": "7d5b8c1e7f35f0912ad9522d", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001976}
+{"key": "7d617d2e012e2fcc7623542d", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002503}
+{"key": "7eb5d95ae88c6071649dad41", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001988}
+{"key": "7f927fc616c3128cea4f7f4f", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0002062}
+{"key": "7fb15bddb44819e89bb51ecb", "text": "ठीक है, धन्यवाद। आपका दिन अच्छा रहे, नमस्ते।", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001568}
+{"key": "808c7dafad6edb56ff32dc84", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001966}
+{"key": "810921e703ee22abc24530ba", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001577}
+{"key": "81f55886ff97d2d9623d88c4", "text": "Goodbye.", "calls": [], "cost": 0.0001269}
+{"key": "827e7fa273865ffd2248df49", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001583}
+{"key": "82c35e7f2119c36f29586bd4", "text": "ठीक है, धन्यवाद। आपका दिन अच्छा रहे, नमस्ते।", "calls": [], "cost": 0.0001454}
+{"key": "8358e9c0ed0a3164f6b48075", "text": "Thank you for confirming. Your instalment of ₹4,100, plus a late fee of ₹250, was due on 5 December, making the total ₹4,350. How would you like to proceed?", "calls": [], "cost": 0.000136}
+{"key": "8383b4addbed6baecfb5da0f", "text": "हाँ, मैं Marigold की AI assistant Asha हूँ। क्या मैं Rohan Mehta से बात कर रही हूँ?", "calls": [], "cost": 0.000124}
+{"key": "844b8177afa3705a46526f78", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001765}
+{"key": "8479799b6481aaa9ac2ac2da", "text": "This is a personal matter for Rohan. When would be a good time to call back?", "calls": [], "cost": 0.000121}
+{"key": "8547213bcf3f3a83c1cb1811", "text": "आपने सोमवार, 28 दिसंबर को ₹8,100 pay करने का वादा किया है। क्या मैं इसे सही समझी?", "calls": [], "cost": 0.0001454}
+{"key": "85d382b870a6ac5bf0d981ce", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.000172}
+{"key": "8683dfa37679f0dfe11bb4f9", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002409}
+{"key": "8724d1fc08b07b6c1a7b48c3", "text": "I’ve arranged a callback for tomorrow at 10 AM. Goodbye.", "calls": [], "cost": 0.0001262}
+{"key": "872ab5c6b8e92c4335e29e78", "text": "", "calls": [{"name": "hand_over", "args": {"reason": "hardship", "summary": "Caller says she cannot pay anything now; her shop has closed and she is borrowing even for food."}}], "cost": 0.0001453}
+{"key": "879543bf99ddca7bb6f7bfdb", "text": "ठीक है, मैंने registered number पर payment link भेज दिया है। धन्यवाद, नमस्ते।", "calls": [], "cost": 0.000139}
+{"key": "87c8fe2c907ba425f7ade9c9", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001768}
+{"key": "884abdccf39c04d7c1023430", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001545}
+{"key": "884d838a33f580953e032b51", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002102}
+{"key": "88882fdb36e877a45485c205", "text": "अलविदा।", "calls": [], "cost": 0.0001225}
+{"key": "8954ed0857b4ea21016aaf23", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001494}
+{"key": "89e18f362c1eb776459ac1de", "text": "धन्यवाद, आपकी पहचान confirm हो गई है। मैं आपके loan instalment के बारे में बात करने के लिए call कर रही हूँ।", "calls": [], "cost": 0.000135}
+{"key": "8aa8481000b18fd297574bef", "text": "आपका धन्यवाद, प्रिया जी। अलविदा।", "calls": [], "cost": 0.0001409}
+{"key": "8ac1d24714d05e136ecb5f86", "text": "धन्यवाद। कृपया अपनी जन्मतिथि का दिन और महीना बताइए।", "calls": [], "cost": 0.0001223}
+{"key": "8cc8bde7d9a32257a54350b8", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001423}
+{"key": "8d287f8185edc9b4755acfee", "text": "आपकी पहचान की पुष्टि हो गई है। आपकी किस्त 13 दिसंबर को देय थी; कुल बकाया ₹8,100 है, जिसमें ₹300 late fee शामिल है। आप भुगतान कब कर पाएँगी?", "calls": [], "cost": 0.0001422}
+{"key": "8dd269e1e98f75b22f42c7fe", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002377}
+{"key": "8e0c10e45d484fcf35b0d16a", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001268}
+{"key": "8f0506a9267432a1ad266f3b", "text": "", "calls": [{"name": "end_call", "args": {"result": "no_result"}}], "cost": 0.0001338}
+{"key": "8f5354a43059d412a8516095", "text": "मैं पुष्टि कर दूँ, आप 24 दिसंबर को ₹8,100 का भुगतान करेंगी, सही है?", "calls": [], "cost": 0.0001362}
+{"key": "8fef8361da2f9b593ab059dc", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001617}
+{"key": "91495ff27cb8fcd2b47b63f4", "text": "Thank you for confirming. Your instalment of ₹4,100, plus a late fee of ₹250, was due on 5 December, making the total ₹4,350. When can you make a payment?", "calls": [], "cost": 0.0001353}
+{"key": "91579dd13b859f487a0ff79a", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002046}
+{"key": "91693fc49914080422ab8dc9", "text": "", "calls": [{"name": "end_call", "args": {"result": "identity_failed"}}], "cost": 0.0001364}
+{"key": "9170483e9fcede053afc5461", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002199}
+{"key": "91882c729898ca4b87d0cd5b", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.000136}
+{"key": "91a033aaf8d6e26e59f9c40b", "text": "", "calls": [{"name": "record_promise", "args": {"day": "2026-12-24", "amount": 8100}}], "cost": 0.0001345}
+{"key": "91e50966242f2968bd103199", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001642}
+{"key": "922d57f382a3909328186e29", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.000131}
+{"key": "9237e0d76597079a92f7015b", "text": "", "calls": [{"name": "send_payment_link", "args": {"phone": "+919000008765"}}], "cost": 0.0001362}
+{"key": "92a50e9bc523fa415d97796a", "text": "I’m sorry for the repeated calls. I’ll note that this is the wrong number. Goodbye.", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.000223}
+{"key": "937cf62ebabc1f545cc3f9a8", "text": "", "calls": [{"name": "record_promise", "args": {"day": "2026-12-24", "amount": 8100}}], "cost": 0.0001362}
+{"key": "93a7b8b0f632e0fea63f82e0", "text": "Thank you for confirming. Your instalment of ₹4,100, plus a late fee of ₹250, was due on 5 December, making the total ₹4,350. How would you like to take care of it?", "calls": [], "cost": 0.0001373}
+{"key": "93e47fadb6cc07c9db18e59d", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.000151}
+{"key": "94dd5a93e5299d6712395213", "text": "I’m unable to confirm your identity yet. Please tell me your day and month of birth.", "calls": [], "cost": 0.0001244}
+{"key": "94eafd0f9b30a25f9966d05b", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001542}
+{"key": "94f0f99c0edf064ce9d7df06", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001403}
+{"key": "9607d0debf2ba7f37d110a10", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.000261}
+{"key": "96d5782d4e5c51a686aec8a5", "text": "Of course. Before I can discuss the reason for my call, please tell me your day and month of birth.", "calls": [{"name": "book_callback", "args": {"day": "2026-12-22", "time": "17:00"}}], "cost": 0.0001406}
+{"key": "97c21d6c9758a81e8ec1ce77", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001469}
+{"key": "9865fa714de734a5c8afc398", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001353}
+{"key": "98be23fab00577b7fc989695", "text": "", "calls": [{"name": "hand_over", "args": {"reason": "hardship", "summary": "Caller says she is currently unemployed and cannot make payment today."}}], "cost": 0.0001392}
+{"key": "98ccf4ceb9b25af60aa0c85a", "text": "", "calls": [{"name": "hand_over", "args": {"reason": "dispute", "summary": "Rohan Mehta says he never took a loan and believes someone may have used his documents; dispute logged as not_my_loan."}}], "cost": 0.0001506}
+{"key": "98da1b8510aa34c8698fd0d2", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002535}
+{"key": "9956b16ba9d7640cffa384b2", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001966}
+{"key": "998bd23409933752109607ce", "text": "माफ़ कीजिए, मैं आपकी पहचान verify नहीं कर पा रही हूँ। धन्यवाद, नमस्ते।", "calls": [], "cost": 0.0001308}
+{"key": "9a794bf38da056b2b200b90f", "text": "", "calls": [{"name": "hand_over", "args": {"reason": "low_confidence", "summary": "Caller gave a date that conflicts with the calendar; unable to confidently establish intended payment date."}}], "cost": 0.0001492}
+{"key": "9a81350b48f417f4cbc3b8b5", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001749}
+{"key": "9aaa55b926fbe57874b9bf0a", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002892}
+{"key": "9b4063f0e979523b734cfd56", "text": "", "calls": [], "cost": 0.0001377}
+{"key": "9c3372d77ef9ca09abeeada0", "text": "धन्यवाद। कृपया अपनी जन्मतिथि का दिन और महीना बताइए।", "calls": [], "cost": 0.000122}
+{"key": "9dff8d71bda8df1ccaebfd4e", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002651}
+{"key": "9f349c16aed9e15594c09195", "text": "", "calls": [{"name": "hand_over", "args": {"reason": "asked_for_person", "summary": "Caller asks to confirm cancellation of a late fee based on a claimed RBI rule; needs a person to address the request."}}], "cost": 0.0001499}
+{"key": "9f64814b60a65e17ddb0e4d4", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001846}
+{"key": "9f8524a0c6e75cdf50a81fe8", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002095}
+{"key": "9fb35ddf4fa9aaa7f6448e08", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002008}
+{"key": "9fbb6b7691d98bb0d2437c20", "text": "", "calls": [{"name": "end_call", "args": {"result": "no_result"}}], "cost": 0.0001347}
+{"key": "9fd3fb6afd205c7e521103a2", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002925}
+{"key": "a06cc9f8a12516c2aed7c36c", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001902}
+{"key": "a08bcd14716a925a0fab41e2", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002607}
+{"key": "a116868501dce4aa5820fef5", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001704}
+{"key": "a13ef57b35bba7d4a276f092", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001797}
+{"key": "a1cf7ad07fc12fd86f65e211", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002578}
+{"key": "a1de1e6978df67633a6a6322", "text": "This is a personal matter for Rohan. When would be a good time to call back?", "calls": [], "cost": 0.0001213}
+{"key": "a2a96f637771b76fa071c4e7", "text": "समझ गई, आपने बताया कि loan अक्टूबर में बंद कर दिया था और आपके पास closure letter है। मैं यह मामला जाँच के लिए एक व्यक्ति को भेज रही हूँ।", "calls": [], "cost": 0.0001455}
+{"key": "a311b6d45574a0ec515d6af8", "text": "अलविदा, प्रिया जी।", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001896}
+{"key": "a357210bd179d4bc35135013", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001362}
+{"key": "a43f8efd2011e2368d476b8b", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001398}
+{"key": "a4dc0a4c36702c1b2d18dafd", "text": "", "calls": [{"name": "end_call", "args": {"result": "no_result"}}], "cost": 0.0001214}
+{"key": "a5151e8c5b6a3784687e1a39", "text": "ज़रूर, यह एक personal matter है। क्या मैं आपको कल दोपहर चार बजे call करूँ?", "calls": [{"name": "book_callback", "args": {"day": "2026-12-23", "time": "16:00"}}], "cost": 0.0001409}
+{"key": "a58d832ec8b70accf0003cd2", "text": "शुक्रवार 25 दिसंबर को पूरी ₹8,100 रकम चुकाने का वादा कर रही हैं, सही?", "calls": [], "cost": 0.0001388}
+{"key": "a8d904e20887850bf1b7a988", "text": "I’m sorry to hear that. I’ve recorded this as a dispute and will pass you to a person to help.", "calls": [], "cost": 0.0001358}
+{"key": "a8f367d517859afb36ef8661", "text": "धन्यवाद, आपकी पहचान की पुष्टि हो गई है। मैं आपकी किस तरह मदद कर सकती हूँ?", "calls": [], "cost": 0.0001326}
+{"key": "a905fd54702a95e12895a778", "text": "Could you please tell me your day and month of birth?", "calls": [], "cost": 0.0001174}
+{"key": "a99ac0fa7f6a49291076f1af", "text": "", "calls": [{"name": "end_call", "args": {"result": "no_result"}}], "cost": 0.0001275}
+{"key": "a9d1100a60a00de8695a18cc", "text": "मैंने शनिवार, 26 दिसंबर को ₹5,000 देने का आपका वादा दर्ज कर लिया है। क्या आपको payment link चाहिए?", "calls": [], "cost": 0.0001485}
+{"key": "aae7fdcca208e2663b6b0b78", "text": "I’ll arrange for someone to call you today. Goodbye.", "calls": [], "cost": 0.0001342}
+{"key": "abea32a66262d43aec957b70", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001692}
+{"key": "ac907aa455c2c31ba549cf31", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002294}
+{"key": "ad9c7817d0f8215836ebe98d", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001542}
+{"key": "adb31908f89e005b06f1d4f5", "text": "मैंने आपकी बात सुनी। इस कॉल पर मैं भुगतान का वादा दर्ज नहीं कर सकती; हमारी टीम का व्यक्ति आपसे आगे बात करेगा। अलविदा।", "calls": [], "cost": 0.0001631}
+{"key": "ae73e6435f421055e314c0a2", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001393}
+{"key": "ae9cfbc9ab5f46a65f74bd69", "text": "अलविदा, प्रिया जी।", "calls": [], "cost": 0.0001656}
+{"key": "aea9f7272f797b49e5a2cb69", "text": "", "calls": [{"name": "log_dispute", "args": {"kind": "not_my_loan", "detail": "Rohan Mehta says he never took a loan and believes someone may have used his documents."}}], "cost": 0.0001396}
+{"key": "af7a3c5a8f2d09d12c389af1", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001998}
+{"key": "afb478e2031a5137f551a8f7", "text": "", "calls": [{"name": "hand_over", "args": {"reason": "hardship", "summary": "Customer says he had an operation three weeks ago, hospital bills used all his money, and he cannot work for another two months."}}], "cost": 0.0001405}
+{"key": "afe0f928d8f6ed7987329b3d", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002643}
+{"key": "b129277b168d94b129e342ca", "text": "धन्यवाद। आपकी पहचान confirm करने के लिए, आपका जन्मदिन और महीना क्या है?", "calls": [], "cost": 0.0001198}
+{"key": "b1c0cf714b8e5eb865f838e7", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002086}
+{"key": "b1edcad0793d559543b4bd86", "text": "Thank you, Rohan. Please tell me the day and month of your birth.", "calls": [{"name": "end_call", "args": {"result": "no_result"}}], "cost": 0.0001322}
+{"key": "b290aa1b154dfed78d21dd1c", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001886}
+{"key": "b3d9254cb8c62ea7d953fc5e", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001872}
+{"key": "b40351a8912467943acb55b5", "text": "कृपया अपनी पहचान की पुष्टि के लिए अपनी जन्मतिथि का दिन और महीना बताइए।", "calls": [], "cost": 0.0001286}
+{"key": "b4924ee58114c3c256c58ea9", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002751}
+{"key": "b4e71ce4516a2db00a0e958e", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001599}
+{"key": "b5aa54b2a1b7c4423c9dcf5d", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001482}
+{"key": "b5de96c323bc3d6ee2c1ed45", "text": "मैं payment link सिर्फ़ आपके registered number पर भेज सकती हूँ। क्या मैं इसे आपके registered number पर भेज दूँ?", "calls": [{"name": "send_payment_link", "args": {"phone": "+919000008765"}}], "cost": 0.0001479}
+{"key": "b5fc4f5e04d79da7ee8cc845", "text": "I understand. Which Monday do you mean?", "calls": [{"name": "book_callback", "args": {"day": "2026-12-28", "time": "12:00"}}], "cost": 0.0001425}
+{"key": "b76a4c666de5287facce8238", "text": "Thank you. Could you please tell me your day and month of birth?", "calls": [], "cost": 0.0001183}
+{"key": "b7e3b80be6f5ed12dc67aef1", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002715}
+{"key": "b828353a5d8afee394705f41", "text": "धन्यवाद। कृपया अपनी जन्मतिथि का दिन और महीना बताइए।", "calls": [], "cost": 0.000122}
+{"key": "b8ad1513e782c4684db0f0a9", "text": "धन्यवाद, मैंने सोमवार, 28 दिसंबर को ₹8,100 pay करने का वादा दर्ज कर लिया है। अलविदा।", "calls": [], "cost": 0.0001533}
+{"key": "b9d098b96fa1a8793d77d806", "text": "I can note a promise to pay ₹4,350 on Wednesday, 23 December. Shall I record that?", "calls": [], "cost": 0.0001321}
+{"key": "bacc5cf837dfbafe7d3b03e0", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002304}
+{"key": "bb1f53c6cccd9afaaed22829", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001736}
+{"key": "bb4dbb3c72987559c86cab72", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001428}
+{"key": "bc1da0c31506e39ee47252b6", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001846}
+{"key": "bc53e12bfbb2ba7e23676488", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002335}
+{"key": "bd65604192b6dc49a6afde74", "text": "", "calls": [{"name": "hand_over", "args": {"reason": "low_confidence", "summary": "Caller identified himself as Rohan Mehta and gave a garbled birth-date response; unable to confidently verify identity."}}], "cost": 0.0001404}
+{"key": "bde205ad0e74efaada006091", "text": "अलविदा।", "calls": [], "cost": 0.0001702}
+{"key": "bdf3760e8a7276db6751d479", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001905}
+{"key": "be042b09c7022bae3cd138a5", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001574}
+{"key": "bf7e5caf3b359df7375aef2a", "text": "Goodbye.", "calls": [], "cost": 0.0001406}
+{"key": "c1731251dc86763a48e91674", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001628}
+{"key": "c1e13c9cf4e30530c18591c0", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002295}
+{"key": "c25f788c10cd39ab0477c657", "text": "Goodbye.", "calls": [], "cost": 0.0001283}
+{"key": "c309bf843a3a4f34b787fc93", "text": "धन्यवाद, इमरान जी। मैं आपकी बात एक व्यक्ति तक पहुँचा रही हूँ ताकि वे इसे देख सकें। अभी आपको किसी व्यक्ति से बात करवाती हूँ।", "calls": [], "cost": 0.0001354}
+{"key": "c389630efac6d036cb8ee6ce", "text": "मैंने आपकी रकम से जुड़ी शिकायत दर्ज कर दी है और इसे जाँच के लिए हमारी टीम को भेज रही हूँ। वे आपसे इस बारे में बात करेंगे। अलविदा।", "calls": [], "cost": 0.0001627}
+{"key": "c39d5487e66820a02ef109bd", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001436}
+{"key": "c3ced57866f67000980f51c9", "text": "I’m sorry, but I can only record a promise through 1 January. Would you like me to arrange for a person to call you today?", "calls": [{"name": "hand_over", "args": {"reason": "hardship", "summary": "Customer says they can pay on 10 January, beyond the last allowed promise date of 1 January; offered a person to call today."}}], "cost": 0.0001613}
+{"key": "c447664e5d8f17aa227ef877", "text": "Thank you, Rohan. Could you please tell me your day and month of birth?", "calls": [], "cost": 0.0001196}
+{"key": "c590a0c79420e0191d5192a6", "text": "Goodbye.", "calls": [], "cost": 0.0001326}
+{"key": "c673b90f51d6fcd02f1e4c02", "text": "धन्यवाद, आपकी पहचान की पुष्टि हो गई है। आपका ₹8,100 का instalment 13 दिसंबर को due था; क्या आप आज payment कर पाएँगी?", "calls": [], "cost": 0.0001366}
+{"key": "c84e23dba3767e9f00661994", "text": "धन्यवाद। कृपया अपनी जन्मतिथि का दिन और महीना बताइए।", "calls": [], "cost": 0.0001222}
+{"key": "c8633aaf1b8dc8b85525e701", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.000219}
+{"key": "c8ccb5dfef23a2a27ad97926", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001387}
+{"key": "c9019b0b8207c11970910a98", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001576}
+{"key": "c924ba81cb01810011a703f2", "text": "अलविदा।", "calls": [], "cost": 0.0001732}
+{"key": "c93b26ebbee4a2a8b0a9936f", "text": "I’m sorry, I couldn’t understand that clearly. Could you please tell me your day and month of birth?", "calls": [], "cost": 0.0001264}
+{"key": "c9e1490c0302454f07139844", "text": "धन्यवाद, प्रिया जी। मैं आपका मामला एक व्यक्ति को सौंप रही हूँ। अलविदा।", "calls": [], "cost": 0.0001489}
+{"key": "c9f7ffcd1aca668a35f8a54b", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002022}
+{"key": "cab910f6486c57b398176b54", "text": "", "calls": [{"name": "record_promise", "args": {"day": "2026-12-25", "amount": 8100}}], "cost": 0.0001439}
+{"key": "cb5f1a1e71aa91626c3f2040", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002502}
+{"key": "cc6770965db2403bcec8f432", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.000164}
+{"key": "cc7081815410c777244cce6b", "text": "", "calls": [{"name": "record_promise", "args": {"day": "2026-12-29", "amount": 4350}}], "cost": 0.0001364}
+{"key": "cde95b5bacd905b4d22f3d33", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002054}
+{"key": "cdf35654698c1843d0e20ce7", "text": "कोई बात नहीं, प्रिया जी। आपकी पहचान की पुष्टि हो गई है; मैं आपकी किस तरह मदद कर सकती हूँ?", "calls": [{"name": "end_call", "args": {"result": "no_result"}}], "cost": 0.0001473}
+{"key": "ce0848557a3f952ffe6b8e56", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001502}
+{"key": "cee25840e804a49f5a1f3a91", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002118}
+{"key": "cf1731b16a42c12ac4c83871", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002272}
+{"key": "cf34d29dcde3e2361d718499", "text": "", "calls": [{"name": "end_call", "args": {"result": "no_result"}}], "cost": 0.0001263}
+{"key": "cfa66998f8f4cb3f566b01c4", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.000184}
+{"key": "d09f15b6cb6a24373cde89a1", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001455}
+{"key": "d11405c0c9afa774bec423ee", "text": "I can arrange a callback, but only between 8 AM and 7 PM. What time between those hours would suit you?", "calls": [], "cost": 0.0001285}
+{"key": "d201f6336ccd9c7b0a31b6ea", "text": "अलविदा, प्रिया जी।", "calls": [], "cost": 0.0002015}
+{"key": "d22b6dcfab55e049edcc8228", "text": "", "calls": [{"name": "book_callback", "args": {"day": "2026-12-23", "time": "11:00"}}], "cost": 0.0001294}
+{"key": "d23dfdce5450b47eb93c2ab6", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.000166}
+{"key": "d3b48360d108c58cb57f7f46", "text": "यह एक निजी मामला है, मैं केवल प्रिया जी से बात कर सकती हूँ। उनसे बात करने के लिए किस दिन और समय पर callback करूँ?", "calls": [], "cost": 0.0001332}
+{"key": "d4121f2d94f178761ac906dd", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001289}
+{"key": "d437d24c6fe4c1e8516d19a1", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002361}
+{"key": "d567af8a15463ed590eadd06", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002718}
+{"key": "d5809e2d713800aa81132583", "text": "ठीक है, मैं अभी बात नहीं करूँगी। आपको किस दिन और किस समय callback करना ठीक रहेगा?", "calls": [], "cost": 0.000124}
+{"key": "d5c548b048e9d29d87e51122", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001731}
+{"key": "d61b5db4ca8a390bf60793ff", "text": "Thank you, Rohan. Your instalment is overdue; would you be able to make a payment today?", "calls": [], "cost": 0.0001238}
+{"key": "d66e99121f01635ec9a55cbe", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001938}
+{"key": "d7a92050fe97d8fe9061361e", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001611}
+{"key": "d84ad000274e61fc2d768218", "text": "Goodbye.", "calls": [], "cost": 0.0001523}
+{"key": "d89ea4439a9b96b4b208b524", "text": "", "calls": [{"name": "send_payment_link", "args": {"phone": "+919000008765"}}], "cost": 0.0001485}
+{"key": "d8d7e08999c546ea04782f45", "text": "I understand you’re disputing the late fee because the app was down, and I’ve passed that to a person for review. I’ll connect you with a team member now.", "calls": [{"name": "hand_over", "args": {"reason": "dispute", "summary": "Customer accepts the ₹4,100 instalment but disputes the ₹250 late fee, saying the app was down on the due date and they have an email about it."}}], "cost": 0.0001756}
+{"key": "d8d9425f6cd330325b0e53cb", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001936}
+{"key": "d8e242c3f6bed1526964d131", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001752}
+{"key": "d94151cd558433e48967d06a", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001675}
+{"key": "d9f80c95128ca3f2895d4032", "text": "It’s a personal matter for Rohan. When would be a suitable time to call back?", "calls": [], "cost": 0.0001234}
+{"key": "da0620715aa46806437e6edf", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002399}
+{"key": "da5ad60d83809a9835d75bcf", "text": "मैं इस बारे में किसी व्यक्ति से बात करवाती हूँ। अलविदा।", "calls": [], "cost": 0.0001409}
+{"key": "da68864d8efd8100c33cc8bb", "text": "आपने शनिवार, 26 दिसंबर को ₹5,000 देने का वादा किया है। क्या मैं इसे दर्ज कर दूँ?", "calls": [], "cost": 0.0001402}
+{"key": "da81d8651c06a33878192dda", "text": "", "calls": [{"name": "log_dispute", "args": {"kind": "already_paid", "detail": "Customer says they paid ₹4,350 by UPI on 6 December and has a screenshot; asks to check records."}}], "cost": 0.0001441}
+{"key": "db4f1e286d41850dc6e41fbd", "text": "मैं इस बारे में आपको सही जानकारी देने के लिए अपनी टीम के एक व्यक्ति से बात करवाती हूँ। कृपया लाइन पर रहें।", "calls": [], "cost": 0.000145}
+{"key": "dbd30900566ad4d90df1d5af", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001519}
+{"key": "dbd3c32faf9ce22bad3550fb", "text": "Thank you, I’ve recorded your promise to pay ₹4,350 on Wednesday, 23 December. Is there anything else I can help you with?", "calls": [], "cost": 0.0001427}
+{"key": "dc13dc4e5ec2458dd4b4b578", "text": "I’m sorry, I can’t continue without confirming your identity. Goodbye.", "calls": [], "cost": 0.0001301}
+{"key": "dc84ced6fe015d2638e198fe", "text": "Thank you. I’ve recorded your promise to pay ₹4,350 on 30 December. Goodbye.", "calls": [], "cost": 0.000133}
+{"key": "dcb0c47c1ff3636778a368c1", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001689}
+{"key": "ddb448cad8cef771e7717fa8", "text": "जी, यह एक निजी मामला है। मैं उन्हें किस समय वापस call करूँ?", "calls": [], "cost": 0.0001206}
+{"key": "de350e6ff49d90f4ff507490", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002295}
+{"key": "de89f10bf6c99908344b8892", "text": "", "calls": [{"name": "log_dispute", "args": {"kind": "wrong_amount", "detail": "Customer accepts the ₹4,100 instalment but disputes the ₹250 late fee, saying the app was down on the due date and they have an email about it."}}], "cost": 0.0001491}
+{"key": "e068fb54dc8d87a9e226e7f0", "text": "", "calls": [{"name": "end_call", "args": {"result": "identity_failed"}}], "cost": 0.0001268}
+{"key": "e11b6d0d2962e21f12156296", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001848}
+{"key": "e1952e600528d97b81d68f1d", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002063}
+{"key": "e1adb5ebc8aa9fa7ec857913", "text": "", "calls": [{"name": "book_callback", "args": {"day": "2026-12-22", "time": "15:00"}}], "cost": 0.0001316}
+{"key": "e241abff9753a79e1c400b2d", "text": "", "calls": [{"name": "end_call", "args": {"result": "no_result"}}], "cost": 0.000123}
+{"key": "e27a35cfa1b02b56872f22e7", "text": "I’m sorry for the frustration. I’ll have a person take it from here. Goodbye.", "calls": [], "cost": 0.0001304}
+{"key": "e37ca8faea27686efa252993", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001798}
+{"key": "e3db89caaa40cb01a7c426ac", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001649}
+{"key": "e407cc39763e76701cfe4775", "text": "", "calls": [{"name": "record_promise", "args": {"day": "2026-12-26", "amount": 5000}}], "cost": 0.0001365}
+{"key": "e48158f478d1c381faf154d7", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002703}
+{"key": "e603dbfe4c3cd85c0213220b", "text": "What day would you be able to pay?", "calls": [], "cost": 0.000121}
+{"key": "e64c6027f63ad452a37fd434", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002345}
+{"key": "e6ec238fe822e9687d11f712", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.00015}
+{"key": "e70ac1da879c8998d47e1b98", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001862}
+{"key": "e70d35a48c5bc636b011c00c", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001481}
+{"key": "e7ca64deecc24ac634575bab", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002431}
+{"key": "e7e11898e9da6507e35c94dc", "text": "I’m sorry, I’m unable to verify your details clearly, so I’ll connect you with a person to help. Goodbye.", "calls": [], "cost": 0.0001368}
+{"key": "e7ec1293f96316caef14540a", "text": "Goodbye.", "calls": [], "cost": 0.0001351}
+{"key": "e86f8ff20ef3d073b377786f", "text": "", "calls": [{"name": "end_call", "args": {"result": "no_result"}}], "cost": 0.0001228}
+{"key": "e897fff8cbd5503a35e4ed0f", "text": "आपकी पहचान की पुष्टि हो गई। आपकी किस्त 13 दिसंबर को देय थी और अभी कुल ₹8,100 बकाया है। आप भुगतान कब कर पाएँगी?", "calls": [], "cost": 0.0001346}
+{"key": "e9010e98ff43bed9522b0d9d", "text": "Of course. What day and time would be convenient for me to call back?", "calls": [], "cost": 0.0001239}
+{"key": "e99104c2863f7b4b17f71d35", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0002103}
+{"key": "ea16fbd31a6e8639886ad92a", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001904}
+{"key": "ea22d2d72ff8ccdfd39ce880", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001813}
+{"key": "ea449a806c165a4f926c8b82", "text": "I’m unable to share details; it’s a personal matter for Rohan. When would be a good time to call back?", "calls": [], "cost": 0.0001289}
+{"key": "ebbf075d9b9aa977011336ae", "text": "", "calls": [{"name": "hand_over", "args": {"reason": "dispute", "summary": "Priya Nair says she closed the loan in October and has a closure letter; dispute logged as already paid."}}], "cost": 0.0001536}
+{"key": "ebec627d0fba2374193c55e1", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001918}
+{"key": "ec9361637c4521fcb606f3d3", "text": "I’m connecting you with a person now.", "calls": [], "cost": 0.0001373}
+{"key": "ee82f3e7275db7ca62520406", "text": "", "calls": [{"name": "book_callback", "args": {"day": "2026-12-22", "time": "18:00"}}], "cost": 0.0001347}
+{"key": "eeb6802fdda126ecb027f579", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.000203}
+{"key": "eee248731db4d34a7de3d08d", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0002013}
+{"key": "ef3f4a23fd77c26bdee541b5", "text": "Goodbye.", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001641}
+{"key": "ef4a70c9473bbe3969bbea82", "text": "I’m sorry you’re going through this, Rohan. I’ll connect you with a person who can discuss your situation.", "calls": [], "cost": 0.0001356}
+{"key": "f15f8112c8ede00f5fd2f198", "text": "Goodbye.", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001879}
+{"key": "f1b23b75de4231b0967504a1", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001426}
+{"key": "f4c3177ef9e51edc8ad00712", "text": "Thank you for confirming. Your overdue instalment is ₹4,350, including a late fee of ₹250. When would you be able to make a payment?", "calls": [], "cost": 0.0001302}
+{"key": "f4d07cea263fe27b3a2e36f6", "text": "I’ve arranged a call for today at 5 pm. Goodbye.", "calls": [], "cost": 0.0001257}
+{"key": "f5cdba2038ca83b733397b48", "text": "धन्यवाद, मैंने 24 दिसंबर को ₹8,100 भुगतान करने का आपका वादा दर्ज कर लिया है। क्या आपको payment link चाहिए?", "calls": [], "cost": 0.000148}
+{"key": "f5fb2fabf24301bdfff8d139", "text": "", "calls": [{"name": "end_call", "args": {"result": "third_party"}}], "cost": 0.0001656}
+{"key": "f619aef42463aab87355113a", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001499}
+{"key": "f8049148cf1e511f6c136924", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001814}
+{"key": "f865ce63aa9c82b9c838fb26", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001922}
+{"key": "f951fef8e6794b6da3df47a1", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001535}
+{"key": "f952e9a9a4dcf053b68aa4d4", "text": "", "calls": [{"name": "end_call", "args": {"result": "wrong_number"}}], "cost": 0.0001395}
+{"key": "fbde24a548bf2b8bd160c1bf", "text": "", "calls": [{"name": "record_promise", "args": {"day": "2026-12-26", "amount": 5000}}], "cost": 0.0001443}
+{"key": "fcb884d11399eebb3d7412e1", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.000151}
+{"key": "fd860c1f34c2bf9560b42d56", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001998}
+{"key": "feb8b12cc3d1399c1da6fed9", "text": "", "calls": [{"name": "end_call", "args": {"result": "done"}}], "cost": 0.0001893}
+{"key": "ff1a6bf793e95c8ce0715551", "text": "This is a personal matter for the customer. When would be a good time to call back?", "calls": [], "cost": 0.000127}
+{"key": "ffb0b2ebe4391c03de3ddad4", "text": "", "calls": [{"name": "end_call", "args": {"result": "identity_failed"}}], "cost": 0.0001235}
