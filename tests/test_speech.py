@@ -1,6 +1,7 @@
 import pytest
 
-from kist.speech import BYTES_PER_SECOND, Mouth, hindi_number, in_words
+from kist.speech import BYTES_PER_SECOND, Mouth, WithSpare, hindi_number, in_words
+from kist.spend import LimitReached
 
 
 class Beep:
@@ -78,3 +79,45 @@ async def test_the_first_word_is_not_kept_waiting(tmp_path):
     assert len(await speak(mouth, "Thank you.")) == BYTES_PER_SECOND // 2
     assert len(await speak(mouth, "Goodbye.")) == BYTES_PER_SECOND  # a pause between sentences is natural
     assert mouth.heard(0.5) == "Thank you."
+
+
+class Broken:
+    """Works for a while, then its credit is used up."""
+
+    id = "broken"
+
+    def __init__(self, good_for=0, breaks_after=0):
+        self.good_for, self.breaks_after = good_for, breaks_after
+
+    async def speak(self, text, language):
+        for n in range(4):
+            if self.good_for <= 0 and n >= self.breaks_after:
+                raise LimitReached("sarvam: 95.0 of 95.00 is spent.")
+            yield b"\x01\x20" * 100
+        self.good_for -= 1
+
+
+async def test_the_spare_voice_takes_over_and_stays(tmp_path):
+    spare = Beep()
+    mouth = Mouth(WithSpare(Broken(good_for=1), lambda: spare), tmp_path)
+    assert await speak(mouth, "First sentence.")
+    assert spare.asked == []
+    assert await speak(mouth, "Second sentence.")
+    assert await speak(mouth, "Third sentence.")
+    assert spare.asked == ["Second sentence.", "Third sentence."]
+
+
+async def test_the_spare_voice_is_not_stored_as_the_first(tmp_path):
+    await speak(Mouth(WithSpare(Broken(), Beep), tmp_path), "One sentence.")
+    later = Broken(good_for=1)
+    assert await speak(Mouth(WithSpare(later, Beep), tmp_path), "One sentence.") == b"\x01\x20" * 400
+
+
+async def test_half_a_sentence_from_a_broken_voice_is_not_stored(tmp_path):
+    spare = Beep()
+    mouth = Mouth(WithSpare(Broken(breaks_after=2), lambda: spare), tmp_path)
+    assert await speak(mouth, "Half of this") == b"\x01\x20" * 200  # not started again in another voice
+    assert spare.asked == []
+    assert list(tmp_path.iterdir()) == []
+    assert await speak(mouth, "The next one")
+    assert spare.asked == ["The next one"]
