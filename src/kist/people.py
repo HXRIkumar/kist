@@ -17,3 +17,20 @@ async def seed(store: Store, today: date) -> None:
     for account, days_late, amount, fee in PEOPLE.values():
         if not await store.rows("SELECT 1 FROM lender.accounts WHERE id = %s", account.id):
             await store.add_account(account, Dues(today - timedelta(days=days_late), amount, fee))
+
+
+async def _main() -> None:
+    from datetime import datetime
+
+    from kist.rules import IST
+
+    store = await Store.open(size=1)
+    await store.migrate()
+    await seed(store, datetime.now(IST).date())
+    await store.close()
+
+
+if __name__ == "__main__":
+    import asyncio
+
+    asyncio.run(_main())
