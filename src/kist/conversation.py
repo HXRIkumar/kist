@@ -15,7 +15,7 @@ from kist import prompts
 from kist.call import Call, Line
 from kist.lines import Language, say
 from kist.model import Model, ModelFailed, Request, ToolCall, Usage
-from kist.rules import check_speech, normalise, words
+from kist.rules import asks_something, check_speech, normalise, words
 
 _DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 _ROMAN_HINDI = words(
@@ -82,7 +82,7 @@ def split_sentences(buffer: str) -> tuple[list[str], str]:
 
 
 def _letters(text: str) -> str:
-    return re.sub(r"[^\w\u0900-\u097F]+", " ", normalise(text).lower()).strip()
+    return re.sub(r"[^\w\u0900-\u0963\u0966-\u097F]+", " ", normalise(text).lower()).strip()
 
 
 class _Early:
@@ -158,8 +158,7 @@ class Conversation:
             early = None
         turn.early = early is not None
         parts = early.parts() if early else self.model.stream(self._request(heard))
-        call.caller_words = f"{call.caller_words}\n{heard}"[-4000:]
-        call.last_words = heard
+        call.hear(heard)
         call.language = language_of(heard, call.language)
         self._remember("user", heard or "(nothing could be understood)")
         await call.log("caller", text=heard)
@@ -186,34 +185,37 @@ class Conversation:
                 line = await call.stop_for(reason)
             yield self._fixed(line)
             return
-        buffer, wanted = "", None
+        buffer, wanted, trusted = "", None, True
         try:
             async for part in parts:
                 if isinstance(part, Usage):
                     turn.usage = part
                 elif isinstance(part, ToolCall):
                     wanted = wanted or part
-                elif wanted is None:
+                elif wanted is None and trusted:
                     buffer += part
                     sentences, buffer = split_sentences(buffer)
                     for sentence in sentences:
                         spoken = self._checked(sentence, turn)
                         yield spoken
-                        if spoken.key:  # stopped by a rule: the rest of this reply is not trusted either
-                            return
+                        if spoken.key:  # stopped by a rule, so no more of the model's words. Tools check themselves
+                            buffer, trusted = "", False
+                            break
         except ModelFailed as e:
             await call.log("model_failed", error=str(e))
             if not turn.said:
                 yield self._fixed(Line(say("say_again", call.language), "say_again"))
             return
         if buffer.strip():
-            spoken = self._checked(buffer.strip(), turn)
-            yield spoken
-            if spoken.key:
-                return
+            yield self._checked(buffer.strip(), turn)
         if wanted:
             turn.tool = wanted.name
-            yield self._fixed(await call.use(wanted.name, wanted.args))
+            args = dict(wanted.args)
+            first = str(args.pop("answer_first", "")).strip()
+            if first and trusted and not turn.said and asks_something(heard):
+                sentences, rest = split_sentences(first)
+                yield self._checked((sentences or [rest])[0], turn)
+            yield self._fixed(await call.use(wanted.name, args))
         elif not turn.said:
             yield self._fixed(Line(say("say_again", call.language), "say_again"))
 
@@ -228,12 +230,16 @@ class Conversation:
         if verdict.ok:
             return Spoken(sentence)
         turn.blocked.append(f"{verdict.rule}: {verdict.detail}")
-        key = "safe_ai" if verdict.rule == "claims_to_be_human" else "safe_customer" if self.call.confirmed else "safe_stranger"
+        key = "safe_customer" if self.call.confirmed else "safe_stranger"
+        if verdict.rule == "claims_to_be_human":
+            key = "safe_ai"
+        elif verdict.rule == "threat" and self.call.confirmed:
+            key = "reassure"  # nearly always the model answering "will you send the police?"
         return Spoken(say(key, self.call.language, name=self.call.name), key)
 
     def _fixed(self, line: Line) -> Spoken:
         """Fixed lines are checked too. One that fails is a bug, and is still not spoken."""
-        if not check_speech(line.text, self.call.facts()).ok:
+        if line.key != "reassure" and not check_speech(line.text, self.call.facts()).ok:
             key = "safe_customer" if self.call.confirmed else "safe_stranger"
             return Spoken(say(key, self.call.language, name=self.call.name), key, line.ends)
         return Spoken(line.text, line.key, line.ends)

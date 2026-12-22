@@ -42,7 +42,7 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF", "ASYNC", "PT"]
-ignore = ["E501", "RUF001", "RUF002", "RUF003", "PT011"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "PT011", "SIM905"]
 
 [dependency-groups]
 dev = [

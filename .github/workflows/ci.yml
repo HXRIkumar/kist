@@ -21,6 +21,28 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run pytest
         env: {KIST_TEST_DATABASE_URL: "postgresql://kist@127.0.0.1:5544/kist"}
+  calls:
+    # Replays the recorded model answers through today's rules: no key, no cost, the same result every time. A
+    # changed prompt has no recorded answer and fails here until the calls have been held again.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: {POSTGRES_USER: kist, POSTGRES_DB: kist, POSTGRES_HOST_AUTH_METHOD: trust}
+        ports: ["5544:5432"]
+        options: --health-cmd "pg_isready -U kist" --health-interval 2s --health-retries 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --frozen
+      - name: 150 recorded calls must still go well, and leak nothing
+        run: |
+          set -o pipefail
+          uv run python -m kist.evals.simulate --split all --trials 3 --replay --at-least 0.95 | tee calls.log
+      - if: always()
+        run: |
+          { echo '### Recorded calls'; echo '```'; grep -v '^pass ' calls.log || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
   shell:
     runs-on: ubuntu-latest
     steps:
