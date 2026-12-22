@@ -64,8 +64,8 @@ A prompt can ask a model to keep a secret. It can't make it. So each rule that m
    date is used only if the caller said one.
 4. **A promise needs a read-back that was heard.** If the caller talks over it, the agent works out from the
    played audio which words they heard, and reads it again if the amount or the day was not among them.
-5. **Facts have fixed wording.** The model decides *what* to do; the amount, the date and the promise are never
-   its words. [lines.py](src/kist/lines.py)
+5. **Facts have fixed wording.** The model decides *what* to do. The lines that state the dues, read a promise back
+   and confirm it are written in advance, in both languages. [lines.py](src/kist/lines.py)
 
 [docs/RULES.md](docs/RULES.md) lists each rule with the paragraph of RBI's directions it comes from.
 
@@ -116,7 +116,8 @@ scripts/keys.sh          # OpenAI, and Sarvam for the Hinglish voice (its free c
 scripts/run.sh start     # then open http://localhost:8000
 ```
 
-Without a Sarvam key it uses a free voice that runs on your machine: `scripts/local_voice.sh` downloads it.
+Without a Sarvam key it listens with Deepgram, which needs its own key, and speaks with a free voice on your
+machine: `scripts/local_voice.sh` downloads it. That voice is slower and pronounces English words in Hindi poorly.
 Spending stops at limits you set: `KIST_OPENAI_LIMIT_USD` and `KIST_SARVAM_LIMIT_INR`.
 
 **Check it.** No key needed:
@@ -139,7 +140,7 @@ Grading is done by code, on what ended up in the database. [data/scenarios](data
 **Reading calls found what scores did not:**
 
 - The privacy check missed "यह उनका लोन।" ("this is their loan."), because the Hindi full stop was treated as a
-  letter. No scenario had failed.
+  letter. No privacy scenario had failed.
 - With every development call passing, one customer had asked three times whether the police would come and got no
   answer. Unanswered questions are now measured.
 - In a spoken call, someone kept talking after the goodbye. The agent said "I'll note that", and nothing was noted.
