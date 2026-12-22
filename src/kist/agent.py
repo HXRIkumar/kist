@@ -121,6 +121,7 @@ def ears(language: str) -> Any:
             language="hi-IN" if language == "hi" else "en-IN",
             mode="codemix",
             stream_type="fast",
+            endpointing=setting("SARVAM_ENDPOINTING", "vad"),
             vad_min_silence_ms=200,
         )
     return deepgram.STT(model="nova-3", language="multi", endpointing_ms=100)
@@ -156,7 +157,7 @@ async def answer(ctx: JobContext) -> None:
         vad=ctx.proc.userdata["vad"],
         turn_handling={
             "turn_detection": inference.TurnDetector(version="v1-mini"),
-            "endpointing": {"min_delay": 0.3, "max_delay": 2.0},
+            "endpointing": {"min_delay": 0.3, "max_delay": float(setting("MAX_WAIT", "2.0"))},
             "interruption": {"mode": "vad", "min_duration": 0.4},
             # A reply can write to the database, so none is started until the caller has really finished.
             "preemptive_generation": {"enabled": False},
