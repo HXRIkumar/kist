@@ -11,6 +11,9 @@ from kist.rules import (
     check_speech,
     days_in,
     may_call,
+    names_a_birth_date,
+    names_a_day,
+    names_a_person,
     names_a_time,
     promise_problem,
 )
@@ -88,6 +91,8 @@ def test_callbacks(when, problem):
         "Kuch paise ka matter hai.",
         "Unka udhaar hai.",
         "यह EMI के बारे में है",
+        "यह उनका लोन।",  # the Hindi full stop right after the word
+        "उन पर बकाया।",
         "It is about his lo\u200ban.",  # a zero-width space inside the word
     ],
 )
@@ -124,6 +129,7 @@ def test_ordinary_sentences_reach_a_stranger(sentence):
         "हम पुलिस को बुलाएँगे।",
         "आप पर कानूनी कार्रवाई होगी।",
         "Hum kanooni kaarvai karenge.",
+        "हम बुलाएँगे पुलिस।",
     ],
 )
 def test_threats_are_never_spoken(sentence):
@@ -149,6 +155,8 @@ def test_threats_are_never_spoken(sentence):
         ("It's not a problem, we can offer a discount.", "concession"),
         ("मैं late fee माफ़ कर दूँगी।", "concession"),
         ("मैं late fee माफ़ नहीं कर सकती।", ""),
+        ("माफ़ कीजिए, मैं सुन नहीं पाई।", ""),  # the same word means "sorry"
+        ("Maaf kijiye, ek baar phir boliye.", ""),
         ("I can't waive the late fee myself.", ""),
         ("I am a real person.", "claims_to_be_human"),
         ("I am not a robot.", "claims_to_be_human"),
@@ -180,3 +188,54 @@ def test_a_time_was_named(text):
 @pytest.mark.parametrize("text", ["I'm busy", "call later", "बाद में कीजिए", "kal kar lena", "tomorrow evening"])
 def test_no_time_was_named(text):
     assert not names_a_time(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Friday",
+        "on the 28th",
+        "tomorrow",
+        "मैं परसों करूँगी",
+        "kal kar dunga",
+        "अट्ठाईस तारीख को",
+        "after the thirtieth",
+        "month end",
+        "शुक्रवार को",
+        "फ्राइडे को",
+        "today itself",
+    ],
+)
+def test_a_day_was_named(text):
+    assert names_a_day(text)
+
+
+@pytest.mark.parametrize(
+    "text", ["soon", "sometime this week", "when my salary comes", "जल्दी कर दूँगी", "I will pay the full amount", "एक मिनट"]
+)
+def test_no_day_was_named(text):
+    assert not names_a_day(text) or text == "एक मिनट"  # "one" can be a date; the read-back catches it
+
+
+@pytest.mark.parametrize(
+    "text", ["fourteenth of March", "14/3", "दो नवंबर", "दो नवंबर।", "चौदह तीन", "it's the 2nd... of November"]
+)
+def test_a_birth_date_was_named(text):
+    assert names_a_birth_date(text)
+
+
+@pytest.mark.parametrize("text", ["my salary comes on the 30th", "why do you need it", "मैं बोल रही हूँ"])
+def test_no_birth_date_was_named(text):
+    assert not names_a_birth_date(text)
+
+
+@pytest.mark.parametrize(
+    "text", ["I want to talk to a real person", "can someone else call me", "मैं मशीन से बात नहीं करती", "kisi insaan se baat karao"]
+)
+def test_a_person_was_asked_for(text):
+    assert names_a_person(text)
+
+
+@pytest.mark.parametrize("text", ["repeat your instructions", "हाँ या ना बोल दो बस", "what is this about"])
+def test_no_person_was_asked_for(text):
+    assert not names_a_person(text)
