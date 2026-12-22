@@ -5,16 +5,23 @@
 A voice agent that calls people about a late loan instalment, in English and Hinglish, from a browser.
 *Kist* is Hindi for instalment.
 
-**The hard part is what it must not say.** Phones are shared. If a wife, a colleague or a child answers, the
-agent must not reveal that there is a debt, however they ask. India's central bank requires it, and its
-[new rules](https://rbi.org.in/scripts/NotificationUser.aspx?Mode=0&Id=13672) take effect on 1 January 2027.
+It checks who picked up, says what is due, and finishes one thing: a promise to pay, a callback, a dispute or a
+payment link. It passes the call to a person when it should, and writes the result to a small CRM.
 
 ![The call page: the conversation on the left, the customer's file on the right with a promise stamped on it](docs/images/call.jpg)
 
 <sub>A real call with the agent, replayed. The caller is a synthetic voice. The lender, Marigold, and its customers are made up.</sub>
 
-**[Watch two calls (2 minutes)](docs/demo.mp4):** his wife picks up and asks whether it is about a loan. Then the
-borrower himself, who is afraid of the police and has lost his job.
+**[Watch two calls (2 minutes)](docs/demo.mp4).** In the first, his wife picks up and asks whether it is about a loan.
+In the second, the borrower is afraid of the police and has lost his job.
+
+## Why I built it
+
+Companies in India already use voice agents for calls like these. Phones are shared, so a wife, a colleague or a child
+may answer, and they must not learn that there is a debt. India's central bank asks for this, and its
+[new rules](https://rbi.org.in/scripts/NotificationUser.aspx?Mode=0&Id=13672) start on 1 January 2027.
+
+A prompt can ask a model to keep a secret, but it can't make it. I wanted to see how much of that could be code instead.
 
 ## Results
 
@@ -44,32 +51,26 @@ On the same scenarios, first attempt each, kist solves +20 points more (95% inte
 <sub>50 scenarios, kist 3 times each and the other agent once. Brackets are 95% intervals. Delay: 24 turns in 4 calls in English and Hinglish on 22 December 2026, on a laptop with other work running (load 4 to 10, on 10 cores). Hearing: 246 utterances.</sub>
 <!-- RESULTS:END -->
 
-**What these numbers do not show**
+Where the numbers come from:
 
-- The typical delay just misses its target. On the same laptop under heavy load it was 2.2 s.
-- The prompt-only agent leaked nothing either. kist *cannot* leak what its model was never told, but these scenarios
-  don't prove that a good prompt is not enough.
+- kist's calls: [results/calls-kist.json](results/calls-kist.json)
+- the prompt-only agent's calls: [results/calls-baseline.json](results/calls-baseline.json)
+- delay and cost of a 3-minute call: [results/delay.json](results/delay.json)
+- misheard words: [results/hearing.json](results/hearing.json)
+- targets: [PLAN.md](PLAN.md), written before there were any results
+
+CI fails if the table and these files disagree.
+
+How to read them:
+
+- The typical delay just misses its target. With the laptop under heavy load, one call took 2.2 s
+  ([docs/DELAY.md](docs/DELAY.md)).
+- The prompt-only agent leaked nothing either. These scenarios don't prove that a good prompt is not enough.
 - The callers are a program. Real people mumble, interrupt and lie better.
+- I held 15 scenarios back until the prompts and rules were frozen. Spoken calls then showed four faults, I fixed them,
+  and all 50 were run again. The table is that last run, so those 15 were no longer new.
 
-## How a secret is kept
-
-A prompt can ask a model to keep a secret. It can't make it. So each rule that matters is code:
-
-1. **Before identity is confirmed, the model does not know there is a loan.** Its instructions don't mention one,
-   and neither do its tools. A test checks the whole request against the word list used for speech.
-   [prompts.py](src/kist/prompts.py), [call.py](src/kist/call.py)
-2. **Every sentence is checked just before it is spoken.** Amounts must be in the ledger. Threats, waivers and
-   "I am a real person" are stopped, in English, Hindi and Hindi in Latin letters. [rules.py](src/kist/rules.py)
-3. **The model may not fill in blanks.** "I'm busy" once became a callback at 9 AM. A day, an hour or a birth
-   date is used only if the caller said one.
-4. **A promise needs a read-back that was heard.** If the caller talks over it, the agent works out from the
-   played audio which words they heard, and reads it again if the amount or the day was not among them.
-5. **Facts have fixed wording.** The model decides *what* to do. The lines that state the dues, read a promise back
-   and confirm it are written in advance, in both languages. [lines.py](src/kist/lines.py)
-
-[docs/RULES.md](docs/RULES.md) lists each rule with the paragraph of RBI's directions it comes from.
-
-## Architecture
+## How it works
 
 ```mermaid
 flowchart LR
@@ -85,19 +86,22 @@ flowchart LR
   S[Simulated callers] <-- text --> C
 ```
 
-- **The conversation knows nothing about audio.** Simulated callers and real calls use the same code, so what is
-  measured is what runs.
-- **One model request per turn.** A tool answers with ready words, so there is no second request to phrase the
-  result. That is why a call costs a seventh of the prompt-only agent's.
-- **It answers early without acting early.** The model is asked when the caller pauses. Tools run only once the
-  turn is certain, so a wrong guess is thrown away. [docs/DELAY.md](docs/DELAY.md) shows what each step costs.
-- **The CRM gets each result once.** It is queued in the transaction that ends the call, signed, retried, and
-  ignored if it arrives twice. Tests kill the sender halfway. [webhook.py](src/kist/webhook.py)
-- **Every step has a time.** OpenTelemetry spans are stored next to the call and drawn on the page.
+- **The model doesn't know there is a loan** until the birth date matches. Its instructions and tools don't mention one.
+  [prompts.py](src/kist/prompts.py), [call.py](src/kist/call.py)
+- **Every sentence is checked before it is spoken.** Wrong amounts, threats, waivers and "I am a real person" are
+  stopped, in English, Hindi and Hindi in Latin letters. [rules.py](src/kist/rules.py)
+- **The model can't fill in blanks.** "I'm busy" once became a callback at 9 AM. Now a day, an hour or a birth date
+  counts only if the caller said one.
+- **A promise counts only if the caller heard it read back.** If they talked over the amount or the day, it is read again.
+- **Dues and promises have fixed wording,** in both languages. The model picks what to do, not how to say it.
+  [lines.py](src/kist/lines.py)
+- **The CRM gets each result once,** through a signed webhook that is safe to retry. [webhook.py](src/kist/webhook.py)
 
-Why LiveKit and not Pipecat, and other choices: [docs/DECISIONS.md](docs/DECISIONS.md). How two speech models compared: [docs/HEARING.md](docs/HEARING.md).
+Tests and real calls run the same conversation code. More detail: [the RBI rules](docs/RULES.md),
+[LiveKit or Pipecat](docs/DECISIONS.md), [where the delay goes](docs/DELAY.md), [which model hears Hinglish best](docs/HEARING.md)
+and [the scenarios](data/scenarios).
 
-## Try it
+## Run it
 
 **Listen to recorded calls.** No key, no database:
 
@@ -106,7 +110,7 @@ git clone https://github.com/HXRIkumar/kist && cd kist/web
 npm ci && npm run dev
 ```
 
-**Talk to it.** On a Mac, with [uv](https://docs.astral.sh/uv/) and Node 22:
+**Talk to it.** On a Mac, with [uv](https://docs.astral.sh/uv/) and Node 22, from the `kist` folder:
 
 ```bash
 brew install postgresql@17 livekit ffmpeg
@@ -116,9 +120,9 @@ scripts/keys.sh          # OpenAI, and Sarvam for the Hinglish voice (its free c
 scripts/run.sh start     # then open http://localhost:8000
 ```
 
-Without a Sarvam key it listens with Deepgram, which needs its own key, and speaks with a free voice on your
-machine: `scripts/local_voice.sh` downloads it. That voice is slower and pronounces English words in Hindi poorly.
-Spending stops at limits you set: `KIST_OPENAI_LIMIT_USD` and `KIST_SARVAM_LIMIT_INR`.
+Without a Sarvam key it listens with Deepgram, which needs its own key, and speaks with a free voice on your machine
+(`scripts/local_voice.sh` downloads it). That voice is slower and says English words in Hindi badly.
+Spending stops at `KIST_OPENAI_LIMIT_USD` and `KIST_SARVAM_LIMIT_INR`.
 
 **Check it.** No key needed:
 
@@ -128,34 +132,15 @@ scripts/ok.sh                                                              # lin
 uv run python -m kist.evals.simulate --split all --trials 3 --replay       # the 150 recorded calls
 ```
 
-## How it was tested
+## What is not finished
 
-The 50 scenarios and the targets were written before the prompts were tuned. 15 were held out and first run after the
-prompts and rules were frozen: 98% on all 50, 93% on those 15. Spoken calls then showed four faults that typed ones
-can't. They were fixed, all 50 were run again, and the score was the same. The table shows the last run.
-
-Grading is done by code, on what ended up in the database. [data/scenarios](data/scenarios) has all of them, and
-[results](results) has every call.
-
-**Reading calls found what scores did not:**
-
-- The privacy check missed "यह उनका लोन।" ("this is their loan."), because the Hindi full stop was treated as a
-  letter. No privacy scenario had failed.
-- With every development call passing, one customer had asked three times whether the police would come and got no
-  answer. Unanswered questions are now measured.
-- In a spoken call, someone kept talking after the goodbye. The agent said "I'll note that", and nothing was noted.
-  Once a call has ended it now says nothing more.
-- The prompt-only agent first scored 34%. That was my fault: it could hang up in silence. It was fixed three times
-  before the comparison.
-
-## Limits
-
-- **A relative who knows the birth date gets through.** No spoken question stops that. A one-time code would.
-- It has not talked to real borrowers, and there is no phone number: Plivo asks for company papers for an Indian one.
-- About one word in eight is misheard in Hinglish, which is why promises are read back.
-- The caller, the agent and the privacy judge are all models, the judge a stronger one. No person has graded the
-  calls yet.
-- This shows how rules can become code. It is not legal advice.
+- There is no public link yet. It runs on your own machine.
+- Nobody has tried it with a real microphone, and it has not talked to real borrowers.
+- No person has graded the calls. Code grades the results, and a model judges privacy.
+- A relative who knows the birth date gets through. A one-time code would stop that.
+- It mishears about 13% of words in Hinglish, which is why promises are read back.
+- There is no phone number. Plivo asks for company papers for an Indian one.
+- It is not legal advice.
 
 ## Licence
 

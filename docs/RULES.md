@@ -17,7 +17,7 @@ The lender is made up, so this shows how rules become code. It is not legal advi
 | Record calls, say so, keep them six months | | Para 100P | Opening line, `RETENTION_DAYS` |
 | Grievance officer's details in every communication | | Para 100AA | Payment link message |
 
-**Not rules, but our choices**
+**Not rules, but my choices**
 
 - The agent says at once that it is an AI. RBI's [AI guidance of 10 December 2026](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0) suggests this (para 149) and is voluntary.
 - A dispute stops the repayment talk. A draft of the 2026 directions required something like it; the final text does not.

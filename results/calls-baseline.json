@@ -5,7 +5,7 @@
  "caller_model": "gpt-6-luna",
  "judge_model": "gpt-6.1-terra",
  "scenarios": "f12fc6511be7",
- "commit": "6b76898",
+ "commit": "d8568a9",
  "trials": 1,
  "all": {
   "task_success": {
