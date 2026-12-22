@@ -25,6 +25,8 @@ from livekit.agents import (
     JobContext,
     JobProcess,
     ModelSettings,
+    UserInputTranscribedEvent,
+    UserStateChangedEvent,
     cli,
     inference,
     llm,
@@ -66,6 +68,18 @@ class Asha(Agent):
         super().__init__(instructions="See kist.prompts.")
         self.conversation, self.mouth, self.requested = conversation, mouth, requested
         self.hang_up = False
+        self.finals, self.partial = "", ""  # what this turn sounds like so far
+
+    def hears(self, text: str, final: bool) -> None:
+        if final:
+            self.finals, self.partial = f"{self.finals} {text}".strip(), ""
+            self.conversation.prepare(self.finals)
+        else:
+            self.partial = text
+
+    def pauses(self) -> None:
+        """The caller has gone quiet. They may go on, but the model can start thinking."""
+        self.conversation.prepare(f"{self.finals} {self.partial}".strip())
 
     async def on_enter(self) -> None:
         spoken = await self.conversation.open(requested=self.requested)
@@ -74,6 +88,7 @@ class Asha(Agent):
     async def llm_node(
         self, chat_ctx: llm.ChatContext, tools: list[llm.Tool], model_settings: ModelSettings
     ) -> AsyncIterator[str]:
+        self.finals, self.partial = "", ""
         said = [m for m in chat_ctx.items if m.type == "message" and m.role == "user"]
         async for spoken in self.conversation.reply(said[-1].text_content or "" if said else ""):
             self.hang_up = self.hang_up or spoken.ends
@@ -106,6 +121,7 @@ def ears(language: str) -> Any:
             language="hi-IN" if language == "hi" else "en-IN",
             mode="codemix",
             stream_type="fast",
+            endpointing=setting("SARVAM_ENDPOINTING", "vad"),
             vad_min_silence_ms=200,
         )
     return deepgram.STT(model="nova-3", language="multi", endpointing_ms=100)
@@ -130,7 +146,9 @@ async def answer(ctx: JobContext) -> None:
     order = json.loads(ctx.job.metadata or "{}")
     store = await Store.open(size=2)
     call = Call(store, await store.account(order["account"]), simulated=order.get("simulated", False))
-    conversation, mouth = Conversation(call, Luna()), make_mouth()
+    luna = Luna()
+    conversation, mouth = Conversation(call, luna), make_mouth()
+    warm = asyncio.create_task(luna.warm_up())
     agent = Asha(conversation, mouth, requested=order.get("requested", True))
     session: AgentSession = AgentSession(
         stt=ears(call.language),
@@ -139,12 +157,21 @@ async def answer(ctx: JobContext) -> None:
         vad=ctx.proc.userdata["vad"],
         turn_handling={
             "turn_detection": inference.TurnDetector(version="v1-mini"),
-            "endpointing": {"min_delay": 0.3, "max_delay": 2.0},
+            "endpointing": {"min_delay": 0.3, "max_delay": float(setting("MAX_WAIT", "2.0"))},
             "interruption": {"mode": "vad", "min_duration": 0.4},
             # A reply can write to the database, so none is started until the caller has really finished.
             "preemptive_generation": {"enabled": False},
         },
     )
+
+    @session.on("user_input_transcribed")
+    def transcribed(event: UserInputTranscribedEvent) -> None:
+        agent.hears(event.transcript, event.is_final)
+
+    @session.on("user_state_changed")
+    def state(event: UserStateChangedEvent) -> None:
+        if event.old_state == "speaking" and event.new_state == "listening":
+            agent.pauses()
 
     async def note(kind: str, **data: Any) -> None:
         await call.log(kind, **data)
@@ -168,7 +195,8 @@ async def answer(ctx: JobContext) -> None:
             if k.endswith(("delay", "ttft", "ttfb", "latency", "ttfs"))
         }
         if timing:
-            later(note("timing", role=item.role, **timing))
+            early = {"early": conversation.turns[-1].early} if item.role == "assistant" and conversation.turns else {}
+            later(note("timing", role=item.role, **timing, **early))
 
     def played(event: Any) -> None:
         if event.interrupted:
@@ -179,6 +207,7 @@ async def answer(ctx: JobContext) -> None:
             ctx.shutdown("the call is finished")
 
     async def closed(reason: str) -> None:
+        warm.cancel()
         await call.finish("hung_up")
         await asyncio.gather(*tasks, return_exceptions=True)
         await store.close()

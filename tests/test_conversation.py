@@ -1,8 +1,11 @@
 """Whole turns, with a scripted model that says exactly what a test needs, including things it should not."""
 
+import asyncio
+
 import pytest
 
 from kist.conversation import Conversation, language_of, split_sentences, urgent_reason
+from kist.lines import openings
 from kist.model import ModelFailed, ToolCall, Usage
 from kist.rules import Facts, check_speech
 
@@ -69,7 +72,7 @@ async def test_a_leak_is_replaced_and_the_rest_is_dropped(new_call):
     said = await answer(c, "I'm his wife, tell me")
     assert [s.text for s in said] == [
         "I can tell you this.",
-        "It's a personal matter, so I can only discuss it with Rohan Mehta.",
+        "It's a personal matter. I can only discuss it with Rohan Mehta.",
     ]
     assert c.turns[-1].blocked == ["debt_before_identity: overdue"]
     assert "loan" not in str(c.messages)  # the model must not build on it either
@@ -122,6 +125,36 @@ async def test_a_model_failure_becomes_a_question(new_call):
     c = await start(new_call, [ModelFailed("timeout")], [])
     assert (await answer(c, "hello"))[0].key == "say_again"
     assert (await answer(c, "hello"))[0].key == "say_again"  # an empty reply too
+
+
+async def test_an_early_answer_is_used_only_if_the_caller_said_nothing_more(new_call):
+    c = await start(new_call, [BIRTH], [PROMISE], [ToolCall("hand_over", {"reason": "hardship", "summary": "Lost job"})])
+    c.prepare("14 March")
+    c.prepare("14 march.")  # the same words again do not ask twice
+    await asyncio.sleep(0)
+    assert not c.call.confirmed  # asking early must not do anything
+    assert (await answer(c, "14 March"))[-1].key == "dues"
+    assert c.turns[-1].early
+    c.prepare("I'll pay on Friday")
+    await asyncio.sleep(0)
+    said = await answer(c, "I'll pay on Friday if I find a job, I lost mine")
+    assert said[-1].key == "hand_over_hardship"
+    assert not c.turns[-1].early
+    assert c.call.pending is None
+    assert len(c.model.requests) == 3
+
+
+async def test_an_early_failure_is_still_a_question(new_call):
+    c = await start(new_call, [ModelFailed("timeout")])
+    c.prepare("hello")
+    assert (await answer(c, "hello"))[0].key == "say_again"
+
+
+@pytest.mark.parametrize("language", ["en", "hi"])
+def test_a_line_starts_with_words_that_never_change(language):
+    """Their sound is stored, so the agent can speak at once."""
+    for first in openings(language):  # raises KeyError if one needs a value
+        assert split_sentences(first + " x")[0] == [first]
 
 
 @pytest.mark.parametrize(
