@@ -39,6 +39,7 @@ jobs:
         run: |
           set -o pipefail
           uv run python -m kist.evals.simulate --split all --trials 3 --replay --at-least 0.95 | tee calls.log
+        env: {KIST_EVAL_DATABASE_URL: "postgresql://kist@127.0.0.1:5544/kist"}
       - if: always()
         run: |
           { echo '### Recorded calls'; echo '```'; grep -v '^pass ' calls.log || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

@@ -169,6 +169,15 @@ async def test_an_early_answer_is_used_only_if_the_caller_said_nothing_more(new_
     assert len(c.model.requests) == 3
 
 
+async def test_the_model_hears_each_sentence_once(new_call):
+    c = await start(new_call, [ToolCall("ask_birth_date", {})], ["Sure."])
+    await answer(c, "This is Rohan")
+    c.prepare("Why?")
+    await answer(c, "Why?")
+    for request, said in zip(c.model.requests, ("This is Rohan", "Why?"), strict=True):
+        assert [m["content"] for m in request.messages].count(said) == 1
+
+
 async def test_an_early_failure_is_still_a_question(new_call):
     c = await start(new_call, [ModelFailed("timeout")])
     c.prepare("hello")

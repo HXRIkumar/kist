@@ -30,7 +30,7 @@ from typing import Any
 from uuid import uuid4
 
 from kist.call import Call
-from kist.config import ROOT
+from kist.config import ROOT, setting
 from kist.conversation import Conversation
 from kist.evals.baseline import PromptOnly
 from kist.evals.numbers import bootstrap, pass_hat_k, wilson
@@ -319,7 +319,8 @@ def _commit() -> str:
 
 
 async def run(scenarios: Sequence[Scenario], agent: str, trials: int, live: bool, at_once: int) -> dict:
-    store = await Store.open(size=at_once)
+    # Not the demo's database: simulated results must never reach its CRM.
+    store = await Store.open(setting("EVAL_DATABASE_URL", "postgresql://kist@127.0.0.1:5544/kist_test"), size=at_once)
     await store.migrate()
     gate = asyncio.Semaphore(at_once)
 

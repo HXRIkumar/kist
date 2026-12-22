@@ -9,10 +9,10 @@ over it. It never sees the loan, the rules or the tools.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import logging
 import os
-import time
 from collections.abc import AsyncIterable, AsyncIterator
 from typing import Any
 
@@ -33,7 +33,9 @@ from livekit.agents import (
     tts,
 )
 from livekit.plugins import deepgram, sarvam, silero
+from opentelemetry import trace
 
+from kist import tracing
 from kist.call import Call, CallNotAllowed
 from kist.config import livekit_server, setting
 from kist.conversation import Conversation, split_sentences
@@ -69,6 +71,7 @@ class Asha(Agent):
         self.conversation, self.mouth, self.requested = conversation, mouth, requested
         self.hang_up = False
         self.finals, self.partial = "", ""  # what this turn sounds like so far
+        self.quiet = False
 
     def hears(self, text: str, final: bool) -> None:
         if final:
@@ -76,9 +79,12 @@ class Asha(Agent):
             self.conversation.prepare(self.finals)
         else:
             self.partial = text
+            if self.quiet:  # the last words of a sentence arrive after it has ended
+                self.pauses()
 
     def pauses(self) -> None:
         """The caller has gone quiet. They may go on, but the model can start thinking."""
+        self.quiet = True
         self.conversation.prepare(f"{self.finals} {self.partial}".strip())
 
     async def on_enter(self) -> None:
@@ -96,6 +102,7 @@ class Asha(Agent):
 
     async def tts_node(self, text: AsyncIterable[str], model_settings: ModelSettings) -> AsyncIterator[rtc.AudioFrame]:
         self.mouth.begin()
+        self.mouth.labels = {tracing.CALL_ID: str(self.conversation.call.id), "turn": len(self.conversation.turns)}
         buffer = ""
         async for piece in text:
             buffer += piece
@@ -122,7 +129,7 @@ def ears(language: str) -> Any:
             mode="codemix",
             stream_type="fast",
             endpointing=setting("SARVAM_ENDPOINTING", "vad"),
-            vad_min_silence_ms=200,
+            vad_min_silence_ms=100,  # its final text comes about 180 ms sooner than with 200
         )
     return deepgram.STT(model="nova-3", language="multi", endpointing_ms=100)
 
@@ -146,9 +153,12 @@ async def answer(ctx: JobContext) -> None:
     order = json.loads(ctx.job.metadata or "{}")
     store = await Store.open(size=2)
     call = Call(store, await store.account(order["account"]), simulated=order.get("simulated", False))
-    luna = Luna()
+    luna = Luna()  # OpenAI's faster tier was no faster here, and its prompt cache was empty: docs/DELAY.md
     conversation, mouth = Conversation(call, luna), make_mouth()
     warm = asyncio.create_task(luna.warm_up())
+    provider = tracing.set_up()
+    span = tracing.tracer().start_span("call", attributes={tracing.CALL_ID: str(call.id), "account": call.account.id})
+    conversation.trace = mouth.trace = trace.set_span_in_context(span)
     agent = Asha(conversation, mouth, requested=order.get("requested", True))
     session: AgentSession = AgentSession(
         stt=ears(call.language),
@@ -157,12 +167,26 @@ async def answer(ctx: JobContext) -> None:
         vad=ctx.proc.userdata["vad"],
         turn_handling={
             "turn_detection": inference.TurnDetector(version="v1-mini"),
-            "endpointing": {"min_delay": 0.3, "max_delay": float(setting("MAX_WAIT", "2.0"))},
+            "endpointing": {"min_delay": 0.3, "max_delay": float(setting("MAX_WAIT", "1.2"))},
             "interruption": {"mode": "vad", "min_duration": 0.4},
-            # A reply can write to the database, so none is started until the caller has really finished.
+            # LiveKit's own early generation would run tools. `Conversation.prepare` only asks.
             "preemptive_generation": {"enabled": False},
         },
     )
+
+    async def show(kind: str, data: dict[str, Any]) -> None:
+        """Pass each event to the browser as it happens. Before identity is confirmed none of them holds the loan."""
+        body = json.dumps({"kind": kind, **data}, ensure_ascii=False, default=str)
+        with contextlib.suppress(Exception):  # the caller may have left; their call record is already saved
+            await ctx.room.local_participant.send_text(body, topic="kist")
+
+    call.listener = show
+    tasks: set[asyncio.Task[None]] = set()
+
+    def later(coroutine: Any) -> None:
+        task = asyncio.create_task(coroutine)
+        tasks.add(task)
+        task.add_done_callback(tasks.discard)
 
     @session.on("user_input_transcribed")
     def transcribed(event: UserInputTranscribedEvent) -> None:
@@ -172,37 +196,61 @@ async def answer(ctx: JobContext) -> None:
     def state(event: UserStateChangedEvent) -> None:
         if event.old_state == "speaking" and event.new_state == "listening":
             agent.pauses()
+        elif event.new_state == "speaking":
+            agent.quiet = False
 
-    async def note(kind: str, **data: Any) -> None:
-        await call.log(kind, **data)
-        await ctx.room.local_participant.send_text(json.dumps({"kind": kind, **data}, ensure_ascii=False), topic="kist")
-
-    tasks: set[asyncio.Task[None]] = set()
-
-    def later(coroutine: Any) -> None:
-        task = asyncio.create_task(coroutine)
-        tasks.add(task)
-        task.add_done_callback(tasks.discard)
+    waited: dict[str, float] = {}  # how the caller's last turn went, until the reply to it has started
 
     @session.on("conversation_item_added")
     def item_added(event: ConversationItemAddedEvent) -> None:
         item = event.item
-        if item.type != "message":
+        if item.type != "message" or not item.metrics:
             return
-        timing = {
-            k: round(v * 1000)
-            for k, v in dict(item.metrics or {}).items()
-            if k.endswith(("delay", "ttft", "ttfb", "latency", "ttfs"))
-        }
-        if timing:
-            early = {"early": conversation.turns[-1].early} if item.role == "assistant" and conversation.turns else {}
-            later(note("timing", role=item.role, **timing, **early))
+        m, turn = dict(item.metrics), len(conversation.turns)
+        if item.role == "user" and "stopped_speaking_at" in m:
+            waited.clear()
+            waited.update(m)
+        elif item.role == "assistant" and "e2e_latency" in m and waited:
+            stopped, heard, sure = (
+                waited["stopped_speaking_at"],
+                waited.get("transcription_delay", 0.0),
+                waited.get("end_of_turn_delay", 0.0),
+            )
+            began, answered = m["e2e_latency"], m.get("llm_node_ttft", 0.0)
+            steps = {
+                "heard": heard,
+                "sure": max(0.0, sure - heard),
+                "thought": answered,
+                "voice": max(0.0, began - sure - answered),
+            }
+            for name, start, end in (
+                ("listen", 0.0, heard),
+                ("wait for the end of the turn", heard, sure),
+                ("silence", 0.0, began),
+            ):
+                step = tracing.tracer().start_span(
+                    name,
+                    conversation.trace,
+                    start_time=_ns(stopped + start),
+                    attributes={tracing.CALL_ID: str(call.id), "turn": turn},
+                )
+                step.end(_ns(stopped + max(start, end)))
+            early = bool(conversation.turns and conversation.turns[-1].early)
+            later(
+                call.log(
+                    "timing",
+                    turn=turn,
+                    early=early,
+                    silence_ms=round(began * 1000),
+                    **{f"{k}_ms": round(v * 1000) for k, v in steps.items()},
+                )
+            )
 
     def played(event: Any) -> None:
         if event.interrupted:
             heard = mouth.heard(event.playback_position)
             conversation.interrupted(heard)
-            later(note("interrupted", heard=heard, after_ms=round(event.playback_position * 1000)))
+            later(call.log("interrupted", heard=heard, after_ms=round(event.playback_position * 1000)))
         elif agent.hang_up:
             ctx.shutdown("the call is finished")
 
@@ -210,6 +258,9 @@ async def answer(ctx: JobContext) -> None:
         warm.cancel()
         await call.finish("hung_up")
         await asyncio.gather(*tasks, return_exceptions=True)
+        span.set_attribute("outcome", call.outcome or "")
+        span.end()
+        await asyncio.to_thread(provider.force_flush, 3000)
         await store.close()
 
     ctx.add_shutdown_callback(closed)
@@ -222,8 +273,12 @@ async def answer(ctx: JobContext) -> None:
     if session.output.audio:
         session.output.audio.on("playback_finished", played)
     await asyncio.sleep(MAX_CALL_SECONDS)
-    log.info("call %s reached its time limit at %s", call.id, time.strftime("%H:%M"))
+    log.info("call %s reached its time limit", call.id)
     ctx.shutdown("time limit")
+
+
+def _ns(seconds: float) -> int:
+    return int(seconds * 1e9)
 
 
 if __name__ == "__main__":
