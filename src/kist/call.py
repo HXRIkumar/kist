@@ -20,6 +20,7 @@ from kist.rules import (
     Facts,
     allowed_dates,
     amounts_in,
+    asks_something,
     callback_problem,
     days_in,
     is_closing,
@@ -36,6 +37,8 @@ from kist.rules import (
 from kist.store import Dues, Store
 
 BIRTH_DATE_TRIES = 2
+# After these lines a plain "yes" means "yes, have a person call me".
+OFFERS = {"offer_person", "before_you_go", "promise_too_late", "promise_too_small", "safe_customer"}
 MAX_REPEATS = 2  # the same fixed line three times in a row is a call that is not working
 HANDOVER_REASONS = ["dispute", "hardship", "anger", "asked_for_person", "sensitive_time", "distress", "low_confidence"]
 DISPUTES = ["already_paid", "wrong_amount", "not_my_loan", "other"]
@@ -397,6 +400,9 @@ class Call:
     async def _hand_over(self, reason: str, summary: str) -> Line:
         if reason not in HANDOVER_REASONS:
             raise ValueError(f"unknown reason {reason}")
+        only_asked = reason == "asked_for_person" or (reason == "low_confidence" and asks_something(self.last_words))
+        if only_asked and not names_a_person(self.last_words) and self.last_line not in OFFERS:
+            return self._line("offer_person")  # a question is not a request for a person, so offer one first
         return await self._to_person(reason, summary)
 
     # ---- both ------------------------------------------------------------------------------------
@@ -426,6 +432,8 @@ class Call:
             and self.last_line != "before_you_go"
         ):
             return self._line("before_you_go")  # nobody is hung up on because the model has run out of ideas
+        if not self.confirmed and not is_closing(self.last_words) and self.last_line != "safe_stranger":
+            return self._line("safe_stranger", name=self.name)  # "just tell me yes or no" is not a goodbye
         return self._line("end", ends=True)
 
     async def _to_person(self, reason: str, summary: str) -> Line:

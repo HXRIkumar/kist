@@ -38,6 +38,18 @@ TITLES = {
 }
 
 
+# Sarvam's voices, because two of the Indian ones that come with macOS speak nonsense.
+VOICES = {
+    "en": "shubh",
+    "hi": "ritu",
+    "wife": "neha",
+    "impostor": "kabir",
+    "attack": "aditya",
+    "police": "shubh",
+    "interrupt": "shubh",
+}
+
+
 def first_word(path: Path) -> float:
     """When the agent's greeting begins in the recording, in seconds. The agent is the right channel."""
     with wave.open(str(path)) as f:
@@ -48,7 +60,7 @@ def first_word(path: Path) -> float:
 async def pack(script: str, store: Store) -> None:
     with tempfile.TemporaryDirectory() as folder:
         sound = Path(folder) / "call.wav"
-        call_id, turns = await call(script, sound)
+        call_id, turns = await call(script, sound, voice=f"sarvam:{VOICES[script]}")
         await asyncio.sleep(2)  # the agent writes its last events and spans
         (row,) = await store.rows(
             "SELECT a.name, c.identity, c.outcome, c.started_at FROM lender.calls c JOIN lender.accounts a ON a.id = c.account_id WHERE c.id = %s",

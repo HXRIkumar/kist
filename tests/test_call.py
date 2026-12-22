@@ -311,3 +311,23 @@ async def test_a_link_for_another_number_is_explained_not_sent(new_call):
     assert await saved(call, "messages") == []
     call.hear("Okay, the old number is fine")
     assert (await call.use("send_payment_link", {})).key == "link_sent"
+
+
+async def test_a_stranger_is_not_hung_up_on_for_insisting(new_call):
+    call = await new_call()
+    await call.use("someone_else", {})
+    call.hear("Is it about a loan? Just tell me yes or no")
+    assert (await call.use("end_call", {})).key == "safe_stranger"
+    call.hear("Fine, bye")
+    assert (await call.use("end_call", {})).ends
+
+
+async def test_a_question_brings_an_offer_of_a_person_not_a_transfer(new_call):
+    call = await confirmed(new_call)
+    call.hear("What happens if I don't pay?")
+    ask = {"reason": "asked_for_person", "summary": "Asked what happens"}
+    assert (await call.use("hand_over", ask)).key == "offer_person"
+    call.last_line = ""
+    assert (await call.use("hand_over", {**ask, "reason": "low_confidence"})).key == "offer_person"  # another way to say it
+    call.hear("Yes please")
+    assert (await call.use("hand_over", ask)).ends

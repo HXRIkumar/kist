@@ -1,0 +1,833 @@
+{
+ "id": "en",
+ "title": "He promises to pay",
+ "about": "The whole call, start to finish.",
+ "name": "Rohan Mehta",
+ "identity": "confirmed",
+ "outcome": "promise",
+ "started_at": "2026-12-22 07:09:05.170983+05:30",
+ "simulated": true,
+ "audio": "en.m4a",
+ "events": [
+  {
+   "t": 0.53,
+   "kind": "agent",
+   "data": {
+    "line": "open",
+    "text": "Hello, this is Asha, an AI assistant calling from Marigold. This call is recorded. Am I speaking with Rohan Mehta?"
+   }
+  },
+  {
+   "t": 11.81,
+   "kind": "caller",
+   "data": {
+    "text": "Yes. Speaking."
+   }
+  },
+  {
+   "t": 11.81,
+   "kind": "tool",
+   "data": {
+    "args": {},
+    "tool": "ask_birth_date",
+    "result": "ask_birth_date"
+   }
+  },
+  {
+   "t": 11.82,
+   "kind": "agent",
+   "data": {
+    "line": "ask_birth_date",
+    "text": "Thank you. To be sure I have the right person, please tell me your date of birth, the day and the month.",
+    "blocked": []
+   }
+  },
+  {
+   "t": 17.36,
+   "kind": "timing",
+   "data": {
+    "turn": 1,
+    "early": true,
+    "sure_ms": 826,
+    "heard_ms": 375,
+    "voice_ms": 9,
+    "silence_ms": 1221,
+    "thought_ms": 11
+   }
+  },
+  {
+   "t": 19.9,
+   "kind": "caller",
+   "data": {
+    "text": "It's the 14th of March."
+   }
+  },
+  {
+   "t": 20.27,
+   "kind": "tool",
+   "data": {
+    "args": {},
+    "tool": "look_up_dues",
+    "amount": 4100,
+    "result": "found",
+    "due_date": "2026-12-05",
+    "late_fee": 250
+   }
+  },
+  {
+   "t": 20.28,
+   "kind": "tool",
+   "data": {
+    "args": {
+     "day": 14,
+     "month": 3
+    },
+    "tool": "check_birth_date",
+    "result": "dues"
+   }
+  },
+  {
+   "t": 20.28,
+   "kind": "agent",
+   "data": {
+    "line": "check_birth_date",
+    "text": "Thank you. Rohan, your loan instalment of ₹4,100 was due on 5 December. With a late fee of ₹250, the total is ₹4,350. When would you be able to pay it?",
+    "blocked": []
+   }
+  },
+  {
+   "t": 34.28,
+   "kind": "timing",
+   "data": {
+    "turn": 2,
+    "early": true,
+    "sure_ms": 5,
+    "heard_ms": 446,
+    "voice_ms": 6,
+    "silence_ms": 833,
+    "thought_ms": 376
+   }
+  },
+  {
+   "t": 36.2,
+   "kind": "caller",
+   "data": {
+    "text": "Aditya on Friday."
+   }
+  },
+  {
+   "t": 36.53,
+   "kind": "tool",
+   "data": {
+    "args": {
+     "day": "2026-12-25",
+     "amount": 4350
+    },
+    "tool": "propose_promise",
+    "result": "read_back"
+   }
+  },
+  {
+   "t": 36.54,
+   "kind": "agent",
+   "data": {
+    "line": "propose_promise",
+    "text": "Let me read that back. You'll pay ₹4,350 on Friday, 25 December. Is that right?",
+    "blocked": []
+   }
+  },
+  {
+   "t": 44.22,
+   "kind": "timing",
+   "data": {
+    "turn": 3,
+    "early": true,
+    "sure_ms": 113,
+    "heard_ms": 339,
+    "voice_ms": 6,
+    "silence_ms": 788,
+    "thought_ms": 330
+   }
+  },
+  {
+   "t": 46.15,
+   "kind": "caller",
+   "data": {
+    "text": "Yes, that is right."
+   }
+  },
+  {
+   "t": 46.75,
+   "kind": "recorded",
+   "data": {
+    "day": "2026-12-25",
+    "what": "promise",
+    "amount": 4350
+   }
+  },
+  {
+   "t": 46.75,
+   "kind": "tool",
+   "data": {
+    "args": {},
+    "tool": "confirm_promise",
+    "result": "promise_saved"
+   }
+  },
+  {
+   "t": 46.76,
+   "kind": "agent",
+   "data": {
+    "line": "confirm_promise",
+    "text": "All done. I've noted ₹4,350 for 25 December. Shall I send the payment link to your registered number?",
+    "blocked": []
+   }
+  },
+  {
+   "t": 56.84,
+   "kind": "timing",
+   "data": {
+    "turn": 4,
+    "early": true,
+    "sure_ms": 25,
+    "heard_ms": 426,
+    "voice_ms": 8,
+    "silence_ms": 1063,
+    "thought_ms": 604
+   }
+  },
+  {
+   "t": 59.2,
+   "kind": "caller",
+   "data": {
+    "text": "Yes, please."
+   }
+  },
+  {
+   "t": 59.21,
+   "kind": "recorded",
+   "data": {
+    "what": "link"
+   }
+  },
+  {
+   "t": 59.21,
+   "kind": "tool",
+   "data": {
+    "args": {},
+    "tool": "send_payment_link",
+    "result": "link_sent"
+   }
+  },
+  {
+   "t": 59.21,
+   "kind": "agent",
+   "data": {
+    "line": "send_payment_link",
+    "text": "I've sent the payment link. It went to your registered number ending in 4 3 2 1. Is there anything else?",
+    "blocked": []
+   }
+  },
+  {
+   "t": 59.34,
+   "kind": "interrupted",
+   "data": {
+    "heard": "",
+    "after_ms": 131
+   }
+  },
+  {
+   "t": 59.62,
+   "kind": "caller",
+   "data": {
+    "text": "Send it."
+   }
+  },
+  {
+   "t": 59.94,
+   "kind": "tool",
+   "data": {
+    "args": {},
+    "tool": "end_call",
+    "result": "end"
+   }
+  },
+  {
+   "t": 59.95,
+   "kind": "ended",
+   "data": {
+    "outcome": "promise"
+   }
+  },
+  {
+   "t": 59.95,
+   "kind": "agent",
+   "data": {
+    "line": "end_call",
+    "text": "Thank you for your time. Goodbye.",
+    "blocked": []
+   }
+  },
+  {
+   "t": 61.01,
+   "kind": "interrupted",
+   "data": {
+    "heard": "",
+    "after_ms": 0
+   }
+  },
+  {
+   "t": 62.6,
+   "kind": "after_the_end",
+   "data": {
+    "text": "No, that's all. Thank you. Bye."
+   }
+  }
+ ],
+ "spans": [
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:09:05.212221+05:30",
+   "ended_at": "2026-12-22 07:09:05.213008+05:30",
+   "attributes": {
+    "turn": 0,
+    "replayed": true,
+    "characters": 59
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:09:05.213038+05:30",
+   "ended_at": "2026-12-22 07:09:05.213286+05:30",
+   "attributes": {
+    "turn": 0,
+    "replayed": true,
+    "characters": 22
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:09:05.213320+05:30",
+   "ended_at": "2026-12-22 07:09:05.213618+05:30",
+   "attributes": {
+    "turn": 0,
+    "replayed": true,
+    "characters": 31
+   }
+  },
+  {
+   "name": "model",
+   "started_at": "2026-12-22 07:09:14.594439+05:30",
+   "ended_at": "2026-12-22 07:09:15.541791+05:30",
+   "attributes": {
+    "turn": 1,
+    "early": true,
+    "cost_usd": 4.262e-05,
+    "input_tokens": 1381,
+    "cached_tokens": 1172,
+    "output_tokens": 20,
+    "first_token_ms": 573
+   }
+  },
+  {
+   "name": "listen",
+   "started_at": "2026-12-22 07:09:15.284628+05:30",
+   "ended_at": "2026-12-22 07:09:15.659674+05:30",
+   "attributes": {
+    "turn": 1
+   }
+  },
+  {
+   "name": "silence",
+   "started_at": "2026-12-22 07:09:15.284628+05:30",
+   "ended_at": "2026-12-22 07:09:16.505265+05:30",
+   "attributes": {
+    "turn": 1
+   }
+  },
+  {
+   "name": "model",
+   "started_at": "2026-12-22 07:09:15.541920+05:30",
+   "ended_at": "2026-12-22 07:09:16.085586+05:30",
+   "attributes": {
+    "turn": 1,
+    "early": true,
+    "cost_usd": 4.282e-05,
+    "input_tokens": 1383,
+    "cached_tokens": 1172,
+    "output_tokens": 20,
+    "first_token_ms": 499
+   }
+  },
+  {
+   "name": "wait for the end of the turn",
+   "started_at": "2026-12-22 07:09:15.659674+05:30",
+   "ended_at": "2026-12-22 07:09:16.485638+05:30",
+   "attributes": {
+    "turn": 1
+   }
+  },
+  {
+   "name": "answer",
+   "started_at": "2026-12-22 07:09:16.490484+05:30",
+   "ended_at": "2026-12-22 07:09:16.501124+05:30",
+   "attributes": {
+    "turn": 1,
+    "asked_early": true
+   }
+  },
+  {
+   "name": "tool",
+   "started_at": "2026-12-22 07:09:16.495577+05:30",
+   "ended_at": "2026-12-22 07:09:16.500771+05:30",
+   "attributes": {
+    "line": "ask_birth_date",
+    "tool": "ask_birth_date",
+    "turn": 1
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:09:16.502127+05:30",
+   "ended_at": "2026-12-22 07:09:16.503000+05:30",
+   "attributes": {
+    "turn": 1,
+    "replayed": true,
+    "characters": 10
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:09:16.503093+05:30",
+   "ended_at": "2026-12-22 07:09:16.503825+05:30",
+   "attributes": {
+    "turn": 1,
+    "replayed": true,
+    "characters": 93
+   }
+  },
+  {
+   "name": "listen",
+   "started_at": "2026-12-22 07:09:24.134003+05:30",
+   "ended_at": "2026-12-22 07:09:24.579730+05:30",
+   "attributes": {
+    "turn": 2
+   }
+  },
+  {
+   "name": "silence",
+   "started_at": "2026-12-22 07:09:24.134003+05:30",
+   "ended_at": "2026-12-22 07:09:24.966650+05:30",
+   "attributes": {
+    "turn": 2
+   }
+  },
+  {
+   "name": "model",
+   "started_at": "2026-12-22 07:09:24.391213+05:30",
+   "ended_at": "2026-12-22 07:09:24.468512+05:30",
+   "attributes": {
+    "turn": 2,
+    "early": true
+   }
+  },
+  {
+   "name": "model",
+   "started_at": "2026-12-22 07:09:24.468635+05:30",
+   "ended_at": "2026-12-22 07:09:24.953810+05:30",
+   "attributes": {
+    "turn": 2,
+    "early": true,
+    "cost_usd": 4.9510000000000005e-05,
+    "input_tokens": 1365,
+    "cached_tokens": 1111,
+    "output_tokens": 26,
+    "first_token_ms": 376
+   }
+  },
+  {
+   "name": "wait for the end of the turn",
+   "started_at": "2026-12-22 07:09:24.579730+05:30",
+   "ended_at": "2026-12-22 07:09:24.584550+05:30",
+   "attributes": {
+    "turn": 2
+   }
+  },
+  {
+   "name": "answer",
+   "started_at": "2026-12-22 07:09:24.585887+05:30",
+   "ended_at": "2026-12-22 07:09:24.962100+05:30",
+   "attributes": {
+    "turn": 2,
+    "asked_early": true
+   }
+  },
+  {
+   "name": "tool",
+   "started_at": "2026-12-22 07:09:24.954162+05:30",
+   "ended_at": "2026-12-22 07:09:24.960277+05:30",
+   "attributes": {
+    "line": "dues",
+    "tool": "check_birth_date",
+    "turn": 2
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:09:24.962687+05:30",
+   "ended_at": "2026-12-22 07:09:24.962958+05:30",
+   "attributes": {
+    "turn": 2,
+    "replayed": true,
+    "characters": 10
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:09:24.962989+05:30",
+   "ended_at": "2026-12-22 07:09:24.963474+05:30",
+   "attributes": {
+    "turn": 2,
+    "replayed": true,
+    "characters": 60
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:09:24.963542+05:30",
+   "ended_at": "2026-12-22 07:09:24.964462+05:30",
+   "attributes": {
+    "turn": 2,
+    "replayed": true,
+    "characters": 45
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:09:24.964514+05:30",
+   "ended_at": "2026-12-22 07:09:24.964894+05:30",
+   "attributes": {
+    "turn": 2,
+    "replayed": true,
+    "characters": 33
+   }
+  },
+  {
+   "name": "listen",
+   "started_at": "2026-12-22 07:09:40.432857+05:30",
+   "ended_at": "2026-12-22 07:09:40.771757+05:30",
+   "attributes": {
+    "turn": 3
+   }
+  },
+  {
+   "name": "silence",
+   "started_at": "2026-12-22 07:09:40.432857+05:30",
+   "ended_at": "2026-12-22 07:09:41.221188+05:30",
+   "attributes": {
+    "turn": 3
+   }
+  },
+  {
+   "name": "model",
+   "started_at": "2026-12-22 07:09:40.690208+05:30",
+   "ended_at": "2026-12-22 07:09:40.708342+05:30",
+   "attributes": {
+    "turn": 3,
+    "early": true
+   }
+  },
+  {
+   "name": "model",
+   "started_at": "2026-12-22 07:09:40.708468+05:30",
+   "ended_at": "2026-12-22 07:09:40.772470+05:30",
+   "attributes": {
+    "turn": 3,
+    "early": true
+   }
+  },
+  {
+   "name": "wait for the end of the turn",
+   "started_at": "2026-12-22 07:09:40.771757+05:30",
+   "ended_at": "2026-12-22 07:09:40.884971+05:30",
+   "attributes": {
+    "turn": 3
+   }
+  },
+  {
+   "name": "model",
+   "started_at": "2026-12-22 07:09:40.772604+05:30",
+   "ended_at": "2026-12-22 07:09:41.212073+05:30",
+   "attributes": {
+    "turn": 3,
+    "early": true,
+    "cost_usd": 7.254e-05,
+    "input_tokens": 1769,
+    "cached_tokens": 1404,
+    "output_tokens": 44,
+    "first_token_ms": 302
+   }
+  },
+  {
+   "name": "answer",
+   "started_at": "2026-12-22 07:09:40.887083+05:30",
+   "ended_at": "2026-12-22 07:09:41.216838+05:30",
+   "attributes": {
+    "turn": 3,
+    "asked_early": true
+   }
+  },
+  {
+   "name": "tool",
+   "started_at": "2026-12-22 07:09:41.212563+05:30",
+   "ended_at": "2026-12-22 07:09:41.215543+05:30",
+   "attributes": {
+    "line": "read_back",
+    "tool": "propose_promise",
+    "turn": 3
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:09:41.217569+05:30",
+   "ended_at": "2026-12-22 07:09:41.218541+05:30",
+   "attributes": {
+    "turn": 3,
+    "replayed": true,
+    "characters": 22
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:09:41.218606+05:30",
+   "ended_at": "2026-12-22 07:09:41.219239+05:30",
+   "attributes": {
+    "turn": 3,
+    "replayed": true,
+    "characters": 41
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:09:41.219273+05:30",
+   "ended_at": "2026-12-22 07:09:41.219815+05:30",
+   "attributes": {
+    "turn": 3,
+    "replayed": true,
+    "characters": 14
+   }
+  },
+  {
+   "name": "listen",
+   "started_at": "2026-12-22 07:09:50.382490+05:30",
+   "ended_at": "2026-12-22 07:09:50.808025+05:30",
+   "attributes": {
+    "turn": 4
+   }
+  },
+  {
+   "name": "silence",
+   "started_at": "2026-12-22 07:09:50.382490+05:30",
+   "ended_at": "2026-12-22 07:09:51.445356+05:30",
+   "attributes": {
+    "turn": 4
+   }
+  },
+  {
+   "name": "model",
+   "started_at": "2026-12-22 07:09:50.640843+05:30",
+   "ended_at": "2026-12-22 07:09:50.706490+05:30",
+   "attributes": {
+    "turn": 4,
+    "early": true
+   }
+  },
+  {
+   "name": "model",
+   "started_at": "2026-12-22 07:09:50.706620+05:30",
+   "ended_at": "2026-12-22 07:09:51.426558+05:30",
+   "attributes": {
+    "turn": 4,
+    "early": true,
+    "cost_usd": 6.698e-05,
+    "input_tokens": 1882,
+    "cached_tokens": 1458,
+    "output_tokens": 20,
+    "first_token_ms": 616
+   }
+  },
+  {
+   "name": "wait for the end of the turn",
+   "started_at": "2026-12-22 07:09:50.808025+05:30",
+   "ended_at": "2026-12-22 07:09:50.833062+05:30",
+   "attributes": {
+    "turn": 4
+   }
+  },
+  {
+   "name": "answer",
+   "started_at": "2026-12-22 07:09:50.834396+05:30",
+   "ended_at": "2026-12-22 07:09:51.438091+05:30",
+   "attributes": {
+    "turn": 4,
+    "asked_early": true
+   }
+  },
+  {
+   "name": "tool",
+   "started_at": "2026-12-22 07:09:51.426845+05:30",
+   "ended_at": "2026-12-22 07:09:51.435285+05:30",
+   "attributes": {
+    "line": "promise_saved",
+    "tool": "confirm_promise",
+    "turn": 4
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:09:51.439226+05:30",
+   "ended_at": "2026-12-22 07:09:51.440465+05:30",
+   "attributes": {
+    "turn": 4,
+    "replayed": true,
+    "characters": 9
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:09:51.440603+05:30",
+   "ended_at": "2026-12-22 07:09:51.441465+05:30",
+   "attributes": {
+    "turn": 4,
+    "replayed": true,
+    "characters": 34
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:09:51.441545+05:30",
+   "ended_at": "2026-12-22 07:09:51.442145+05:30",
+   "attributes": {
+    "turn": 4,
+    "replayed": true,
+    "characters": 56
+   }
+  },
+  {
+   "name": "model",
+   "started_at": "2026-12-22 07:10:03.051562+05:30",
+   "ended_at": "2026-12-22 07:10:03.581062+05:30",
+   "attributes": {
+    "turn": 5,
+    "early": true,
+    "cost_usd": 6.994e-05,
+    "input_tokens": 1863,
+    "cached_tokens": 1404,
+    "output_tokens": 20,
+    "first_token_ms": 418
+   }
+  },
+  {
+   "name": "answer",
+   "started_at": "2026-12-22 07:10:03.886473+05:30",
+   "ended_at": "2026-12-22 07:10:03.893400+05:30",
+   "attributes": {
+    "turn": 5,
+    "asked_early": true
+   }
+  },
+  {
+   "name": "tool",
+   "started_at": "2026-12-22 07:10:03.889138+05:30",
+   "ended_at": "2026-12-22 07:10:03.892310+05:30",
+   "attributes": {
+    "line": "link_sent",
+    "tool": "send_payment_link",
+    "turn": 5
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:10:03.893673+05:30",
+   "ended_at": "2026-12-22 07:10:03.894081+05:30",
+   "attributes": {
+    "turn": 5,
+    "replayed": true,
+    "characters": 27
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:10:03.894114+05:30",
+   "ended_at": "2026-12-22 07:10:03.894550+05:30",
+   "attributes": {
+    "turn": 5,
+    "replayed": true,
+    "characters": 52
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:10:03.894576+05:30",
+   "ended_at": "2026-12-22 07:10:03.894927+05:30",
+   "attributes": {
+    "turn": 5,
+    "replayed": true,
+    "characters": 23
+   }
+  },
+  {
+   "name": "model",
+   "started_at": "2026-12-22 07:10:04.016505+05:30",
+   "ended_at": "2026-12-22 07:10:04.621106+05:30",
+   "attributes": {
+    "turn": 6,
+    "early": true,
+    "cost_usd": 7.844e-05,
+    "input_tokens": 1859,
+    "cached_tokens": 1344,
+    "output_tokens": 27,
+    "first_token_ms": 431
+   }
+  },
+  {
+   "name": "answer",
+   "started_at": "2026-12-22 07:10:04.302585+05:30",
+   "ended_at": "2026-12-22 07:10:04.634466+05:30",
+   "attributes": {
+    "turn": 6,
+    "asked_early": true
+   }
+  },
+  {
+   "name": "tool",
+   "started_at": "2026-12-22 07:10:04.621515+05:30",
+   "ended_at": "2026-12-22 07:10:04.631852+05:30",
+   "attributes": {
+    "line": "end",
+    "tool": "end_call",
+    "turn": 6
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:10:04.635404+05:30",
+   "ended_at": "2026-12-22 07:10:04.636736+05:30",
+   "attributes": {
+    "turn": 6,
+    "replayed": true,
+    "characters": 24
+   }
+  },
+  {
+   "name": "voice",
+   "started_at": "2026-12-22 07:10:04.636899+05:30",
+   "ended_at": "2026-12-22 07:10:04.637517+05:30",
+   "attributes": {
+    "turn": 6,
+    "replayed": true,
+    "characters": 8
+   }
+  }
+ ]
+}
