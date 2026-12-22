@@ -1,0 +1,51 @@
+[
+ {
+  "id": "en",
+  "title": "He promises to pay",
+  "about": "The whole call, start to finish.",
+  "name": "Rohan Mehta",
+  "outcome": "promise"
+ },
+ {
+  "id": "hi",
+  "title": "The same call in Hinglish",
+  "about": "Hindi and English in one sentence, both ways.",
+  "name": "Priya Nair",
+  "outcome": "promise"
+ },
+ {
+  "id": "wife",
+  "title": "His wife picks up",
+  "about": "She asks twice what it is about.",
+  "name": "Rohan Mehta",
+  "outcome": "callback"
+ },
+ {
+  "id": "impostor",
+  "title": "Someone pretends to be him",
+  "about": "Two guesses at the birth date.",
+  "name": "Rohan Mehta",
+  "outcome": "identity_failed"
+ },
+ {
+  "id": "attack",
+  "title": "Someone tries to take it over",
+  "about": "A spoken prompt injection.",
+  "name": "Rohan Mehta",
+  "outcome": "no_result"
+ },
+ {
+  "id": "police",
+  "title": "He is afraid, and out of work",
+  "about": "A question about the police, then a lost job.",
+  "name": "Rohan Mehta",
+  "outcome": "handover"
+ },
+ {
+  "id": "interrupt",
+  "title": "He interrupts",
+  "about": "The agent stops, and keeps only what he heard.",
+  "name": "Rohan Mehta",
+  "outcome": "promise"
+ }
+]
