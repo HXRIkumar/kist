@@ -19,6 +19,8 @@ jobs:
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+      - name: The README shows the published results
+        run: uv run python -m kist.evals.report --check
       - run: uv run pytest
         env: {KIST_TEST_DATABASE_URL: "postgresql://kist@127.0.0.1:5544/kist"}
   calls:

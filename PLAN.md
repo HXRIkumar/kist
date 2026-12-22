@@ -4,7 +4,8 @@ A voice agent for a made-up lender that calls customers about repayments, in Eng
 from a browser. The hard part is not talking. It is what must never be said: **if someone else
 answers the phone, they must not learn that there is a debt.**
 
-Written on 22 December 2026, before any code or result existed.
+Written on 22 December 2026, before any code or result existed. The [README](README.md) has the results. What
+turned out differently is at the end.
 
 ## The idea
 
@@ -106,3 +107,15 @@ conversations run on text and cost no speech at all.
 | OpenAI's speech voices shut down on 6 January 2027 | They are not used |
 | Free credit runs out | The app falls back to the free local voice |
 | A public link lets strangers spend the budget | Recorded calls for everyone; live calls behind a daily limit |
+
+## What turned out differently
+
+- **The speech check was not the main guard.** In 150 simulated calls it never had to stop a leak. Not telling the
+  model about the loan was enough. The check did stop the word "police" in answers to worried customers, which is
+  why there is now a fixed, honest answer for them.
+- **A rule nobody planned mattered most: the model may not fill in blanks.** It made up a callback hour, a day to pay
+  and a birth date. Each is now refused unless the caller said something that could carry it.
+- **Unanswered questions** were not in the plan. They are measured since reading the calls showed two bad ones that
+  had passed.
+- **Colab was not needed.** Both speech models that were compared are live services with free credit.
+- **Asking the model early** was not planned either. It is the largest part of the saving in delay.
