@@ -19,6 +19,7 @@ from kist.rules import (
     IST,
     Facts,
     allowed_dates,
+    asks_something,
     amounts_in,
     callback_problem,
     days_in,
@@ -399,8 +400,9 @@ class Call:
     async def _hand_over(self, reason: str, summary: str) -> Line:
         if reason not in HANDOVER_REASONS:
             raise ValueError(f"unknown reason {reason}")
-        if reason == "asked_for_person" and not names_a_person(self.last_words) and self.last_line not in OFFERS:
-            return self._line("offer_person")  # a question is not a request for a person, so ask first
+        only_asked = reason == "asked_for_person" or (reason == "low_confidence" and asks_something(self.last_words))
+        if only_asked and not names_a_person(self.last_words) and self.last_line not in OFFERS:
+            return self._line("offer_person")  # a question is not a request for a person, so offer one first
         return await self._to_person(reason, summary)
 
     # ---- both ------------------------------------------------------------------------------------
