@@ -156,3 +156,8 @@ Grading is done by code, on what ended up in the database. [data/scenarios](data
 - The caller, the agent and the privacy judge are all models, the judge a stronger one. No person has graded the
   calls yet.
 - This shows how rules can become code. It is not legal advice.
+
+## Licence
+
+[MIT](LICENSE). The sentences in [data/hearing](data/hearing) come from [HiACC](https://zenodo.org/records/15551669)
+(Singh et al., 2025) and stay under CC BY 4.0.
