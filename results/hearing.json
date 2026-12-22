@@ -1,0 +1,46 @@
+{
+ "set": "HiACC adult test, utterances in both scripts",
+ "speakers": "real people",
+ "models": {
+  "deepgram-nova-3-multi": {
+   "wer": {
+    "value": 0.28965746591286995,
+    "low": 0.23964649933914217,
+    "high": 0.346718465946632
+   },
+   "wer_either_script": {
+    "value": 0.27768540073162623,
+    "low": 0.22830560679486991,
+    "high": 0.3345970702127626
+   },
+   "final_after_ms": {
+    "p50": 825,
+    "p95": 4734,
+    "n": 246
+   }
+  },
+  "sarvam-saaras-v4": {
+   "wer": {
+    "value": 0.13402061855670103,
+    "low": 0.11643367946230011,
+    "high": 0.1532011247662841
+   },
+   "wer_either_script": {
+    "value": 0.12005320917858331,
+    "low": 0.10393203241920089,
+    "high": 0.13736769025939027
+   },
+   "final_after_ms": {
+    "p50": 680,
+    "p95": 1196,
+    "n": 246
+   }
+  }
+ },
+ "utterances": 246,
+ "words": 3007,
+ "price_per_minute": {
+  "sarvam-saaras-v4": "₹0.49",
+  "deepgram-nova-3-multi": "$0.0092"
+ }
+}
