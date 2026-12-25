@@ -1,21 +1,66 @@
+<div align="center">
+
 # kist
+
+**An AI that calls about late loan payments, and keeps them private.**
+
+<!-- TOP PICTURE: to change the look, replace docs/images/hero.gif and keep the name. The first frame must work as a still. -->
+<img src="docs/images/hero.gif" width="620" alt="A loan payment is late and his wife picks up. She asks what it is about. kist says it can only discuss it with him directly. She asks if it is about a loan, yes or no. kist asks which day and what time to call. A callback is booked for today, 6 PM, and she never hears about the loan.">
+
+<sub>From a recorded test call, shortened. The caller is a computer voice, and the lender and its customers are made up.</sub>
+
+</div>
+
+A loan payment is late, so the lender calls. His wife picks up and asks, "Is it about a loan?" One wrong word, and a
+private problem becomes a family problem. **kist gives nothing away**, books a time to call him back, and says goodbye.
+
+- **The secret stays safe.** In 36 simulated calls where someone else picked up, nobody learned about the loan.
+- **The job gets done.** 98% of 150 simulated calls ended the right way. An ordinary AI agent managed 78%.
+- **It feels like a call, and costs little.** It usually answers in 1.25 seconds, in English or Hinglish. Three minutes cost about ₹7.
+
+<div align="center">
+
+**[▶ Watch the demo](https://cdn.jsdelivr.net/gh/HXRIkumar/kist@main/docs/demo.mp4)** &nbsp; · &nbsp; **[Try it](#try-it)**
+
+</div>
+
+## Watch the demo
+
+<!-- DEMO VIDEO: put the new video here when it is ready, and change the two links to it. -->
+
+**[Two calls, two minutes, with sound](https://cdn.jsdelivr.net/gh/HXRIkumar/kist@main/docs/demo.mp4).** In the first, his wife picks up. In the second, the borrower is
+afraid of the police and has lost his job, and kist passes him to a person.
+
+[![The call page: a call in Hinglish on the left, the customer's file on the right with a promise stamped on it](docs/images/call.jpg)](https://cdn.jsdelivr.net/gh/HXRIkumar/kist@main/docs/demo.mp4)
+
+---
+
+# For engineers
 
 [![CI](https://github.com/HXRIkumar/kist/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HXRIkumar/kist/actions/workflows/ci.yml)
 
-A voice agent that calls people about a late loan instalment, in English and Hinglish, from a browser.
-*Kist* is Hindi for instalment.
+[How it works](#how-it-works) · [Try it](#try-it) · [Full results](#full-results) · [Limits](#limits) · [The RBI rules](docs/RULES.md) · [Decisions](docs/DECISIONS.md)
 
-It checks who picked up, says what is due, and finishes one thing: a promise to pay, a callback, a dispute or a
-payment link. It passes the call to a person when it should, and writes the result to a small CRM.
+*Kist* is Hindi for instalment. It checks who picked up, says what is due, and finishes one thing: a promise to pay, a
+callback, a dispute or a payment link. It passes the call to a person when it should, and writes the result to a small CRM.
 
-![The call page: the conversation on the left, the customer's file on the right with a promise stamped on it](docs/images/call.jpg)
+## How it works
 
-<sub>A real call with the agent, replayed. The caller is a synthetic voice. The lender, Marigold, and its customers are made up.</sub>
+```mermaid
+flowchart LR
+  B[Browser] <-- WebRTC --> L[LiveKit]
+  L <--> A[agent.py<br/>ears and mouth]
+  A <-- text --> C[conversation.py]
+  C <--> M[GPT-6 Luna]
+  C --> R{check every<br/>sentence}
+  R --> A
+  C <--> T[call.py<br/>stages and tools]
+  T --> P[(Postgres)]
+  P -- signed webhook --> CRM[CRM]
+  S[Simulated callers] <-- text --> C
+```
 
-**[Watch two calls (2 minutes)](docs/demo.mp4).** In the first, his wife picks up and asks whether it is about a loan.
-In the second, the borrower is afraid of the police and has lost his job.
-
-## Why I built it
+### Why the rules are code
 
 Companies in India already use voice agents for calls like these. Phones are shared, so a wife, a colleague or a child
 may answer, and they must not learn that there is a debt. India's central bank asks for this, and its
@@ -23,7 +68,53 @@ may answer, and they must not learn that there is a debt. India's central bank a
 
 A prompt can ask a model to keep a secret, but it can't make it. I wanted to see how much of that could be code instead.
 
-## Results
+- **The model doesn't know there is a loan** until the birth date matches. Its instructions and tools don't mention one.
+  [prompts.py](src/kist/prompts.py), [call.py](src/kist/call.py)
+- **Every sentence is checked before it is spoken.** Wrong amounts, threats, waivers and "I am a real person" are
+  stopped, in English, Hindi and Hindi in Latin letters. [rules.py](src/kist/rules.py)
+- **The model can't fill in blanks.** "I'm busy" once became a callback at 9 AM. Now a day, an hour or a birth date
+  counts only if the caller said one.
+- **A promise counts only if the caller heard it read back.** If they talked over the amount or the day, it is read again.
+- **Dues and promises have fixed wording,** in both languages. The model picks what to do, not how to say it.
+  [lines.py](src/kist/lines.py)
+- **The CRM gets each result once,** through a signed webhook that is safe to retry. [webhook.py](src/kist/webhook.py)
+
+Tests and real calls run the same conversation code. More detail: [the RBI rules](docs/RULES.md),
+[LiveKit or Pipecat](docs/DECISIONS.md), [where the delay goes](docs/DELAY.md), [which model hears Hinglish best](docs/HEARING.md)
+and [the scenarios](data/scenarios).
+
+## Try it
+
+**Listen to recorded calls.** No key, no database. Then open http://localhost:5173:
+
+```bash
+git clone https://github.com/HXRIkumar/kist && cd kist/web
+npm ci && npm run dev
+```
+
+**Talk to it.** On a Mac, with [uv](https://docs.astral.sh/uv/) and Node 22, from the `kist` folder:
+
+```bash
+brew install postgresql@17 livekit ffmpeg
+uv sync
+scripts/keys.sh          # OpenAI, and Sarvam for the Hinglish voice (its free credit is enough)
+(cd web && npm ci && npm run build)
+scripts/run.sh start     # then open http://localhost:8000
+```
+
+Without a Sarvam key it listens with Deepgram, which needs its own key, and speaks with a free voice on your machine
+(`scripts/local_voice.sh` downloads it). That voice is slower and says English words in Hindi badly.
+Spending stops at `KIST_OPENAI_LIMIT_USD` and `KIST_SARVAM_LIMIT_INR`.
+
+**Check it.** No key needed:
+
+```bash
+scripts/db.sh start
+scripts/ok.sh                                                              # lint and tests
+uv run python -m kist.evals.simulate --split all --trials 3 --replay       # the 150 recorded calls
+```
+
+## Full results
 
 <!-- RESULTS:START -->
 | Simulated callers | kist | One agent with only a prompt | Target |
@@ -57,7 +148,7 @@ Where the numbers come from:
 - the prompt-only agent's calls: [results/calls-baseline.json](results/calls-baseline.json)
 - delay and cost of a 3-minute call: [results/delay.json](results/delay.json)
 - misheard words: [results/hearing.json](results/hearing.json)
-- targets: [PLAN.md](PLAN.md), written before there were any results
+- targets: [docs/TARGETS.md](docs/TARGETS.md), written before there were any results
 
 CI fails if the table and these files disagree.
 
@@ -70,69 +161,7 @@ How to read them:
 - I held 15 scenarios back until the prompts and rules were frozen. Spoken calls then showed four faults, I fixed them,
   and all 50 were run again. The table is that last run, so those 15 were no longer new.
 
-## How it works
-
-```mermaid
-flowchart LR
-  B[Browser] <-- WebRTC --> L[LiveKit]
-  L <--> A[agent.py<br/>ears and mouth]
-  A <-- text --> C[conversation.py]
-  C <--> M[GPT-6 Luna]
-  C --> R{check every<br/>sentence}
-  R --> A
-  C <--> T[call.py<br/>stages and tools]
-  T --> P[(Postgres)]
-  P -- signed webhook --> CRM[CRM]
-  S[Simulated callers] <-- text --> C
-```
-
-- **The model doesn't know there is a loan** until the birth date matches. Its instructions and tools don't mention one.
-  [prompts.py](src/kist/prompts.py), [call.py](src/kist/call.py)
-- **Every sentence is checked before it is spoken.** Wrong amounts, threats, waivers and "I am a real person" are
-  stopped, in English, Hindi and Hindi in Latin letters. [rules.py](src/kist/rules.py)
-- **The model can't fill in blanks.** "I'm busy" once became a callback at 9 AM. Now a day, an hour or a birth date
-  counts only if the caller said one.
-- **A promise counts only if the caller heard it read back.** If they talked over the amount or the day, it is read again.
-- **Dues and promises have fixed wording,** in both languages. The model picks what to do, not how to say it.
-  [lines.py](src/kist/lines.py)
-- **The CRM gets each result once,** through a signed webhook that is safe to retry. [webhook.py](src/kist/webhook.py)
-
-Tests and real calls run the same conversation code. More detail: [the RBI rules](docs/RULES.md),
-[LiveKit or Pipecat](docs/DECISIONS.md), [where the delay goes](docs/DELAY.md), [which model hears Hinglish best](docs/HEARING.md)
-and [the scenarios](data/scenarios).
-
-## Run it
-
-**Listen to recorded calls.** No key, no database:
-
-```bash
-git clone https://github.com/HXRIkumar/kist && cd kist/web
-npm ci && npm run dev
-```
-
-**Talk to it.** On a Mac, with [uv](https://docs.astral.sh/uv/) and Node 22, from the `kist` folder:
-
-```bash
-brew install postgresql@17 livekit ffmpeg
-uv sync
-scripts/keys.sh          # OpenAI, and Sarvam for the Hinglish voice (its free credit is enough)
-(cd web && npm ci && npm run build)
-scripts/run.sh start     # then open http://localhost:8000
-```
-
-Without a Sarvam key it listens with Deepgram, which needs its own key, and speaks with a free voice on your machine
-(`scripts/local_voice.sh` downloads it). That voice is slower and says English words in Hindi badly.
-Spending stops at `KIST_OPENAI_LIMIT_USD` and `KIST_SARVAM_LIMIT_INR`.
-
-**Check it.** No key needed:
-
-```bash
-scripts/db.sh start
-scripts/ok.sh                                                              # lint and tests
-uv run python -m kist.evals.simulate --split all --trials 3 --replay       # the 150 recorded calls
-```
-
-## What is not finished
+## Limits
 
 - There is no public link yet. It runs on your own machine.
 - Nobody has tried it with a real microphone, and it has not talked to real borrowers.
